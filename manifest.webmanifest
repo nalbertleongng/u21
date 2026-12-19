@@ -1,0 +1,33 @@
+{
+  "name": "更新21 · 靈魂體重塑旅程",
+  "short_name": "更新21",
+  "description": "21 天靈・魂・體全人重塑旅程，隨時隨地與弟兄姊妹同行。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./?sharecode=W6AZEGXQPG",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f9fc",
+  "theme_color": "#00599d",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png?sharecode=W6AZEGXQPG",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png?sharecode=W6AZEGXQPG",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png?sharecode=W6AZEGXQPG",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "u21-shared-v1",
+  "updatedAt": "2026-11-26",
+  "note": "共享區：只放同工發布嘅公開內容（8:30 直播、天天靈聽連結、每日圖卡、教導音檔、官方日程）。個人進度、隊伍名單、偏好一律唔放入嚟。同工喺後台改完按「匯出共享設定檔」，把下載嘅 daily.json 放回專案根目錄並重新發布，全部人下次開站就會見到。",
+  "officialStartDate": "2027-01-04",
+  "morningUrls": {},
+  "liveUrls": {},
+  "teachingAudio": {
+    "1": "assets/day01-teaching-cantonese.mp3"
+  },
+  "dayCards": {
+    "1": [
+      { "src": "assets/day-01-a.jpg", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/day-01-b.jpg", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ]
+  }
+}
