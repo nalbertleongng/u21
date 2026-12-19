@@ -1405,7 +1405,7 @@
   .u21-live-links .u21-live-btn { min-height: 64px; font-size: 1rem; }
   .u21-live-ov .u21-live-body .u21-live-btn { min-height: 84px; font-size: 1.18rem; max-width: 560px; border-radius: 16px; }
   .u21-live-note { max-width: 520px; text-align: center; font-size: .82rem; color: rgba(255,255,255,.72); line-height: 1.6; margin: 0; }
-  .u21-live-custom-bar { width: 100%; max-width: 1000px; text-align: center; font-size: .74rem; color: rgba(255,255,255,.72); }
+  .u21-live-custom-bar { width: 100%; max-width: 1000px; text-align: center; font-size: .74rem; color: rgba(255,255,255,.86); background: rgba(9,11,15,.88); padding: 8px 12px; }
 
   /* ================= YOUVERSION × IG REELS FULLSCREEN STORY DECK ================= */
   .yv-overlay {
@@ -4315,7 +4315,6 @@ function renderTheater() {
     const title = document.getElementById('u21LiveTitle');
     if (!stage || !tools) return;
     if (title) title.textContent = `Day ${d} 20:30 八點半直播`;
-    tools.innerHTML = `<button class="btn" style="min-height:32px;padding:4px 10px" onclick="u21CloseLive()">✕ 關閉</button>`;
     const custom = u21GetCustomLiveUrl(d);
     const info = custom ? buildEmbed(custom, '') : null;
     if (info) {
