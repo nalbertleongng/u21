@@ -1236,6 +1236,7 @@
   }
   .u21-sv-modal.open { display: flex; }
   .u21-sv-sheet {
+    font-size: calc(16px * var(--u21-sv-fs, 1));
     width: 100%; max-width: 520px; max-height: 92%;
     background: var(--card); color: var(--ink);
     border-radius: 22px 22px 0 0; border-top: 1px solid var(--border);
@@ -1258,19 +1259,19 @@
     display: flex; gap: 8px;
   }
   .u21-sv-sec {
-    font-size: .85rem; font-weight: 800; color: var(--rcc-blue);
+    font-size: .85em; font-weight: 800; color: var(--rcc-blue);
     padding-bottom: 5px; border-bottom: 1.5px solid var(--border); margin-bottom: 10px;
   }
   .u21-sv-q { margin-bottom: 13px; }
   .u21-sv-qtop { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
-  .u21-sv-qlbl { font-size: .81rem; font-weight: 700; color: var(--ink); line-height: 1.45; }
-  .u21-sv-qval { font-size: .9rem; font-weight: 800; color: var(--rcc-blue); min-width: 40px; text-align: right; flex-shrink: 0; }
+  .u21-sv-qlbl { font-size: .81em; font-weight: 700; color: var(--ink); line-height: 1.45; }
+  .u21-sv-qval { font-size: .9em; font-weight: 800; color: var(--rcc-blue); min-width: 40px; text-align: right; flex-shrink: 0; }
   .u21-sv-slider { width: 100%; accent-color: var(--rcc-blue); height: 6px; cursor: pointer; }
-  .u21-sv-scale { display: flex; justify-content: space-between; font-size: .66rem; color: var(--ink-2); margin-top: 2px; }
+  .u21-sv-scale { display: flex; justify-content: space-between; font-size: .66em; color: var(--ink-2); margin-top: 2px; }
   .u21-sv-ta {
     width: 100%; min-height: 66px; border: 1.5px solid var(--border-strong); border-radius: 12px;
     background: var(--bg-subtle); color: var(--ink);
-    padding: 9px 11px; font-size: .83rem; font-family: inherit; resize: vertical; margin-top: 6px;
+    padding: 9px 11px; font-size: .83em; font-family: inherit; resize: vertical; margin-top: 6px;
   }
   .u21-sv-ta::placeholder { color: var(--ink-3); }
   .u21-sv-ta:focus { outline: none; border-color: var(--rcc-blue); }
@@ -2597,11 +2598,15 @@ try {
 <div class="u21-sv-modal" id="u21SurveyModal" onclick="if(event.target===this)u21CloseAssessment()" role="dialog" aria-modal="true" aria-label="靈魂體自我評估問卷">
   <div class="u21-sv-sheet">
     <div class="u21-sv-head">
-      <div>
-        <div id="u21SvKicker" style="font-size:.7rem;font-weight:800;color:var(--rcc-blue);letter-spacing:.6px"></div>
-        <div id="u21SvTitle" style="font-size:.98rem;font-weight:800;color:var(--ink)"></div>
+      <div style="min-width:0">
+        <div id="u21SvKicker" style="font-size:.7em;font-weight:800;color:var(--rcc-blue);letter-spacing:.6px"></div>
+        <div id="u21SvTitle" style="font-size:.98em;font-weight:800;color:var(--ink)"></div>
       </div>
-      <button type="button" class="btn" style="min-height:32px;padding:4px 12px;font-size:.76rem" onclick="u21CloseAssessment()">✕ 關閉</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+        <button type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:.76em" onclick="u21AdjustSvFont(-0.1)" aria-label="縮小問卷字體">A−</button>
+        <button type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:.76em" onclick="u21AdjustSvFont(0.1)" aria-label="放大問卷字體">A+</button>
+        <button type="button" class="btn" style="min-height:32px;padding:4px 12px;font-size:.76em" onclick="u21CloseAssessment()">✕ 關閉</button>
+      </div>
     </div>
     <div class="u21-sv-body" id="u21SvBody"></div>
     <div class="u21-sv-foot">
@@ -6011,7 +6016,7 @@ function u21OpenAssessment(mode) {
   if (!body) return;
   if (kicker) kicker.textContent = isBefore ? 'PRE-ASSESSMENT · 旅程開始前' : 'POST-ASSESSMENT · 21天轉化評估';
   if (title) title.textContent = isBefore ? '【計劃前自我評估問卷】' : '【計劃後轉化評估問卷】';
-  let html = `<div style="font-size:.78rem;color:var(--ink-2);background:var(--bg-subtle);padding:10px 12px;border-radius:12px;line-height:1.55">
+  let html = `<div style="font-size:.78em;color:var(--ink-2);background:var(--bg-subtle);padding:10px 12px;border-radius:12px;line-height:1.55">
     ${isBefore
       ? '請根據你過去 3 個月的真實狀況評分（1 分：極差／完全不符合 ➔ 10 分：極佳／完全符合）。'
       : '恭喜你完成「更新 21」！每題下方已自動附上你這 21 天的真實操練紀錄，請參考紀錄踏實評分（1 分：無改善 ➔ 10 分：極大突破）。'}
@@ -6828,6 +6833,25 @@ function toggleTheme() {
   u21SyncThemeButtons();
 }
 
+/* 問卷彈窗獨立字級縮放（0.85 – 1.4，步進 0.1，只影響 .u21-sv-sheet 內文字，與全域 Aa 獨立） */
+const U21_SV_FONT_KEY = 'u21_sv_font';
+function u21ApplySvFont(v) {
+  const raw = Number(v);
+  const n = Math.min(1.4, Math.max(0.85, Math.round((Number.isFinite(raw) && raw > 0 ? raw : 1) * 100) / 100));
+  document.documentElement.style.setProperty('--u21-sv-fs', String(n));
+  try { localStorage.setItem(U21_SV_FONT_KEY, String(n)); } catch (e) {}
+  return n;
+}
+function u21AdjustSvFont(delta) {
+  const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u21-sv-fs')) || 1;
+  return u21ApplySvFont(cur + delta);
+}
+function u21InitSvFont() {
+  let saved = 1;
+  try { saved = parseFloat(localStorage.getItem(U21_SV_FONT_KEY)) || 1; } catch (e) {}
+  u21ApplySvFont(saved);
+}
+
 /* 全域畫面縮放（0.8 – 1.4，步進 0.1）：以 CSS 變數 --u21-zoom 套用至 html，
    寫入 localStorage 'u21_ui_zoom'，支援浮動按鈕與 Ctrl/Cmd + / - / 0 快捷鍵。 */
 const U21_ZOOM_KEY = 'u21_ui_zoom';
@@ -7310,6 +7334,7 @@ u21LoadShared();
 u21InitGate();
 /* 全域畫面縮放：還原已儲存縮放比例並綁定鍵盤快捷鍵 */
 u21InitZoom();
+u21InitSvFont();
 u21InitUiLang();
 /* 深淺主題：同步倒數頁同 App 右上角兩個切換掣嘅圖示／標題 */
 u21SyncThemeButtons();
