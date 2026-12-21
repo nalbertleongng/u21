@@ -822,7 +822,7 @@
   }
   .u21-gift-btn::before { left: 50%; top: 0; bottom: 0; width: 8px; transform: translateX(-50%); }
   .u21-gift-btn::after { top: 44%; left: 0; right: 0; height: 8px; transform: translateY(-50%); }
-  .u21-gift-bow { position: relative; z-index: 2; font-size: 1.15rem; line-height: 1; margin-bottom: 1px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
+  .u21-gift-bow { position: relative; z-index: 2; font-size: 1.65rem; line-height: 1; margin-bottom: 2px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.42)); }
   .u21-gift-mini {
     position: relative; z-index: 2; width: 44px; height: 44px; object-fit: contain;
     filter: drop-shadow(0 5px 6px rgba(0,0,0,.58)); transform: translateY(-2px); pointer-events: none;
@@ -846,12 +846,20 @@
   .u21-gift-btn.today {
     border-color: #ffc247;
     box-shadow: 0 6px 0 #031a30, 0 0 0 2px rgba(255,194,71,.42), 0 12px 24px rgba(245,179,53,.32);
-    animation: u21GiftPulse 2.4s ease-in-out infinite;
   }
   .u21-gift-btn.today .u21-gift-tag { color: #ffc247; }
-  @keyframes u21GiftPulse {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
+  .u21-gift-btn.today .u21-gift-bow {
+    display: inline-block;
+    font-size: 1.78rem;
+    transform-origin: 50% 80%;
+    animation: u21BowWiggle 3.8s ease-in-out infinite;
+  }
+  @keyframes u21BowWiggle {
+    0%, 72%, 100% { transform: rotate(0deg) scale(1); }
+    77% { transform: rotate(-11deg) scale(1.1); }
+    82% { transform: rotate(10deg) scale(1.1); }
+    87% { transform: rotate(-7deg) scale(1.05); }
+    92% { transform: rotate(5deg) scale(1.02); }
   }
   .u21-gift-btn.opened {
     background: radial-gradient(circle at 50% 34%, #103c63 0%, #061829 100%);
