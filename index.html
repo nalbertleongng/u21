@@ -693,8 +693,13 @@
   .mini-pill.on-body { opacity: 1; background: var(--ring-body-soft); border-color: var(--ring-body); color: var(--ring-body); }
 
   @media (prefers-reduced-motion: reduce) {
-    /* 禮物彈窗開啟時保留拆禮物慶祝動畫（手機開「減少動態效果」亦唔會變完全靜止） */
-    body:not(.u21-gift-open) *, body:not(.u21-gift-open) *::before, body:not(.u21-gift-open) *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    /* 必須配 animation-iteration-count:1，否則 infinite 動畫會變成 0.01ms 高頻抽筋！
+       禮物彈窗開啟時與今日禮物 🎁 輕晃保留原速動畫，手機開「減少動態效果」亦唔會抽筋或僵死 */
+    body:not(.u21-gift-open) *:not(.u21-gift-bow), body:not(.u21-gift-open) *::before, body:not(.u21-gift-open) *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
   /* Daily audio dock - persistent audio element for background play */
   .audio-dock { background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow-card) }
@@ -852,14 +857,15 @@
     display: inline-block;
     font-size: 1.78rem;
     transform-origin: 50% 80%;
-    animation: u21BowWiggle 3.8s ease-in-out infinite;
+    will-change: transform;
+    animation: u21BowWiggle 4s ease-in-out infinite;
   }
   @keyframes u21BowWiggle {
-    0%, 72%, 100% { transform: rotate(0deg) scale(1); }
-    77% { transform: rotate(-11deg) scale(1.1); }
-    82% { transform: rotate(10deg) scale(1.1); }
-    87% { transform: rotate(-7deg) scale(1.05); }
-    92% { transform: rotate(5deg) scale(1.02); }
+    0%, 74%, 100% { transform: rotate(0deg) scale(1); }
+    79% { transform: rotate(-9deg) scale(1.08); }
+    84% { transform: rotate(8deg) scale(1.08); }
+    89% { transform: rotate(-5deg) scale(1.04); }
+    94% { transform: rotate(3deg) scale(1.01); }
   }
   .u21-gift-btn.opened {
     background: radial-gradient(circle at 50% 34%, #103c63 0%, #061829 100%);
