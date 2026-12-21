@@ -68,7 +68,7 @@
     --shadow-fab: 0 6px 18px rgba(0, 56, 102, 0.22), 0 2px 6px rgba(0, 56, 102, 0.12);
     --font-sans: "Noto Sans TC", "PingFang HK", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
     --font-serif: "Noto Serif TC", Georgia, serif;
-    --u21-zoom: 1;
+    --u21-zoom: 1.2;
   }
 
   body.dark-theme {
@@ -101,7 +101,7 @@
   /* Global UI zoom: apply CSS `zoom` on `html` via `--u21-zoom` instead of `transform: scale()`.
      CSS `zoom` scales layout, typography, cards, countdown gate, modals, and fullscreen overlays
      uniformly without creating a transform containing block that breaks `position: fixed` or scrolling. */
-  html { scroll-behavior: smooth; zoom: var(--u21-zoom, 1); }
+  html { scroll-behavior: smooth; zoom: var(--u21-zoom, 1.2); }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     background: var(--bg);
@@ -827,7 +827,7 @@
   }
   .u21-gift-btn::before { left: 50%; top: 0; bottom: 0; width: 8px; transform: translateX(-50%); }
   .u21-gift-btn::after { top: 44%; left: 0; right: 0; height: 8px; transform: translateY(-50%); }
-  .u21-gift-bow { position: relative; z-index: 2; font-size: 1.65rem; line-height: 1; margin-bottom: 2px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.42)); }
+  .u21-gift-bow { position: relative; z-index: 2; font-size: 2.35rem; line-height: 1; margin-bottom: 2px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.42)); }
   .u21-gift-mini {
     position: relative; z-index: 2; width: 44px; height: 44px; object-fit: contain;
     filter: drop-shadow(0 5px 6px rgba(0,0,0,.58)); transform: translateY(-2px); pointer-events: none;
@@ -855,7 +855,7 @@
   .u21-gift-btn.today .u21-gift-tag { color: #ffc247; }
   .u21-gift-btn.today .u21-gift-bow {
     display: inline-block;
-    font-size: 1.78rem;
+    font-size: 2.55rem;
     transform-origin: 50% 80%;
     will-change: transform;
     animation: u21BowWiggle 4s ease-in-out infinite;
@@ -2276,10 +2276,10 @@ try {
       <span>基督教復興教會 · 更新21</span>
       <div class="u21-zoom-wrap" style="gap:6px">
         <button type="button" class="u21-gate-aa-btn u21-lang-sync" data-no-t2s="1" onclick="u21ToggleUiLang()" aria-label="切換繁體／簡體" title="切換繁體／簡體">简</button>
-        <button type="button" class="u21-gate-aa-btn" onclick="u21ToggleZoomPop('u21GateZoomPop')" aria-label="畫面縮放">Aa <span class="u21-zoom-pct-sync">100%</span></button>
+        <button type="button" class="u21-gate-aa-btn" onclick="u21ToggleZoomPop('u21GateZoomPop')" aria-label="畫面縮放">Aa <span class="u21-zoom-pct-sync">120%</span></button>
         <div class="u21-zoom-pop dark" id="u21GateZoomPop" role="group" aria-label="畫面縮放控制">
           <button type="button" class="u21-zoom-btn u21-zoom-out-sync" onclick="u21AdjustZoom(-1)" aria-label="縮小畫面">−</button>
-          <button type="button" class="u21-zoom-pct u21-zoom-pct-sync" onclick="u21ResetZoom()" aria-label="重設為 100%">100%</button>
+          <button type="button" class="u21-zoom-pct u21-zoom-pct-sync" onclick="u21ResetZoom()" aria-label="重設為 120%">120%</button>
           <button type="button" class="u21-zoom-btn u21-zoom-in-sync" onclick="u21AdjustZoom(1)" aria-label="放大畫面">+</button>
         </div>
       </div>
@@ -2366,7 +2366,7 @@ try {
         <button type="button" class="u21-top-aa-btn" onclick="u21ToggleZoomPop('u21TopZoomPop')" aria-label="畫面縮放" title="畫面縮放">Aa</button>
         <div class="u21-zoom-pop" id="u21TopZoomPop" role="group" aria-label="畫面縮放控制">
           <button type="button" class="u21-zoom-btn u21-zoom-out-sync" id="u21ZoomOutBtn" onclick="u21AdjustZoom(-1)" aria-label="縮小畫面" title="縮小畫面 (Ctrl/Cmd -)">−</button>
-          <button type="button" class="u21-zoom-pct u21-zoom-pct-sync" id="u21ZoomPctBtn" onclick="u21ResetZoom()" aria-label="重設畫面縮放為 100%" title="重設為 100% (Ctrl/Cmd 0)">100%</button>
+          <button type="button" class="u21-zoom-pct u21-zoom-pct-sync" id="u21ZoomPctBtn" onclick="u21ResetZoom()" aria-label="重設畫面縮放為 120%" title="重設為 120% (Ctrl/Cmd 0)">120%</button>
           <button type="button" class="u21-zoom-btn u21-zoom-in-sync" id="u21ZoomInBtn" onclick="u21AdjustZoom(1)" aria-label="放大畫面" title="放大畫面 (Ctrl/Cmd +)">+</button>
         </div>
       </div>
@@ -6871,12 +6871,13 @@ function u21InitSvFont() {
 const U21_ZOOM_KEY = 'u21_ui_zoom';
 const U21_ZOOM_MIN = 0.8;
 const U21_ZOOM_MAX = 1.4;
+const U21_ZOOM_DEFAULT = 1.2;
 const U21_ZOOM_STEP = 0.1;
-let u21CurrentZoom = 1;
+let u21CurrentZoom = U21_ZOOM_DEFAULT;
 
 function u21ClampZoom(val) {
   const n = Number(val);
-  if (!Number.isFinite(n)) return 1;
+  if (!Number.isFinite(n)) return U21_ZOOM_DEFAULT;
   const clamped = Math.min(U21_ZOOM_MAX, Math.max(U21_ZOOM_MIN, n));
   return Math.round(clamped * 10) / 10;
 }
@@ -6913,10 +6914,10 @@ function u21ResolveZoomShortcut(e) {
 function u21ReadStoredZoom() {
   try {
     const raw = localStorage.getItem(U21_ZOOM_KEY);
-    if (raw === null || raw === '') return 1;
+    if (raw === null || raw === '') return U21_ZOOM_DEFAULT;
     return u21ClampZoom(parseFloat(raw));
   } catch (e) {
-    return 1;
+    return U21_ZOOM_DEFAULT;
   }
 }
 
@@ -6939,8 +6940,8 @@ function u21ApplyZoom(val, opts) {
   const pct = u21FormatZoomPct(next);
   document.querySelectorAll('.u21-zoom-pct-sync').forEach(el => {
     el.textContent = pct;
-    el.classList.toggle('is-zoomed', next !== 1);
-    if (el.tagName === 'BUTTON') el.setAttribute('aria-label', `目前縮放 ${pct}，按此重設為 100%`);
+    el.classList.toggle('is-zoomed', next !== U21_ZOOM_DEFAULT);
+    if (el.tagName === 'BUTTON') el.setAttribute('aria-label', `目前縮放 ${pct}，按此重設為 120%`);
   });
   document.querySelectorAll('.u21-zoom-out-sync').forEach(b => { b.disabled = next <= U21_ZOOM_MIN; });
   document.querySelectorAll('.u21-zoom-in-sync').forEach(b => { b.disabled = next >= U21_ZOOM_MAX; });
@@ -6958,9 +6959,9 @@ function u21AdjustZoom(deltaSteps) {
 }
 
 function u21ResetZoom() {
-  const changed = u21CurrentZoom !== 1;
-  u21ApplyZoom(1, { persist: true, announce: changed });
-  return 1;
+  const changed = u21CurrentZoom !== U21_ZOOM_DEFAULT;
+  u21ApplyZoom(U21_ZOOM_DEFAULT, { persist: true, announce: changed });
+  return U21_ZOOM_DEFAULT;
 }
 
 function u21InitZoom() {
