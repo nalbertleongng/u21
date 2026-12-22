@@ -10,7 +10,7 @@
    跨域（123health mp3 / Google Fonts / YouTube / FB）一律不攔截。
    注意：sharecode 寫死兩處（本檔 SHARE 常數 + manifest.webmanifest），將來換碼要同步改。 */
 const SHARE = 'W6AZEGXQPG';
-const CACHE = 'u21-v43-20261222';
+const CACHE = 'u21-v44-20261222';
 const BASE = self.location.href;
 
 const abs = (p) => new URL(p, BASE).href;
@@ -26,8 +26,9 @@ const SHELL = [
   './icons/icon-192.png?sharecode=' + SHARE,
   './icons/icon-512.png?sharecode=' + SHARE,
   './icons/icon-maskable-512.png?sharecode=' + SHARE,
-  /* 15 張每日小禮物插圖：預緩存後點開即秒出，唔使現場下載＋解碼 */
-  ...Array.from({ length: 15 }, (_, i) => './assets/gifts/gift-' + String(i + 1).padStart(2, '0') + '.webp?sharecode=' + SHARE)
+  /* 15 張每日小禮物插圖＋冬至加碼湯圓圖：預緩存後點開即秒出，唔使現場下載＋解碼 */
+  ...Array.from({ length: 15 }, (_, i) => './assets/gifts/gift-' + String(i + 1).padStart(2, '0') + '.webp?sharecode=' + SHARE),
+  './assets/gifts/gift-03-bonus.webp?sharecode=' + SHARE
 ].map(abs);
 
 const NAV_KEY = abs('./index.html?sharecode=' + SHARE);
