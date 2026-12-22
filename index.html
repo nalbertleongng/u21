@@ -3606,8 +3606,14 @@ function playTone(type='exp') {
 }
 /* 拆禮物嗰下「仆」聲：短促爆裂 noise＋低頻悶響，可預先在手勢內排程到爆開時刻 */
 let u21GiftPopCtx = null;
-function playGiftPop(delay = 0, special = false) {
+let u21GiftAudioNodes = [];
+function u21StopGiftAudio() {
+  u21GiftAudioNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+  u21GiftAudioNodes = [];
+}
+function playGiftPop(delay = 0, special = false, music = '') {
   try {
+    u21StopGiftAudio();
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     const ctx = u21GiftPopCtx || (u21GiftPopCtx = new AC());
@@ -3622,12 +3628,72 @@ function playGiftPop(delay = 0, special = false) {
       ng.gain.setValueAtTime(.26, when); ng.gain.exponentialRampToValueAtTime(.001, when + .17);
       noise.connect(hp); hp.connect(ng); ng.connect(ctx.destination);
       noise.start(when); noise.stop(when + .19);
+      u21GiftAudioNodes.push(noise);
       const thump = ctx.createOscillator(), tg = ctx.createGain();
       thump.type = 'sine';
       thump.frequency.setValueAtTime(190, when); thump.frequency.exponentialRampToValueAtTime(58, when + .13);
       tg.gain.setValueAtTime(.32, when); tg.gain.exponentialRampToValueAtTime(.001, when + .16);
       thump.connect(tg); tg.connect(ctx.destination);
       thump.start(when); thump.stop(when + .17);
+      u21GiftAudioNodes.push(thump);
+      if (music === 'silent-night') {
+        /* 12/24 平安夜專屬：完整版 8-bit 星光八音盒《Silent Night 平安夜》（公有領域，約 21 秒） */
+        const N = {
+          F3:174.61, G3:196.00, A3:220.00, B3:246.94,
+          C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88,
+          C5:523.25, D5:587.33, E5:659.25, F5:698.46
+        };
+        const mbox = (freq, start, dur, type, vol, cutoff = 4200) => {
+          const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+          o.type = type; o.frequency.setValueAtTime(freq, start);
+          lp.type = 'lowpass'; lp.frequency.setValueAtTime(cutoff, start);
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.exponentialRampToValueAtTime(vol, start + 0.014);
+          g.gain.setValueAtTime(vol * 0.78, start + Math.max(0.02, dur * 0.65));
+          g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          o.connect(lp); lp.connect(g); g.connect(ctx.destination);
+          o.start(start); o.stop(start + dur + 0.03);
+          u21GiftAudioNodes.push(o);
+        };
+        const e = 0.295; // 溫暖 6/8 搖籃節奏（全曲約 21 秒）
+        const mel = [
+          ['G4',1.5],['A4',0.5],['G4',1],['E4',3],
+          ['G4',1.5],['A4',0.5],['G4',1],['E4',3],
+          ['D5',2],['D5',1],['B4',3],
+          ['C5',2],['C5',1],['G4',3],
+          ['A4',2],['A4',1],['C5',1.5],['B4',0.5],['A4',1],
+          ['G4',1.5],['A4',0.5],['G4',1],['E4',3],
+          ['A4',2],['A4',1],['C5',1.5],['B4',0.5],['A4',1],
+          ['G4',1.5],['A4',0.5],['G4',1],['E4',3],
+          ['D5',2],['D5',1],['F5',1.5],['D5',0.5],['B4',1],
+          ['C5',3],['E5',3],
+          ['C5',1],['G4',1],['E4',1],['G4',1.5],['F4',0.5],['D4',1],['C4',4.5]
+        ];
+        const chords = [
+          ['C4','E4','G4',6], ['C4','E4','G4',6],
+          ['G3','B3','D4',6], ['C4','E4','G4',6],
+          ['F3','A3','C4',6], ['C4','E4','G4',6],
+          ['F3','A3','C4',6], ['C4','E4','G4',6],
+          ['G3','B3','D4',6], ['C4','E4','G4',6],
+          ['C4','E4','G4',3], ['G3','B3','D4',3], ['C4','E4','G4',4.5]
+        ];
+        let mt = when + 0.08;
+        mel.forEach(([note, beats]) => {
+          const dur = beats * e;
+          mbox(N[note] * 2, mt, dur * 0.96, 'sine', 0.11, 5000);
+          mbox(N[note], mt, dur * 0.86, 'triangle', 0.06, 2200);
+          mt += dur;
+        });
+        let ct = when + 0.08;
+        chords.forEach(([n1, n2, n3, beats]) => {
+          const dur = beats * e;
+          mbox(N[n1], ct, dur * 0.92, 'triangle', 0.055, 1400);
+          mbox(N[n2], ct + e * 0.45, dur * 0.82, 'sine', 0.04, 1800);
+          mbox(N[n3], ct + e * 0.9, dur * 0.72, 'sine', 0.034, 2200);
+          ct += dur;
+        });
+        return;
+      }
       /* 8-bit 復古電玩法寶登場音效（原創 5 音：嗒-嗒-嗒-嗒-嗒~~~~~~~~） */
       const tone8 = (freq, dt, dur, vol, cutoff = 2600) => {
         const s = when + dt;
@@ -3640,6 +3706,7 @@ function playGiftPop(delay = 0, special = false) {
         g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
         o.connect(lp); lp.connect(g); g.connect(ctx.destination);
         o.start(s); o.stop(s + dur + 0.02);
+        u21GiftAudioNodes.push(o);
         const o2 = ctx.createOscillator(), g2 = ctx.createGain();
         o2.type = 'triangle'; o2.frequency.setValueAtTime(freq * 2, s);
         g2.gain.setValueAtTime(0.0001, s);
@@ -3647,6 +3714,7 @@ function playGiftPop(delay = 0, special = false) {
         g2.gain.exponentialRampToValueAtTime(0.0001, s + dur * 0.92);
         o2.connect(g2); g2.connect(ctx.destination);
         o2.start(s); o2.stop(s + dur + 0.02);
+        u21GiftAudioNodes.push(o2);
       };
       [
         [392.00, 0.03, 0.09],  // G4 嗒
@@ -6355,7 +6423,7 @@ const U21_ADVENT_GIFTS = [
   { date: "2026-12-22", short: "12/22", left: "倒數第 13 天｜一個透明水壺", icon: "💧", img: "assets/gifts/gift-03.webp", ref: '同行金句', verse: "「清水能喚醒沉睡的細胞，神的活水能滋潤乾渴的心田；今天起，學習好好灌溉自己。」", note: "今日小禮物：邀請你為自己挑選一個喜歡的水壺——讓它成為這 21 天提醒你「滋潤生命、清走雜質」的貼身戰友。",
     bonus: { date: "2026-12-22", short: "12/22", left: "冬至快樂！", hideHead: true, icon: "🥣", img: "assets/gifts/gift-03-bonus.webp", special: true, ref: '', note: "冬至快樂！", verse: '' } },
   { date: "2026-12-23", short: "12/23", left: "倒數第 12 天｜一張斷捨離清單", icon: "🗑️", img: "assets/gifts/gift-04.webp", ref: '同行金句', verse: "「清空舊的空間，新的恩典與健康的養分才得進來。」", note: "今日小禮物：送你一個「心靈垃圾袋」——今天打開雪櫃丟掉一件過期食品，或打開手機刪除一個消耗你情緒的App。" },
-  { date: "2026-12-24", short: "12/24", left: "倒數第 11 天｜一雙舒適的運動鞋", icon: "👟", img: "assets/gifts/gift-05.webp", ref: '同行金句', verse: "「最遠的路不在腳下，而在你決定換上鞋子的那一刻；跨出去，神必與你同行。」", note: "今日小禮物：把你的運動鞋擺在顯眼的位置——讓它每天對你微笑，預告一場充滿汗水與喜樂的蛻變即將展開。" },
+  { date: "2026-12-24", short: "12/24", left: "倒數第 11 天｜一雙舒適的運動鞋", icon: "👟", img: "assets/gifts/gift-05.webp", music: "silent-night", ref: '同行金句', verse: "「最遠的路不在腳下，而在你決定換上鞋子的那一刻；跨出去，神必與你同行。」", note: "今日小禮物：把你的運動鞋擺在顯眼的位置——讓它每天對你微笑，預告一場充滿汗水與喜樂的蛻變即將展開。" },
   { date: "2026-12-25", short: "12/25", left: "倒數第 10 天｜一份原型食物採購單", icon: "🛒", img: "assets/gifts/gift-06.webp", special: true, badge: "聖誕", ref: '同行金句', verse: "「吃進神所創造最原始的恩典，你的身體會用輕盈與活力向你道謝。」", note: "今日小禮物：送你一張「大地色彩尋寶圖」——下次逛超市時，試著只走生鮮蔬果與原型肉類區，把最天然的色彩放進購物籃裏。" },
   { date: "2026-12-26", short: "12/26", left: "倒數第 9 天｜一句給自己的肯定", icon: "🪞", img: "assets/gifts/gift-07.webp", ref: '同行金句', verse: "「你不是因為『不夠好』才要改變，只是因為想盡力活出神榮耀的樣式而已。」", note: "今日小禮物：對著鏡子裡的自己說聲「辛苦了」——接納此刻最真實的體態與狀態，不批判、不嫌棄，只帶著愛去雕塑。" },
   { date: "2026-12-27", short: "12/27", left: "倒數第 8 天｜一盞提前關掉的燈", icon: "🌙", img: "assets/gifts/gift-08.webp", ref: '同行金句', verse: "「把明日的憂慮交託給主，你只管在祂的懷抱裡安心修復、重新得力。」", note: "今日小禮物：送你「提前 30 分鐘的星光時間」——今晚試著早半小時放下螢幕，讓褪黑激素與平靜安穩一起悄悄降臨。" },
@@ -6517,7 +6585,7 @@ function u21OpenAdventGift(g, playFull) {
   const windMs = playFull ? 600 : 0;
   const nowMs = () => (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
   const openedAt = nowMs();
-  if (playFull) playGiftPop(windMs / 1000, !!g.special);
+  if (playFull) playGiftPop(windMs / 1000, !!g.special, g.music || '');
   else playTone(g.special ? 'levelup' : 'exp');
   /* 圖片就緒（解碼完成）先開始計 0.6s，避免「動畫跑完圖先至出」。
      250ms 兜底防止個別慢機卡住；show 同步加，背景即時出現，唔會空等。 */
@@ -6560,6 +6628,7 @@ function u21CloseAdventGift() {
   if (ov) ov.classList.remove('show', 'play', 'quick', 'wind', 'special');
   document.body.classList.remove('u21-gift-open');
   u21StopGiftBurst();
+  u21StopGiftAudio();
 }
 function u21ShareAdventGiftWa() {
   const g = u21ActiveAdventGift;
