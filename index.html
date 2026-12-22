@@ -436,15 +436,20 @@
   }
 
   .fit-daily-goals-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 12px; margin-top: 6px; min-width: 0;
   }
   .fit-achieved-num { font-size: 1.5rem; font-weight: 800; color: var(--rcc-blue); line-height: 1.1; }
-  .fit-achieved-lbl { font-size: .74rem; color: var(--ink-2); font-weight: 600; margin-top: 2px; }
-  .fit-week-rings { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; flex: 1; max-width: 340px; }
+  .fit-achieved-lbl { font-size: .74rem; color: var(--ink-2); font-weight: 600; margin-top: 2px; white-space: nowrap; }
+  .fit-week-rings {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px; flex: 1 1 215px; min-width: 0; max-width: 340px;
+  }
   .mini-day-col {
-    border: 0; background: transparent; cursor: pointer;
+    border: 0; background: transparent; cursor: pointer; min-width: 0; width: 100%;
     display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 2px 0; font-family: inherit;
   }
+  .mini-day-col svg { width: 100%; max-width: 36px; height: auto; aspect-ratio: 1 / 1; display: block; }
   .mini-day-lbl { font-size: .68rem; color: var(--ink-2); font-weight: 500; }
   .mini-day-col.cur .mini-day-lbl { color: var(--rcc-blue); font-weight: 800; }
 
