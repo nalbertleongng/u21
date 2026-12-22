@@ -69,6 +69,7 @@
     --font-sans: "Noto Sans TC", "PingFang HK", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
     --font-serif: "Noto Serif TC", Georgia, serif;
     --u21-zoom: 1;
+    --u21-zoom-inv: 1;
   }
 
   body.dark-theme {
@@ -1444,6 +1445,7 @@
     padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 10px;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     pointer-events: none;
+    zoom: var(--u21-zoom-inv, 1);
   }
   .yv-icon-btn {
     pointer-events: auto;
@@ -1524,13 +1526,17 @@
   /* 天天靈聽 · 今日經文後一頁（Story 內直接看文字 + 播 mp3） */
   .yv-lingting-slide {
     justify-content: flex-start;
-    padding: calc(58px + env(safe-area-inset-top, 0px)) 22px calc(38px + env(safe-area-inset-bottom, 0px)) 14px;
+    padding: calc(56px * var(--u21-zoom-inv, 1) + env(safe-area-inset-top, 0px)) 20px calc(36px * var(--u21-zoom-inv, 1) + env(safe-area-inset-bottom, 0px)) 14px;
     overflow-y: hidden;
   }
   .yv-lingting-slide .yv-slide-inner {
     height: 100%; max-width: 460px; gap: 9px; min-height: 0;
   }
-  .yv-lingting-hd { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; }
+  .yv-lingting-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    flex-shrink: 0; zoom: var(--u21-zoom-inv, 1);
+  }
+  .yv-lingting-hd .yv-kicker { white-space: nowrap; }
   .yv-lingting-hd-right { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
   .yv-lingting-fs-btn {
     border: 1px solid rgba(255,255,255,.26); background: rgba(255,255,255,.12);
@@ -1564,10 +1570,13 @@
   .yv-lingting-box .ts-scripture-fold { margin-top: 1em; }
   .yv-lingting-box .ts-scripture-fold > summary { padding: 9px 12px; }
   .yv-lingting-box .ts-prayer-card { margin-top: 1em; padding: 10px 12px; }
-  .yv-lingting-actions { display: flex; gap: 7px; flex-wrap: wrap; flex-shrink: 0; }
+  .yv-lingting-actions {
+    display: flex; gap: 7px; flex-wrap: nowrap; flex-shrink: 0;
+    zoom: var(--u21-zoom-inv, 1);
+  }
   .yv-lingting-btn {
     border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.12);
-    color: #fff; border-radius: 999px; padding: 7px 13px;
+    color: #fff; border-radius: 999px; padding: 7px 12px; white-space: nowrap;
     font-size: .76rem; font-weight: 800; cursor: pointer; font-family: inherit;
     transition: background .15s, transform .12s;
   }
@@ -1750,7 +1759,8 @@
     position: absolute; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     left: 50%; transform: translateX(-50%);
     font-size: .72rem; font-weight: 600; color: rgba(255,255,255,.55);
-    pointer-events: none; letter-spacing: .5px;
+    pointer-events: none; letter-spacing: .5px; white-space: nowrap;
+    zoom: var(--u21-zoom-inv, 1);
   }
   .yv-dots-rail {
     position: absolute; right: 10px; bottom: calc(28px + env(safe-area-inset-bottom, 0px));
@@ -1759,6 +1769,7 @@
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     padding: 8px 5px; border-radius: 999px;
     display: flex; flex-direction: column; align-items: center; gap: 5px;
+    zoom: var(--u21-zoom-inv, 1);
   }
   .yv-dot {
     width: 5px; height: 5px; border-radius: 999px; border: 0; padding: 0;
@@ -2229,6 +2240,7 @@ try {
   if (Number.isFinite(zRaw)) {
     const zClamped = Math.round(Math.min(1.4, Math.max(0.8, zRaw)) * 10) / 10;
     document.documentElement.style.setProperty('--u21-zoom', String(zClamped));
+    document.documentElement.style.setProperty('--u21-zoom-inv', (1 / zClamped).toFixed(4));
   }
 } catch (e) {}
 </script>
@@ -6971,6 +6983,7 @@ function u21ApplyZoom(val, opts) {
   const next = u21ClampZoom(val);
   u21CurrentZoom = next;
   document.documentElement.style.setProperty('--u21-zoom', String(next));
+  document.documentElement.style.setProperty('--u21-zoom-inv', (1 / next).toFixed(4));
   if (options.persist !== false) {
     try { localStorage.setItem(U21_ZOOM_KEY, String(next)); } catch (e) {}
   }
