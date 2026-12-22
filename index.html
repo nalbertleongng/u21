@@ -6335,7 +6335,7 @@ const U21_ADVENT_GIFTS = [
   { date: "2026-12-20", short: "12/20", left: "倒數第 15 天｜一顆好奇的心", icon: "🔭", img: "assets/gifts/gift-01.webp", ref: '同行金句', verse: "「改變不是一場苦差事，而是一場與神、與自己重新相遇的奇妙探險。」", note: "今日小禮物：送你一張「空白的起跑線登記證」——允許自己對未來 21 天的蛻變充滿期待，不預設困難，只帶著探索的好奇出發。" },
   { date: "2026-12-21", short: "12/21", left: "倒數第 14 天｜一份省略清單", icon: "📋", img: "assets/gifts/gift-02.webp", ref: '同行金句', verse: "「對不重要的事說『不』，你才有空間對生命中最寶貴的蛻變說『好』。」", note: "今日小禮物：為未來 21 天做一個「行程省略」——推掉一些不必要的應酬，把黃金時間留給預備三餐、運動與親近神。" },
   { date: "2026-12-22", short: "12/22", left: "倒數第 13 天｜一個透明水壺", icon: "💧", img: "assets/gifts/gift-03.webp", ref: '同行金句', verse: "「清水能喚醒沉睡的細胞，神的活水能滋潤乾渴的心田；今天起，學習好好灌溉自己。」", note: "今日小禮物：邀請你為自己挑選一個喜歡的水壺——讓它成為這 21 天提醒你「滋潤生命、清走雜質」的貼身戰友。",
-    bonus: { date: "2026-12-22", short: "12/22", left: "冬至加碼驚喜｜一碗暖笠笠湯圓", icon: "🥣", img: "assets/gifts/gift-03-bonus.webp", special: true, ref: '冬至加碼祝福', note: "冬至快樂！", verse: "「送你一碗暖笠笠的湯圓——願主賜你與家人平安團圓、身心甘甜，滿有喜樂迎接 2027 更新21！」" } },
+    bonus: { date: "2026-12-22", short: "12/22", left: "冬至加碼驚喜｜一碗暖笠笠湯圓", icon: "🥣", img: "assets/gifts/gift-03-bonus.webp", special: true, ref: '', note: "冬至快樂！", verse: '' } },
   { date: "2026-12-23", short: "12/23", left: "倒數第 12 天｜一張斷捨離清單", icon: "🗑️", img: "assets/gifts/gift-04.webp", ref: '同行金句', verse: "「清空舊的空間，新的恩典與健康的養分才得進來。」", note: "今日小禮物：送你一個「心靈垃圾袋」——今天打開雪櫃丟掉一件過期食品，或打開手機刪除一個消耗你情緒的App。" },
   { date: "2026-12-24", short: "12/24", left: "倒數第 11 天｜一雙舒適的運動鞋", icon: "👟", img: "assets/gifts/gift-05.webp", ref: '同行金句', verse: "「最遠的路不在腳下，而在你決定換上鞋子的那一刻；跨出去，神必與你同行。」", note: "今日小禮物：把你的運動鞋擺在顯眼的位置——讓它每天對你微笑，預告一場充滿汗水與喜樂的蛻變即將展開。" },
   { date: "2026-12-25", short: "12/25", left: "倒數第 10 天｜一份原型食物採購單", icon: "🛒", img: "assets/gifts/gift-06.webp", special: true, badge: "聖誕", ref: '同行金句', verse: "「吃進神所創造最原始的恩典，你的身體會用輕盈與活力向你道謝。」", note: "今日小禮物：送你一張「大地色彩尋寶圖」——下次逛超市時，試著只走生鮮蔬果與原型肉類區，把最天然的色彩放進購物籃裏。" },
@@ -6448,9 +6448,13 @@ function u21OpenAdventGift(g, playFull) {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   set('u21GcHead', `${g.short} · ${g.left}`);
   set('u21GcIcon', g.icon);
-  set('u21GcVerse', g.verse);
-  set('u21GcRef', g.ref);
-  set('u21GcNote', g.note);
+  set('u21GcVerse', g.verse || '');
+  set('u21GcRef', g.ref || '');
+  set('u21GcNote', g.note || '');
+  const refEl = document.getElementById('u21GcRef');
+  if (refEl) refEl.hidden = !g.ref;
+  const verseEl = document.getElementById('u21GcVerse');
+  if (verseEl) verseEl.hidden = !g.verse;
   const hintEl = document.getElementById('u21GcTapHint');
   if (hintEl) {
     hintEl.textContent = g.bonus ? '🎁 仲有一份冬至加碼驚喜！輕點拆開 ›' : '輕點禮物或任意處收下 ✓';
