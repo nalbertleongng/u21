@@ -578,6 +578,21 @@
   .u21-install-bar[hidden] { display: none; }
   /* 已裝 web app 時隱藏所有安裝入口：class 帶 display:inline-flex，需 !important 覆蓋 */
   .u21-install-entry[hidden], #u21AboutInstallEntry[hidden] { display: none !important; }
+  /* 新版本提示條：已開頁面／已裝 PWA 用戶唔使關掉重開，一撳即換版 */
+  #u21UpdateBar {
+    position: fixed; left: 12px; right: 12px; z-index: 130;
+    bottom: calc(200px + env(safe-area-inset-bottom, 0px));
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+    border-radius: 14px; background: var(--card); border: 1px solid var(--border);
+    box-shadow: var(--shadow-fab); font-size: .78rem; color: var(--ink);
+  }
+  #u21UpdateBar[hidden] { display: none !important; }
+  #u21UpdateBar span { flex: 1; font-weight: 700; }
+  #u21UpdateBar button {
+    border: 0; border-radius: 10px; padding: 6px 12px; font-weight: 800;
+    font-family: inherit; cursor: pointer; background: var(--rcc-blue); color: #fff;
+  }
+  body.u21-gate-open #u21UpdateBar { bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 99996; }
   .u21-install-bar span { flex: 1; font-weight: 700; }
   .u21-install-bar button { border: 0; border-radius: 10px; padding: 6px 12px; font-weight: 800; font-family: inherit; cursor: pointer; }
   #u21InstallBtn { background: var(--rcc-blue); color: #fff; }
@@ -3068,6 +3083,7 @@ function loadState() {
   if (typeof s.v6.synergyExp !== 'number') s.v6.synergyExp = 0;
   if (typeof s.v6.levelFloor !== 'number') s.v6.levelFloor = 0;
   if (typeof s.v6.scoreMigrated !== 'string') s.v6.scoreMigrated = '';
+  if (typeof s.v6.lastAutoDayDate !== 'string') s.v6.lastAutoDayDate = '';
   if (typeof s.v6.torchAmen !== 'number') s.v6.torchAmen = 18;
   if (!s.v6.weeklyJoined) s.v6.weeklyJoined = {};
   if (!s.v6.assessment || typeof s.v6.assessment !== 'object') s.v6.assessment = { before: null, after: null };
@@ -3421,6 +3437,24 @@ function checkDayAccess(t) {
   const a = getAssignedDay(); if (t <= a) return { ok:true };
   return { ok:false, reason:`Day ${t} 將按真實日程自動解鎖（目前開放至 Day ${a}）` };
 }
+/* 每日首次開 App 自動切換到當日對應 Day（開營後、非同工預覽、非連結指定 Day）；
+   同日內學員手動切回舊日子回看或補剔唔會被強行拉回。 */
+function u21SyncAssignedDay() {
+  try {
+    if (u21IsStaffPreview()) return;
+    if (Date.now() < u21GateTarget().getTime()) return;
+    const q = new URLSearchParams(location.search);
+    if (q.get('day') || q.get('d')) return;
+    const today = todayStr();
+    if (state.v6.lastAutoDayDate === today) return;
+    const assigned = getAssignedDay();
+    if (assigned >= 1 && assigned <= 21) {
+      state.currentDay = assigned;
+      state.v6.lastAutoDayDate = today;
+      saveState();
+    }
+  } catch (e) {}
+}
 
 /* 3-RING & ADDITIVE SCORING V2: 5 項核心操練各 +20 分（早/晚/靈/魂/體），靈修回應/五步全滴 +10 分，飲水達 2000ml +5 分，睡眠達 7h +5 分（皆二值，單日硬頂 120）；三環與積分同源 */
 function calcDayRings(dNum) {
@@ -3585,9 +3619,10 @@ function playPillar(kind) {
     renderAll();
     /* 8:30 用全屏頁呈現，唔再喺首頁中間弹出／auto-scroll */
     if (url) u21OpenLive();
+    const isSun = d.day % 7 === 0;
     showSnack(newly
-      ? '✨ 進入 20:30「八點半直播」，已自動推進「靈」環！'
-      : '▶ 正在開啟 20:30「八點半直播」');
+      ? (isSun ? '✨ 進入「主日崇拜」，已自動推進「靈」環！' : '✨ 進入 20:30「八點半直播」，已自動推進「靈」環！')
+      : (isSun ? '▶ 正在開啟「主日崇拜」' : '▶ 正在開啟 20:30「八點半直播」'));
   }
 }
 
@@ -3908,11 +3943,13 @@ let u21TranscriptSig = '';
 
 function u21GetTargetMorningDate(dayNum) {
   const qs = new URLSearchParams(window.location.search);
-  /* 測試開關 ?testNov=1：用 2026/11 有稿嘅 21 個平日（11/2–11/30）驗證逐日抓取同回看；
-     只喺網址帶参数先生效，不影響正式 2027/1/4 開營邏輯。morningStart 仍可手動覆蓋。 */
+  /* 正式開營（2027/1/4–1/24）按真實日曆逐日一對一對應（Day 1 = 1/4 … Day 21 = 1/24）；
+     測試開關 ?testNov=1 同樣按連續日曆對應（2026/11/2 週一起算 21 日，Day 6 = 11/7 週六、Day 7 = 11/8 週日），
+     當該日官網冇稿就會顯示「天天靈聽今日暫停」，唔會跳去另一日。
+     只有明確帶 ?skipWeekend=1 時先會跳過週末。 */
   const testNov = qs.get('testNov') === '1';
-  const overrideStart = qs.get('morningStart') || (testNov ? '2026-11-01' : '');
-  const skipWeekend = qs.get('skipWeekend') !== '0';
+  const overrideStart = qs.get('morningStart') || (testNov ? '2026-11-02' : '');
+  const skipWeekend = qs.get('skipWeekend') === '1';
   const raw = overrideStart || (typeof u21Shared !== 'undefined' && u21Shared && u21Shared.officialStartDate) || '2027-01-04';
   const m = String(raw).match(/^(\d{4})-(\d{2})-(\d{2})/);
   const base = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(2027, 0, 4);
@@ -4073,7 +4110,13 @@ function u21WriteWpCache(cacheKey, data) {
   } catch (e) {}
 }
 
-function u21PickLangPair(posts, dateLabel) {
+function u21WpTitleDateVal(title) {
+  const m = String(title || '').match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
+  if (!m) return 0;
+  return Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]);
+}
+
+function u21PickLangPair(posts, dateLabel, strictDate) {
   let postC = null, postM = null;
   const pick = (requireDate) => {
     posts.forEach(p => {
@@ -4084,7 +4127,10 @@ function u21PickLangPair(posts, dateLabel) {
     });
   };
   pick(true);
-  if (!postC && !postM) pick(false);
+  if (!postC && !postM) {
+    if (strictDate && dateLabel) return null;
+    pick(false);
+  }
   if (!postC && posts.length) postC = posts[0];
   if (!postM) postM = postC;
   if (!postC && !postM) return null;
@@ -4108,20 +4154,18 @@ async function u21FetchMorningWp(dayNum) {
       const res = await fetch(qUrl);
       if (res.ok) {
         const posts = await res.json();
-        if (Array.isArray(posts) && posts.length) parsed = u21PickLangPair(posts, target.label);
-      }
-      if (!parsed) {
-        const res2 = await fetch(`${U21_WP_API}?per_page=8&_fields=id,date,title,link,content`);
-        if (res2.ok) {
-          const posts2 = await res2.json();
-          if (Array.isArray(posts2) && posts2.length) parsed = u21PickLangPair(posts2, '');
-        }
+        if (Array.isArray(posts) && posts.length) parsed = u21PickLangPair(posts, target.label, true);
+        /* 成功連上官網但當日（例如週六／主日）未有對應日期文章 → 明確標記「今日暫停」，
+           絕不夾硬借用另一日（例如 11/9 或上週五）嘅文章充數。 */
+        if (!parsed) parsed = { paused: true, dateLabel: target.label };
       }
     } catch (e) {}
     delete u21MorningWpPending[dayNum];
     if (parsed) {
       u21MorningWpMem[dayNum] = parsed;
-      u21WriteWpCache(target.key, parsed);
+      const now = new Date();
+      const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+      if (!parsed.paused || target.key !== todayKey) u21WriteWpCache(target.key, parsed);
     }
     return parsed;
   })();
@@ -4144,6 +4188,17 @@ function u21RenderTranscriptFallback(body, d) {
 
 function u21RenderTranscriptPost(body, d, pair) {
   const isM = u21AudioLang === 'M';
+  if (pair && pair.paused) {
+    body.innerHTML = `
+      <div class="ts-kicker">☀️ ${isM ? '天天灵听' : '天天靈聽'} · DAY ${d.day} · ${u21TranscriptDateTag(d.day)}</div>
+      <h2 class="ts-title">${isM ? '天天灵听今日暂停' : '天天靈聽今日暫停'}</h2>
+      <div class="ts-body" style="font-size:${u21ScriptFontPx}px">
+        <p style="color:rgba(255,255,255,.82)">${isM
+          ? '今日未有《天天灵听》更新，欢迎细读今日经文，或到主页参与聚会／重温过往集数。'
+          : '今日未有《天天靈聽》更新，歡迎細讀今日經文，或到主頁參與聚會／重溫過往集數。'}</p>
+      </div>`;
+    return;
+  }
   const post = pair && (isM ? (pair.M || pair.C) : (pair.C || pair.M));
   if (!post || (!post.content.length && !post.scripture.length)) {
     u21RenderTranscriptFallback(body, d);
@@ -4368,6 +4423,12 @@ function u21ToggleAudio() {
 }
 function u21AudioFallback() {
   const d = DAYS[state.currentDay - 1], custom = u21GetMorningUrl(d.day);
+  const wp = u21MorningWpMem && u21MorningWpMem[d.day];
+  if (wp && wp.paused && !custom) {
+    showSnack('☀️ 天天靈聽今日暫停');
+    u21HideDock();
+    return;
+  }
   if (custom) {
     u21Exclusive('video');
     theaterMode = 'morning'; renderTheater();
@@ -4448,6 +4509,14 @@ function playMorningAudio(lang) {
   playTone(isDayComplete(d.day) && !wasComplete ? 'levelup' : 'exp');
   if (isDayComplete(d.day) && !wasComplete) fireConfetti();
   renderAll();
+  const wp = u21MorningWpMem && u21MorningWpMem[d.day];
+  if (wp && wp.paused && !u21GetMorningUrl(d.day)) {
+    u21StopAudio();
+    showSnack('☀️ 天天靈聽今日暫停');
+    u21RefreshAudioUI();
+    try { if (typeof u21OpenStory === 'function') u21OpenStory(1); } catch (e) {}
+    return;
+  }
   const a = u21GetAudio();
   if (!a) return;
   u21AudioHidden = false;
@@ -4771,11 +4840,11 @@ function renderHome() {
           </div>
           <div class="fit-pillar-box live">
             <div>
-              <div style="font-size:.72rem;font-weight:700;color:var(--fit-red)">每晚 20:30 聚集（+20 分 · 靈）</div>
+              <div style="font-size:.72rem;font-weight:700;color:var(--fit-red)">${d.day % 7 === 0 ? '主日聚集（+20 分 · 靈）' : '每晚 20:30 聚集（+20 分 · 靈）'}</div>
               <div style="font-weight:800;font-size:.94rem;margin-top:2px">${d.day % 7 === 0 ? '主日崇拜' : '八點半直播'}</div>
             </div>
             <button class="btn ${ds.evening ? 'btn-mint' : 'btn-blue'}" style="width:100%" onclick="playPillar('evening')">
-              ${ds.evening ? '✓ 已自動完成・重溫' : (liveUrl ? '▶ 進入 20:30 直播' : '▶ 參與今晚 20:30')}
+              ${ds.evening ? '✓ 已自動完成・重溫' : (d.day % 7 === 0 ? (liveUrl ? '▶ 進入主日崇拜' : '▶ 參與主日崇拜') : (liveUrl ? '▶ 進入 20:30 直播' : '▶ 參與今晚 20:30'))}
             </button>
             <button class="u21-live-sync-note" id="u21LiveSyncNote" type="button" onclick="u21OpenSyncModal()" title="直播連結同步狀態" hidden>共享版本</button>
           </div>
@@ -7500,7 +7569,7 @@ function u21CloseGate() {
   if (!gate || gate.hidden) return;
   gate.style.transition = 'opacity .45s ease';
   gate.style.opacity = '0';
-  setTimeout(() => { gate.hidden = true; gate.style.opacity = ''; gate.style.transition = ''; renderAll(); }, 470);
+  setTimeout(() => { gate.hidden = true; gate.style.opacity = ''; gate.style.transition = ''; u21SyncAssignedDay(); renderAll(); }, 470);
 }
 /* ===== 同工預覽入口（2026-12-09 簡化）=====
    1) 倒數頁底部小字連點 5 下 → 直接開啟同工預覽（21 天全解鎖）
@@ -7548,6 +7617,7 @@ function u21InitGate() {
 migrateScoringV2(state);
 window._u21LastLevel = calcStats().level;
 u21InitRelay();
+u21SyncAssignedDay();
 renderAll();
 u21BuildDock();
 /* S1：開站讀取隨站發布嘅共享設定檔（no-store）；讀唔到就用內建預設，離線／file:// 都唔會壞 */
@@ -7568,6 +7638,12 @@ u21SyncThemeButtons();
   <span>📲 加入主畫面，隨時開啟</span>
   <button id="u21InstallBtn" type="button">安裝</button>
   <button id="u21InstallClose" type="button" aria-label="關閉">×</button>
+</div>
+
+<!-- 新版本提示：發現新 SW 時顯示，由用戶撳一下即換版，唔使關掉重開兩三次 -->
+<div id="u21UpdateBar" hidden>
+  <span>✨ 已有新版本</span>
+  <button type="button" onclick="u21ApplyUpdate()">立即更新</button>
 </div>
 
 <!-- PWA 安裝説明彈窗：書面語、大字、分享圖示；不顯示連結 -->
@@ -7593,9 +7669,43 @@ u21SyncThemeButtons();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js?sharecode=W6AZEGXQPG', { scope: './' })
+      .then(function (reg) {
+        /* 由背景／其他分頁返嚟時主動檢查更新，縮短 SW 腳本檢查間隔 */
+        function checkUpdate() { try { reg.update(); } catch (e) {} }
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') checkUpdate();
+        });
+        window.addEventListener('focus', checkUpdate);
+        /* 發現新 SW 且目前已有 controller → 顯示提示條，由用戶決定何時換版 */
+        reg.addEventListener('updatefound', function () {
+          var installing = reg.installing;
+          if (!installing) return;
+          installing.addEventListener('statechange', function () {
+            if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+              var bar = document.getElementById('u21UpdateBar');
+              if (bar) bar.hidden = false;
+            }
+          });
+        });
+      })
       .catch(function (err) { console.warn('[u21] service worker register failed:', err); });
   });
 }
+/* 一撳即換版：叫新 SW skipWaiting，接管後自動 reload 一次；
+   只喺用戶撳掣後先註冊 controllerchange，避免首次安裝 SW 無故重載 */
+window.u21ApplyUpdate = function () {
+  if (!('serviceWorker' in navigator)) return;
+  var bar = document.getElementById('u21UpdateBar');
+  if (bar) bar.hidden = true;
+  var done = false;
+  function finish() { if (done) return; done = true; window.location.reload(); }
+  navigator.serviceWorker.addEventListener('controllerchange', finish, { once: true });
+  navigator.serviceWorker.getRegistration().then(function (reg) {
+    var target = (reg && (reg.waiting || reg.installing)) || navigator.serviceWorker.controller;
+    if (target) target.postMessage({ type: 'SKIP_WAITING' });
+    setTimeout(finish, 1200); /* 新 SW 已自動 skipWaiting 時嘅兜底重載 */
+  }).catch(function () { finish(); });
+};
 /* 已安裝為 web app（PWA standalone／iOS 加到主畫面）時，所有安裝入口都唔需要顯示 */
 window.u21IsStandalone = function () {
   try {

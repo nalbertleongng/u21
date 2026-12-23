@@ -1,16 +1,16 @@
 /* 更新21 PWA — Service Worker v10（2026-12-15，倒數每日小禮物 15 張插畫彈出卡片）
    平台規則：裸靜態資源 403，所有同源資源必須帶 sharecode；本 SW 會自動補上。
    離線外殼：App 主檔 + S1 共享設定 + 封面 + Day1 兩圖卡 + favicon + icons + manifest。
-   策略（v4 加速首次之後的載入）：
-     - 導航／首頁 index.html：stale-while-revalidate — 有快取即刻顯示（第 2 次起秒開，
-       唔使再等 368KB 從網絡慢慢落），同時背景靜默抓新版更新快取；下次開就用新版。
-       首次造訪／快取未建立仍走網絡（呢次躲唔到，但只會發生一次）。
+   策略（v58 起改為「第一次重開就見新版」）：
+     - 導航／首頁 index.html：network-first — 先抓網絡新版並更新快取，
+       慢網／離線 1.5s 逾時即回快取保持秒開；首次造訪／快取未建立仍走網絡。
+       （舊版 SWR 要重開兩次先換殼，已廢除。）
      - daily.json（共享設定）：維持 network-first，確保同工改嘅直播設定即時生效（檔案得 784B）。
      - 其餘同源靜態：cache-first，miss 時網絡回填。
    跨域（123health mp3 / Google Fonts / YouTube / FB）一律不攔截。
    注意：sharecode 寫死兩處（本檔 SHARE 常數 + manifest.webmanifest），將來換碼要同步改。 */
 const SHARE = 'W6AZEGXQPG';
-const CACHE = 'u21-v57-20261223';
+const CACHE = 'u21-v59-20261224';
 const BASE = self.location.href;
 
 const abs = (p) => new URL(p, BASE).href;
@@ -54,6 +54,11 @@ self.addEventListener('install', (e) => {
   );
 });
 
+/* 用戶撳「立即更新」時，讓 waiting 中新 SW 即刻接管 */
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
@@ -80,9 +85,10 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  /* 導航／首頁：stale-while-revalidate
-     有快取 → 即刻回快取（秒開，唔使等 368KB），背景靜默抓新版存快取；
-     無快取（首次）→ 等網絡，離線則回落快取（如有）。 */
+  /* 導航／首頁：network-first（1.5s 逾時回落快取）
+     目的：上線後第一次重開就見到新版，唔使好似 SWR 咁等第二次；
+     慢網／離線 1.5s 內回快取保持秒開，網絡其後仍會靜默更新快取。
+     無快取（首次）→ 等網絡；失敗則交還瀏覽器。 */
   if (isNav) {
     e.respondWith(
       caches.match(NAV_KEY).then((cached) => {
@@ -93,14 +99,15 @@ self.addEventListener('fetch', (e) => {
               caches.open(CACHE).then((c) => c.put(NAV_KEY, copy));
             }
             return res;
-          });
-        /* 有快取：即刻顯示，背景更新（更新失敗就算，唔影響顯示） */
-        if (cached) {
-          e.waitUntil(network.catch(() => null));
-          return cached;
-        }
-        /* 無快取：首次，等網絡；離線則空手而回交瀏覽器 */
-        return network.catch(() => caches.match(NAV_KEY));
+          })
+          .catch(() => cached || fetch(url));
+        if (!cached) return network;
+        let timer;
+        const fallback = new Promise((resolve) => {
+          timer = setTimeout(() => resolve(cached), 1500);
+        });
+        return Promise.race([network, fallback])
+          .then((res) => { clearTimeout(timer); return res; });
       })
     );
     return;
