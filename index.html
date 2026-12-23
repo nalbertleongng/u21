@@ -7661,15 +7661,27 @@ u21SyncThemeButtons();
 <script>
 /* Service Worker：裸 sw.js 會 403，必須帶 sharecode；scope 保持根目錄 */
 if ('serviceWorker' in navigator) {
+  var u21HadSwController = !!navigator.serviceWorker.controller;
+  function u21ShowUpdateBar() {
+    var bar = document.getElementById('u21UpdateBar');
+    if (bar) bar.hidden = false;
+  }
+  /* 新 SW 喺背景 activate 並接管舊頁（常見於 iOS PWA 從背景喚醒）→ 立即顯示更新條 */
+  navigator.serviceWorker.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'SW_UPDATED' && u21HadSwController) u21ShowUpdateBar();
+  });
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js?sharecode=W6AZEGXQPG', { scope: './' })
+    navigator.serviceWorker.register('sw.js?sharecode=W6AZEGXQPG', { scope: './', updateViaCache: 'none' })
       .then(function (reg) {
-        /* 由背景／其他分頁返嚟時主動檢查更新，縮短 SW 腳本檢查間隔 */
+        /* 由背景／其他分頁／iOS bfcache 返嚟時主動檢查更新，繞過 HTTP 快取 */
         function checkUpdate() { try { reg.update(); } catch (e) {} }
         document.addEventListener('visibilitychange', function () {
           if (document.visibilityState === 'visible') checkUpdate();
         });
         window.addEventListener('focus', checkUpdate);
+        window.addEventListener('pageshow', function (ev) { if (ev.persisted) checkUpdate(); });
+        /* 若打開頁面時已有新 SW 處於 waiting 狀態，立即顯示提示條 */
+        if (reg.waiting && navigator.serviceWorker.controller) u21ShowUpdateBar();
         /* 發現新 SW 且目前已有 controller → 顯示提示條，由用戶決定何時換版 */
         reg.addEventListener('updatefound', function () {
           var installing = reg.installing;

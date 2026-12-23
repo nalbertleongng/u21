@@ -10,8 +10,9 @@
    跨域（123health mp3 / Google Fonts / YouTube / FB）一律不攔截。
    注意：sharecode 寫死兩處（本檔 SHARE 常數 + manifest.webmanifest），將來換碼要同步改。 */
 const SHARE = 'W6AZEGXQPG';
-const CACHE = 'u21-v60-20261224';
+const CACHE = 'u21-v61-20261224';
 const BASE = self.location.href;
+const BASE_DIR = new URL('./', BASE).pathname;
 
 const abs = (p) => new URL(p, BASE).href;
 const SHELL = [
@@ -49,7 +50,13 @@ function normalize(req) {
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
+      .then((cache) => Promise.allSettled(
+        SHELL.map((u) => {
+          const isCore = u === NAV_KEY || u === DAILY_KEY || u === abs('./?sharecode=' + SHARE);
+          return fetch(u, isCore ? { cache: 'no-store' } : undefined)
+            .then((res) => (res && res.ok ? cache.put(u, res) : null));
+        })
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -64,6 +71,10 @@ self.addEventListener('activate', (e) => {
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll ? self.clients.matchAll({ type: 'window', includeUncontrolled: true }) : [])
+      .then((clients) => {
+        clients.forEach((c) => { try { c.postMessage({ type: 'SW_UPDATED', cache: CACHE }); } catch (err) {} });
+      })
   );
 });
 
@@ -75,7 +86,7 @@ self.addEventListener('fetch', (e) => {
   if (!url) return;
 
   const reqPath = new URL(url).pathname;
-  const isIndexPath = reqPath === '/' || reqPath.endsWith('/index.html');
+  const isIndexPath = reqPath === BASE_DIR || reqPath === BASE_DIR + 'index.html' || reqPath === '/' || reqPath.endsWith('/index.html');
   const isNav = req.mode === 'navigate' && isIndexPath;
   const isDaily = reqPath.replace(/\/$/, '') === new URL(DAILY_KEY).pathname.replace(/\/$/, '');
 
