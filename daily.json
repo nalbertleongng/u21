@@ -1,6 +1,6 @@
 {
   "schema": "u21-shared-v1",
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-12-23",
   "note": "共享區：只放同工發布嘅公開內容（8:30 直播、天天靈聽連結、每日圖卡、教導音檔、官方日程）。個人進度、隊伍名單、偏好一律唔放入嚟。同工喺後台改完按「匯出共享設定檔」，把下載嘅 daily.json 放回專案根目錄並重新發布，全部人下次開站就會見到。",
   "officialStartDate": "2027-01-04",
   "morningUrls": {},
@@ -10,8 +10,88 @@
   },
   "dayCards": {
     "1": [
-      { "src": "assets/day-01-a.jpg", "caption": "健康知識・屬靈原則" },
-      { "src": "assets/day-01-b.jpg", "caption": "今日經文・體魂靈菜單・教練金句" }
+      { "src": "assets/cards/day-01-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-01-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "2": [
+      { "src": "assets/cards/day-02-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-02-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "3": [
+      { "src": "assets/cards/day-03-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-03-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "4": [
+      { "src": "assets/cards/day-04-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-04-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "5": [
+      { "src": "assets/cards/day-05-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-05-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "6": [
+      { "src": "assets/cards/day-06-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-06-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "7": [
+      { "src": "assets/cards/day-07-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-07-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "8": [
+      { "src": "assets/cards/day-08-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-08-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "9": [
+      { "src": "assets/cards/day-09-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-09-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "10": [
+      { "src": "assets/cards/day-10-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-10-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "11": [
+      { "src": "assets/cards/day-11-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-11-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "12": [
+      { "src": "assets/cards/day-12-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-12-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "13": [
+      { "src": "assets/cards/day-13-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-13-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "14": [
+      { "src": "assets/cards/day-14-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-14-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "15": [
+      { "src": "assets/cards/day-15-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-15-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "16": [
+      { "src": "assets/cards/day-16-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-16-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "17": [
+      { "src": "assets/cards/day-17-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-17-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "18": [
+      { "src": "assets/cards/day-18-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-18-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "19": [
+      { "src": "assets/cards/day-19-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-19-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "20": [
+      { "src": "assets/cards/day-20-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-20-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
+    ],
+    "21": [
+      { "src": "assets/cards/day-21-a.webp", "caption": "健康知識・屬靈原則" },
+      { "src": "assets/cards/day-21-b.webp", "caption": "今日經文・體魂靈菜單・教練金句" }
     ]
   }
 }

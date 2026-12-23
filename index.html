@@ -3149,16 +3149,17 @@ function u21CheckLevelUp(dayJustClosed) {
    內建預設令 file:// 離線預覽都有 Day 1 圖卡；線上成功讀到 daily.json 會覆蓋。 */
 const U21_SHARED_FALLBACK = {
   schema: 'u21-shared-v1',
-  updatedAt: '2026-11-26',
+  updatedAt: '2026-12-23',
   officialStartDate: '2027-01-04',
   morningUrls: {}, liveUrls: {},
   teachingAudio: { '1': 'assets/day01-teaching-cantonese.mp3' },
-  dayCards: {
-    '1': [
-      { src: 'assets/day-01-a.jpg', caption: '健康知識・屬靈原則' },
-      { src: 'assets/day-01-b.jpg', caption: '今日經文・體魂靈菜單・教練金句' }
-    ]
-  }
+  dayCards: Object.fromEntries(Array.from({ length: 21 }, (_, i) => {
+    const num = String(i + 1), pad = num.padStart(2, '0');
+    return [num, [
+      { src: `assets/cards/day-${pad}-a.webp`, caption: '健康知識・屬靈原則' },
+      { src: `assets/cards/day-${pad}-b.webp`, caption: '今日經文・體魂靈菜單・教練金句' }
+    ]];
+  }))
 };
 let u21Shared = U21_SHARED_FALLBACK;
 /* 已發布 snapshot：u21LoadShared() 讀到嘅原始线上值，唔會被 saveAdminLive() 嘅本機預覽污染。
@@ -3351,7 +3352,7 @@ function u21FiveThingsCardsHtml(d) {
   if (!cards.length) return '';
   const thumbs = cards.map((c, i) => `
     <button class="u21-card-thumb" onclick="u21OpenLightbox(${i})" aria-label="放大圖卡 ${i + 1}">
-      <img src="${escapeAttr(c.src)}" alt="${escapeAttr(c.caption || ('Day ' + d.day + ' 圖卡 ' + (i + 1)))}" loading="lazy">
+      <img src="${escapeAttr(typeof u21AssetUrl === 'function' ? u21AssetUrl(c.src) : c.src)}" alt="${escapeAttr(c.caption || ('Day ' + d.day + ' 圖卡 ' + (i + 1)))}" loading="lazy" decoding="async">
       <span>${escapeHtml(c.caption || ('圖卡 ' + (i + 1)))}</span>
     </button>`).join('');
   return `
@@ -3361,7 +3362,8 @@ function u21OpenLightbox(i) {
   const cards = u21GetDayCards(state.currentDay), box = document.getElementById('u21Lightbox');
   const img = document.getElementById('u21LightboxImg'), cap = document.getElementById('u21LightboxCap');
   if (!box || !img || !cards[i]) return;
-  img.src = cards[i].src; img.alt = cards[i].caption || '';
+  img.src = (typeof u21AssetUrl === 'function') ? u21AssetUrl(cards[i].src) : cards[i].src;
+  img.alt = cards[i].caption || '';
   if (cap) cap.textContent = cards[i].caption || '';
   box.classList.add('open');
 }
