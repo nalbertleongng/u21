@@ -4424,18 +4424,12 @@ function u21ToggleAudio() {
 function u21AudioFallback() {
   const d = DAYS[state.currentDay - 1], custom = u21GetMorningUrl(d.day);
   const wp = u21MorningWpMem && u21MorningWpMem[d.day];
-  if (wp && wp.paused && !custom) {
-    showSnack('☀️ 天天靈聽今日暫停');
-    u21HideDock();
-    return;
-  }
   if (custom) {
     u21Exclusive('video');
     theaterMode = 'morning'; renderTheater();
     showSnack('今日 mp3 載入失敗，已改播同工貼的影片');
   } else {
-    speakScripture(`${d.ref}。${d.script}`.replace(/'/g,'').replace(/"/g,''));
-    showSnack('今日 mp3 載入失敗，已改為朗讀今日經文');
+    showSnack(wp && wp.paused ? '☀️ 天天靈聽今日暫停' : '☀️ 今日未有《天天靈聽》音檔');
   }
   u21HideDock();
 }
