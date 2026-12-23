@@ -4117,12 +4117,19 @@ function u21RenderTranscriptPost(body, d, pair) {
 
   const contentHtml = post.content.map(p => `<p>${escapeHtml(p)}</p>`).join('');
   const scriptureTitle = post.scriptureRef || (isM ? '今日经文' : '今日經文');
+  let seenVerse = false;
   const scriptureRows = post.scripture.map(v => {
     if (v.num) {
+      seenVerse = true;
       return `<div class="ts-verse-row"><span class="ts-verse-num">${escapeHtml(v.num)}</span><span class="ts-verse-txt">${escapeHtml(v.text)}</span></div>`;
     }
     if (post.scriptureRef && post.scriptureRef.includes(v.text)) return '';
-    return `<div class="ts-verse-ref">${escapeHtml(v.text)}</div>`;
+    /* 只有經文開始前、含章節號（如「箴21:1-31」）嘅短標題先用 .ts-verse-ref；
+       箴言／詩篇等第二行續句維持同色同字型並對齊經文縮排 */
+    if (!seenVerse && /\d+\s*[:：]\s*\d+/.test(v.text) && v.text.length <= 24) {
+      return `<div class="ts-verse-ref">${escapeHtml(v.text)}</div>`;
+    }
+    return `<div class="ts-verse-row"><span class="ts-verse-num"></span><span class="ts-verse-txt">${escapeHtml(v.text)}</span></div>`;
   }).join('');
   const scriptureHtml = post.scripture.length
     ? `<details class="ts-scripture-fold">
