@@ -3694,37 +3694,18 @@ function playGiftPop(delay = 0, special = false, music = '') {
         });
         return;
       }
-      /* 8-bit 復古電玩法寶登場音效（原創 5 音：嗒-嗒-嗒-嗒-嗒~~~~~~~~） */
-      const tone8 = (freq, dt, dur, vol, cutoff = 2600) => {
-        const s = when + dt;
-        const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
-        o.type = 'square'; o.frequency.setValueAtTime(freq, s);
-        lp.type = 'lowpass'; lp.frequency.setValueAtTime(cutoff, s);
-        g.gain.setValueAtTime(0.0001, s);
-        g.gain.exponentialRampToValueAtTime(vol, s + 0.01);
-        g.gain.setValueAtTime(vol * 0.85, s + Math.max(0.018, dur * 0.68));
-        g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
-        o.connect(lp); lp.connect(g); g.connect(ctx.destination);
-        o.start(s); o.stop(s + dur + 0.02);
-        u21GiftAudioNodes.push(o);
-        const o2 = ctx.createOscillator(), g2 = ctx.createGain();
-        o2.type = 'triangle'; o2.frequency.setValueAtTime(freq * 2, s);
-        g2.gain.setValueAtTime(0.0001, s);
-        g2.gain.exponentialRampToValueAtTime(vol * 0.42, s + 0.012);
-        g2.gain.exponentialRampToValueAtTime(0.0001, s + dur * 0.92);
-        o2.connect(g2); g2.connect(ctx.destination);
-        o2.start(s); o2.stop(s + dur + 0.02);
-        u21GiftAudioNodes.push(o2);
-      };
-      [
-        [392.00, 0.03, 0.09],  // G4 嗒
-        [493.88, 0.12, 0.09],  // B4 嗒
-        [587.33, 0.21, 0.09],  // D5 嗒
-        [659.25, 0.30, 0.09],  // E5 嗒
-        [783.99, 0.39, 1.05],  // G5 嗒~~~~~~~~（拉長尾韻）
-      ].forEach(([f, dt, d]) => tone8(f, dt, d, 0.095));
-      tone8(1174.66, 0.41, 1.00, 0.055, 3800);
-      if (special) tone8(987.77, 0.40, 1.02, 0.06, 3400);
+      if (special) {
+        const shine = ctx.createOscillator(), sg = ctx.createGain();
+        shine.type = 'triangle';
+        shine.frequency.setValueAtTime(880, when + .08);
+        shine.frequency.exponentialRampToValueAtTime(1318, when + .26);
+        sg.gain.setValueAtTime(.001, when + .08);
+        sg.gain.exponentialRampToValueAtTime(.07, when + .12);
+        sg.gain.exponentialRampToValueAtTime(.001, when + .28);
+        shine.connect(sg); sg.connect(ctx.destination);
+        shine.start(when + .08); shine.stop(when + .29);
+        u21GiftAudioNodes.push(shine);
+      }
     };
     if (ctx.state === 'suspended' && ctx.resume) ctx.resume().then(go).catch(() => {});
     else go();
