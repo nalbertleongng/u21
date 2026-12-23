@@ -3694,6 +3694,59 @@ function playGiftPop(delay = 0, special = false, music = '') {
         });
         return;
       }
+      if (music === 'joy-to-the-world') {
+        /* 12/25 聖誕節加碼專屬：完整版 8-bit 星光八音盒《普世歡騰 Joy to the World》（公有領域，約 14 秒） */
+        const N = {
+          F3:174.61, G3:196.00, A3:220.00, B3:246.94,
+          C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88,
+          C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880.00, B5:987.77, C6:1046.50
+        };
+        const chime = (freq, start, dur, type, vol, cutoff = 4600) => {
+          const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+          o.type = type; o.frequency.setValueAtTime(freq, start);
+          lp.type = 'lowpass'; lp.frequency.setValueAtTime(cutoff, start);
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.exponentialRampToValueAtTime(vol, start + 0.012);
+          g.gain.setValueAtTime(vol * 0.78, start + Math.max(0.02, dur * 0.68));
+          g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          o.connect(lp); lp.connect(g); g.connect(ctx.destination);
+          o.start(start); o.stop(start + dur + 0.03);
+          u21GiftAudioNodes.push(o);
+        };
+        const q = 0.37; // 明亮喜樂 2/4 節奏（全曲約 14 秒）
+        const mel = [
+          ['C6',1],['B5',0.75],['A5',0.25],['G5',1.5],['F5',0.5],['E5',1],['D5',1],['C5',1.5],
+          ['G5',0.5],['A5',1.5],['A5',0.5],['B5',1.5],['B5',0.5],['C6',2],
+          ['C6',0.5],['C6',0.5],['B5',0.5],['A5',0.5],['G5',0.5],['G5',0.75],['F5',0.25],['E5',0.5],
+          ['C6',0.5],['C6',0.5],['B5',0.5],['A5',0.5],['G5',0.5],['G5',0.75],['F5',0.25],['E5',1],
+          ['E5',0.5],['E5',0.5],['E5',0.5],['E5',0.25],['F5',0.25],['G5',1.5],['F5',0.25],['E5',0.25],
+          ['D5',0.5],['D5',0.5],['D5',0.25],['E5',0.25],['F5',1.5],['E5',0.25],['D5',0.25],
+          ['E5',0.5],['C6',1],['A5',0.5],['G5',0.75],['F5',0.25],['E5',0.5],['F5',0.5],['E5',1],['D5',1],['C5',3.5]
+        ];
+        const bass = [
+          [0,'C4',2],[2,'C4',1.5],[3.5,'F3',0.5],[4,'C4',1],[5,'G3',1],[6,'C4',2],
+          [8,'F3',2],[10,'G3',2],[12,'C4',2.5],
+          [14.5,'C4',2],[16.5,'C4',2],[18.5,'C4',2],[20.5,'C4',2],
+          [22.5,'C4',2],[24.5,'C4',2],[26.5,'G3',2],[28.5,'G3',1.5],
+          [30,'C4',1.5],[31.5,'F3',1],[32.5,'C4',1],[33.5,'G3',1],[34.5,'C4',3.5]
+        ];
+        let mt = when + 0.08;
+        mel.forEach(([note, beats]) => {
+          const dur = beats * q;
+          chime(N[note], mt, dur * 0.92, 'sine', 0.115, 5200);
+          chime(N[note] * 0.5, mt, dur * 0.84, 'triangle', 0.06, 2400);
+          mt += dur;
+        });
+        bass.forEach(([off, note, beats]) => {
+          const st = when + 0.08 + off * q;
+          chime(N[note], st, beats * q * 0.86, 'triangle', 0.065, 1600);
+        });
+        const endT = mt - 3.5 * q;
+        chime(N.E5, endT + 0.03, 1.25, 'sine', 0.06, 4200);
+        chime(N.G5, endT + 0.06, 1.25, 'sine', 0.055, 4800);
+        chime(N.C6, endT + 0.09, 1.20, 'sine', 0.05, 5600);
+        return;
+      }
       if (special) {
         const shine = ctx.createOscillator(), sg = ctx.createGain();
         shine.type = 'triangle';
@@ -6417,7 +6470,7 @@ const U21_ADVENT_GIFTS = [
     bonus: { date: "2026-12-24", short: "12/24", left: "平安夜限定加碼驚喜！｜一份無負擔的平安", icon: "🎟️", img: "assets/gifts/gift-05-bonus.webp", special: true, music: "silent-night", ref: "平安夜祝福", note: "送你一張「節日大餐免罪券」——今晚安心享受平安夜聚餐，不帶內疚地吃，餐後多散步 15 分鐘就足夠！", verse: "「平安夜的真平安，在於那位愛你的耶穌為你降生。願在溫暖的夜色中，享受身心靈的平靜與安穩。平安夜快樂！」" } },
   { date: "2026-12-25", short: "12/25", left: "倒數第 10 天｜一份原型食物採購單", icon: "🛒", img: "assets/gifts/gift-06.webp", special: true, badge: "聖誕", ref: '同行金句', verse: "「吃進神所創造最原始的恩典，你的身體會用輕盈與活力向你道謝。」", note: "今日小禮物：送你一張「大地色彩尋寶圖」——下次逛超市時，試著只走生鮮蔬果與原型肉類區，把最天然的色彩放進購物籃裏。",
     bonusHint: "🎁 仲有一份聖誕節限定加碼驚喜！輕點拆開 ›",
-    bonus: { date: "2026-12-25", short: "12/25", left: "聖誕節限定加碼驚喜！｜一份最珍貴的禮物", icon: "🌟", img: "assets/gifts/gift-06-bonus.webp", special: true, ref: "聖誕祝福", note: "送你一份「神親手打包的無條件接納」——今天找一個片刻停下來，感謝神把耶穌基督這份最偉大的禮物賜給了你。", verse: "「世界忙著拆開包裝精美的禮物，但今天，願你看見自己就是神眼中那份無價的寶貝。願聖誕的真光點亮你的生命，帶給你嶄新的力量、健康與喜樂，去迎接即將蛻變的自己。聖誕快樂！」" } },
+    bonus: { date: "2026-12-25", short: "12/25", left: "聖誕節限定加碼驚喜！｜一份最珍貴的禮物", icon: "🌟", img: "assets/gifts/gift-06-bonus.webp", special: true, music: "joy-to-the-world", ref: "聖誕祝福", note: "送你一份「神親手打包的無條件接納」——今天找一個片刻停下來，感謝神把耶穌基督這份最偉大的禮物賜給了你。", verse: "「世界忙著拆開包裝精美的禮物，但今天，願你看見自己就是神眼中那份無價的寶貝。願聖誕的真光點亮你的生命，帶給你嶄新的力量、健康與喜樂，去迎接即將蛻變的自己。聖誕快樂！」" } },
   { date: "2026-12-26", short: "12/26", left: "倒數第 9 天｜一句給自己的肯定", icon: "🪞", img: "assets/gifts/gift-07.webp", ref: '同行金句', verse: "「你不是因為『不夠好』才要改變，只是因為想盡力活出神榮耀的樣式而已。」", note: "今日小禮物：對著鏡子裡的自己說聲「辛苦了」——接納此刻最真實的體態與狀態，不批判、不嫌棄，只帶著愛去雕塑。" },
   { date: "2026-12-27", short: "12/27", left: "倒數第 8 天｜一盞提前關掉的燈", icon: "🌙", img: "assets/gifts/gift-08.webp", ref: '同行金句', verse: "「把明日的憂慮交託給主，你只管在祂的懷抱裡安心修復、重新得力。」", note: "今日小禮物：送你「提前 30 分鐘的星光時間」——今晚試著早半小時放下螢幕，讓褪黑激素與平靜安穩一起悄悄降臨。" },
   { date: "2026-12-28", short: "12/28", left: "倒數第 7 天｜一本專屬的記錄", icon: "📓", img: "assets/gifts/gift-09.webp", ref: '同行金句', verse: "「寫下來的目標是盼望，被記錄的堅持是見證；你的每一步都算數。」", note: "今日小禮物：準備一本小筆記本或手機備忘錄——它將記錄你未來 21 天的體態數據、汗水軌跡，以及每一個神對你說話的感動瞬間。" },
