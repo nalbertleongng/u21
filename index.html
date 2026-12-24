@@ -809,6 +809,18 @@
     padding: 3px 9px; border-radius: 999px; white-space: nowrap;
   }
   .u21-advent-sub { font-size: .74rem; color: #b9cadb; margin-bottom: 12px; line-height: 1.5; }
+  .u21-advent-sound-tip {
+    font-size: .75rem; font-weight: 700; color: #ffd675; margin: -4px 0 12px;
+    padding: 6px 10px; border-radius: 10px; line-height: 1.5;
+    background: rgba(255,214,117,.12); border: 1px solid rgba(255,214,117,.28);
+  }
+  .u21-advent-sound-tip[hidden] { display: none; }
+  .u21-gc-sound-tip {
+    font-size: .72rem; font-weight: 700; color: #ffd675; margin: 8px 0 2px;
+    padding: 5px 10px; border-radius: 999px; display: inline-block;
+    background: rgba(255,214,117,.12); border: 1px solid rgba(255,214,117,.28);
+  }
+  .u21-gc-sound-tip[hidden] { display: none; }
   .u21-gift-wrap { position: relative; }
   .u21-gift-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px 9px;
@@ -2126,6 +2138,7 @@
   body:not(.dark-theme) .u21-advent-title { color: #9a4a06; }
   body:not(.dark-theme) .u21-advent-prog { background: rgba(0,89,157,.12); color: #004378; border-color: rgba(0,89,157,.28); }
   body:not(.dark-theme) .u21-advent-sub { color: #475569; }
+  body:not(.dark-theme) .u21-advent-sound-tip { color: #92400e; background: rgba(245,158,11,.12); border-color: rgba(217,119,6,.32); }
   body:not(.dark-theme) .u21-gift-veil { background: radial-gradient(circle, rgba(238,243,248,.9) 0%, rgba(214,226,238,.94) 100%); }
   body:not(.dark-theme) .u21-gift-veil-card { background: #fff; color: #1b2c40; border-color: rgba(180,83,9,.5); box-shadow: 0 14px 36px rgba(20,50,80,.2); }
   body:not(.dark-theme) .u21-gift-btn { background: linear-gradient(155deg,#dbeafe 0%,#bfdbfe 100%); color: #1e3a5f; border-color: rgba(0,89,157,.32); box-shadow: inset 0 1px 0 rgba(255,255,255,.85); }
@@ -2384,6 +2397,7 @@ try {
         <span class="u21-advent-prog" id="u21AdventProg">已領取 0 / 15</span>
       </div>
       <p class="u21-advent-sub">每日一份小禮物，預備你的身體、情緒與靈魂調整到最佳起跑狀態。</p>
+      <p class="u21-advent-sound-tip" id="u21AdventSoundTip" hidden>🔊 今日禮物附有特別音效，拆開前請先關閉手機靜音並開啟音量</p>
       <div class="u21-gift-wrap">
         <div class="u21-gift-grid" id="u21GiftGrid"></div>
       </div>
@@ -2727,6 +2741,7 @@ try {
         <div class="u21-gc-note" id="u21GcNote"></div>
         <div class="u21-gc-ref" id="u21GcRef"></div>
         <div class="u21-gc-verse" id="u21GcVerse"></div>
+        <div class="u21-gc-sound-tip" id="u21GcSoundTip" hidden>🔊 聽不到音樂？請關閉手機靜音模式並調高音量</div>
         <div class="u21-gc-tap-hint" id="u21GcTapHint">輕點禮物或任意處收下 ✓</div>
       </div>
     </div>
@@ -3650,11 +3665,15 @@ function u21StopGiftAudio() {
 function playGiftPop(delay = 0, special = false, music = '') {
   try {
     u21StopGiftAudio();
+    if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+      try { navigator.audioSession.type = 'playback'; } catch (e) {}
+    }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
+    if (u21GiftPopCtx && u21GiftPopCtx.state === 'closed') u21GiftPopCtx = null;
     const ctx = u21GiftPopCtx || (u21GiftPopCtx = new AC());
-    const when = ctx.currentTime + Math.max(0, delay);
     const go = () => {
+      const when = ctx.currentTime + Math.max(0, delay);
       const sr = ctx.sampleRate, len = Math.max(1, Math.floor(sr * .18));
       const buf = ctx.createBuffer(1, len, sr), data = buf.getChannelData(0);
       for (let i = 0; i < len; i++) { const t = i / len; data[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.6); }
@@ -3796,7 +3815,7 @@ function playGiftPop(delay = 0, special = false, music = '') {
         u21GiftAudioNodes.push(shine);
       }
     };
-    if (ctx.state === 'suspended' && ctx.resume) ctx.resume().then(go).catch(() => {});
+    if (ctx.state !== 'running' && ctx.resume) ctx.resume().then(go).catch(() => {});
     else go();
   } catch(e){}
 }
@@ -6530,10 +6549,10 @@ const U21_ADVENT_GIFTS = [
     bonus: { date: "2026-12-22", short: "12/22", left: "冬至快樂！", hideHead: true, icon: "🥣", img: "assets/gifts/gift-03-bonus.webp", special: true, ref: '', note: "冬至快樂！", verse: '' } },
   { date: "2026-12-23", short: "12/23", left: "倒數第 12 天｜一張斷捨離清單", icon: "🗑️", img: "assets/gifts/gift-04.webp", ref: '同行金句', verse: "「清空舊的空間，新的恩典與健康的養分才得進來。」", note: "今日小禮物：送你一個「心靈垃圾袋」——今天打開雪櫃丟掉一件過期食品，或打開手機刪除一個消耗你情緒的App。" },
   { date: "2026-12-24", short: "12/24", left: "倒數第 11 天｜一雙舒適的運動鞋", icon: "👟", img: "assets/gifts/gift-05.webp", ref: '同行金句', verse: "「最遠的路不在腳下，而在你決定換上鞋子的那一刻；跨出去，神必與你同行。」", note: "今日小禮物：把你的運動鞋擺在顯眼的位置——讓它每天對你微笑，預告一場充滿汗水與喜樂的蛻變即將展開。",
-    bonusHint: "🎁 仲有一份平安夜限定加碼驚喜！輕點拆開 ›",
+    bonusHint: "🎁 仲有一份平安夜限定加碼驚喜！請先關靜音，輕點拆開 ›",
     bonus: { date: "2026-12-24", short: "12/24", left: "平安夜限定加碼驚喜！｜一份無負擔的平安", icon: "🎟️", img: "assets/gifts/gift-05-bonus.webp", special: true, music: "silent-night", ref: "平安夜祝福", note: "送你一張「節日大餐免罪券」——今晚安心享受平安夜聚餐，不帶內疚地吃，餐後多散步 15 分鐘就足夠！", verse: "「平安夜的真平安，在於那位愛你的耶穌為你降生。願在溫暖的夜色中，享受身心靈的平靜與安穩。平安夜快樂！」" } },
   { date: "2026-12-25", short: "12/25", left: "倒數第 10 天｜一份原型食物採購單", icon: "🛒", img: "assets/gifts/gift-06.webp", special: true, badge: "聖誕", ref: '同行金句', verse: "「吃進神所創造最原始的恩典，你的身體會用輕盈與活力向你道謝。」", note: "今日小禮物：送你一張「大地色彩尋寶圖」——下次逛超市時，試著只走生鮮蔬果與原型肉類區，把最天然的色彩放進購物籃裏。",
-    bonusHint: "🎁 仲有一份聖誕節限定加碼驚喜！輕點拆開 ›",
+    bonusHint: "🎁 仲有一份聖誕節限定加碼驚喜！請先關靜音，輕點拆開 ›",
     bonus: { date: "2026-12-25", short: "12/25", left: "聖誕節限定加碼驚喜！｜一份最珍貴的禮物", icon: "🌟", img: "assets/gifts/gift-06-bonus.webp", special: true, music: "joy-to-the-world", ref: "聖誕祝福", note: "送你一份「神親手打包的無條件接納」——今天找一個片刻停下來，感謝神把耶穌基督這份最偉大的禮物賜給了你。", verse: "「世界忙著拆開包裝精美的禮物，但今天，願你看見自己就是神眼中那份無價的寶貝。願聖誕的真光點亮你的生命，帶給你嶄新的力量、健康與喜樂，去迎接即將蛻變的自己。聖誕快樂！」" } },
   { date: "2026-12-26", short: "12/26", left: "倒數第 9 天｜一句給自己的肯定", icon: "🪞", img: "assets/gifts/gift-07.webp", ref: '同行金句', verse: "「你不是因為『不夠好』才要改變，只是因為想盡力活出神榮耀的樣式而已。」", note: "今日小禮物：對著鏡子裡的自己說聲「辛苦了」——接納此刻最真實的體態與狀態，不批判、不嫌棄，只帶著愛去雕塑。" },
   { date: "2026-12-27", short: "12/27", left: "倒數第 8 天｜一盞提前關掉的燈", icon: "🌙", img: "assets/gifts/gift-08.webp", ref: '同行金句', verse: "「把明日的憂慮交託給主，你只管在祂的懷抱裡安心修復、重新得力。」", note: "今日小禮物：送你「提前 30 分鐘的星光時間」——今晚試著早半小時放下螢幕，讓褪黑激素與平靜安穩一起悄悄降臨。" },
@@ -6593,6 +6612,13 @@ function u21RenderAdventGifts(animateIn) {
 
   const count = U21_ADVENT_GIFTS.filter(g => !!opened[g.date]).length;
   if (prog) prog.textContent = `已領取 ${count} / ${U21_ADVENT_GIFTS.length}` + (u21GiftAllOpen() ? ' · 測試全開' : '');
+  const soundTip = document.getElementById('u21AdventSoundTip');
+  if (soundTip) {
+    const hasMusicToday = U21_ADVENT_GIFTS.some(g =>
+      (g.date === today || (u21GiftAllOpen() && g.date <= today)) && (g.music || (g.bonus && g.bonus.music))
+    );
+    soundTip.hidden = !hasMusicToday;
+  }
 
   grid.innerHTML = U21_ADVENT_GIFTS.map((g, i) => {
     const isOpened = !!opened[g.date];
@@ -6655,6 +6681,8 @@ function u21OpenAdventGift(g, playFull) {
   if (refEl) refEl.hidden = !g.ref;
   const verseEl = document.getElementById('u21GcVerse');
   if (verseEl) verseEl.hidden = !g.verse;
+  const soundTipEl = document.getElementById('u21GcSoundTip');
+  if (soundTipEl) soundTipEl.hidden = !g.music;
   const hintEl = document.getElementById('u21GcTapHint');
   if (hintEl) {
     hintEl.textContent = g.bonus ? (g.bonusHint || '🎁 仲有一份限定加碼驚喜！輕點拆開 ›') : '輕點禮物或任意處收下 ✓';
