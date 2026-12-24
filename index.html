@@ -3802,6 +3802,63 @@ function playGiftPop(delay = 0, special = false, music = '') {
         chime(N.C6, endT + 0.09, 1.20, 'sine', 0.05, 5600);
         return;
       }
+      if (music === 'ode-to-joy') {
+        /* 2027/1/1 元旦加碼專屬：完整版 8-bit 星光八音盒《歡樂頌 Ode to Joy》（貝多芬，公有領域，約 23 秒） */
+        const N = {
+          G3:196.00, A3:220.00, B3:246.94,
+          C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88,
+          C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, C6:1046.50
+        };
+        const bell = (freq, start, dur, type, vol, cutoff = 4800) => {
+          const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+          o.type = type; o.frequency.setValueAtTime(freq, start);
+          lp.type = 'lowpass'; lp.frequency.setValueAtTime(cutoff, start);
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.exponentialRampToValueAtTime(vol, start + 0.012);
+          g.gain.setValueAtTime(vol * 0.78, start + Math.max(0.02, dur * 0.68));
+          g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          o.connect(lp); lp.connect(g); g.connect(ctx.destination);
+          o.start(start); o.stop(start + dur + 0.03);
+          u21GiftAudioNodes.push(o);
+        };
+        const q = 0.36; // 明亮盼望 4/4 啟程節奏（全曲 4 樂句約 23 秒）
+        const mel = [
+          // 樂句 1
+          ['E5',1],['E5',1],['F5',1],['G5',1], ['G5',1],['F5',1],['E5',1],['D5',1],
+          ['C5',1],['C5',1],['D5',1],['E5',1], ['E5',1.5],['D5',0.5],['D5',2],
+          // 樂句 2
+          ['E5',1],['E5',1],['F5',1],['G5',1], ['G5',1],['F5',1],['E5',1],['D5',1],
+          ['C5',1],['C5',1],['D5',1],['E5',1], ['D5',1.5],['C5',0.5],['C5',2],
+          // 樂句 3（橋段）
+          ['D5',1],['D5',1],['E5',1],['C5',1], ['D5',1],['E5',0.5],['F5',0.5],['E5',1],['C5',1],
+          ['D5',1],['E5',0.5],['F5',0.5],['E5',1],['D5',1], ['C5',1],['D5',1],['G4',2],
+          // 樂句 4（凱旋收尾）
+          ['E5',1],['E5',1],['F5',1],['G5',1], ['G5',1],['F5',1],['E5',1],['D5',1],
+          ['C5',1],['C5',1],['D5',1],['E5',1], ['D5',1.5],['C5',0.5],['C5',3]
+        ];
+        const bass = [
+          [0,'C4',4],[4,'G3',4],[8,'C4',4],[12,'G3',4],
+          [16,'C4',4],[20,'G3',4],[24,'C4',2],[26,'F4',2],[28,'G3',2],[30,'C4',2],
+          [32,'G3',4],[36,'G3',2],[38,'C4',2],[40,'G3',4],[44,'A3',2],[46,'G3',2],
+          [48,'C4',4],[52,'G3',4],[56,'C4',2],[58,'F4',2],[60,'G3',2],[62,'C4',3]
+        ];
+        let mt = when + 0.08;
+        mel.forEach(([note, beats]) => {
+          const dur = beats * q;
+          bell(N[note], mt, dur * 0.92, 'sine', 0.115, 5200);
+          bell(N[note] * 0.5, mt, dur * 0.84, 'triangle', 0.06, 2400);
+          mt += dur;
+        });
+        bass.forEach(([off, note, beats]) => {
+          const st = when + 0.08 + off * q;
+          bell(N[note], st, beats * q * 0.88, 'triangle', 0.062, 1600);
+        });
+        const endT = mt - 3 * q;
+        bell(N.E5, endT + 0.03, 1.35, 'sine', 0.055, 4400);
+        bell(N.G5, endT + 0.06, 1.35, 'sine', 0.052, 5000);
+        bell(N.C6, endT + 0.09, 1.30, 'sine', 0.048, 5600);
+        return;
+      }
       if (special) {
         const shine = ctx.createOscillator(), sg = ctx.createGain();
         shine.type = 'triangle';
@@ -6561,8 +6618,8 @@ const U21_ADVENT_GIFTS = [
   { date: "2026-12-30", short: "12/30", left: "倒數第 5 天｜一次溫柔的伸展", icon: "🧘", img: "assets/gifts/gift-11.webp", ref: '同行金句', verse: "「身體是聖靈的殿；用溫柔與尊重對待它，它就會成為你完成神使命強壯的器皿。」", note: "今日小禮物：送你「五分鐘的身體對話」——現在站起來伸個大懶腰，轉轉肩膀、拉拉筋骨，感謝身體這些年默默為你承擔的一切。" },
   { date: "2026-12-31", short: "12/31", left: "倒數第 4 天｜一顆不求完美的決心", icon: "🏅", img: "assets/gifts/gift-12.webp", special: true, badge: "除夕", ref: '同行金句', verse: "「神的恩典大過你的失誤；持續前進永遠比『完美無瑕』更有力量。」", note: "今日小禮物：送你一張「免責金牌」——這 21 天裡，萬一某天破戒或偷懶了，允許自己不自責，拍拍灰塵下一餐立刻重新開始。" },
   { date: "2027-01-01", short: "1/1", left: "倒數第 3 天｜一段無聲的禱告", icon: "🙏", img: "assets/gifts/gift-13.webp", special: true, badge: "元旦", ref: '同行金句', verse: "「當你願意向神敞開生命的門，真正的更新就已經悄然開始。」", note: "今日小禮物：找一個安靜的角落坐下 5 分鐘——什麼都不求，只安靜對神說：「主啊，我把接下來的 21 天交在祢手中，求祢雕塑我。」",
-    bonusHint: "🎁 仲有一份 2027 新年限定加碼驚喜！輕點拆開 ›",
-    bonus: { date: "2027-01-01", short: "1/1", left: "2027 新年限定加碼驚喜！｜一張空白的全新篇章", icon: "✒️", img: "assets/gifts/gift-13-bonus.webp", special: true, ref: "2027 新年祝福", note: "送你一支「2027 專屬改寫筆」——寫下 1 個你希望在 2027 年告別的舊習慣，再寫下 1 個你最渴望擁有的新生命狀態，為三天後的啟程蓋上印章！", verse: "「2027 年的第一天，不只是日曆翻開了新的一頁，更是神為你預備全新恩典的起點！願過去的遺憾都留在 2026，新的一年，皮袋更新，承載新恩。新年蒙福！」" } },
+    bonusHint: "🎁 仲有一份 2027 新年限定加碼驚喜！請先關靜音，輕點拆開 ›",
+    bonus: { date: "2027-01-01", short: "1/1", left: "2027 新年限定加碼驚喜！｜一張空白的全新篇章", icon: "✒️", img: "assets/gifts/gift-13-bonus.webp", special: true, music: "ode-to-joy", ref: "2027 新年祝福", note: "送你一支「2027 專屬改寫筆」——寫下 1 個你希望在 2027 年告別的舊習慣，再寫下 1 個你最渴望擁有的新生命狀態，為三天後的啟程蓋上印章！", verse: "「2027 年的第一天，不只是日曆翻開了新的一頁，更是神為你預備全新恩典的起點！願過去的遺憾都留在 2026，新的一年，皮袋更新，承載新恩。新年蒙福！」" } },
   { date: "2027-01-02", short: "1/2", left: "倒數第 2 天｜一口深呼吸", icon: "🌬️", img: "assets/gifts/gift-14.webp", ref: '同行金句', verse: "「在奔跑之前，先學會呼吸；在改變身體之前，先學習讓靈魂安靜下來。」", note: "今日小禮物：送你三分鐘的「專屬暫停鍵」——現在就放下忙碌，閉眼做三個慢速深呼吸，放鬆肩頸的緊繃。" },
   { date: "2027-01-03", short: "1/3", left: "倒數第 1 天｜一個深情的擁抱與祝福", icon: "🤗", img: "assets/gifts/gift-15.webp", special: true, badge: "前夕", ref: '同行金句', verse: "「明天，不只是日期的翻頁，更是你靈、魂、體全人煥然一新的第一天。我們起跑線見！」", note: "今日小禮物：今晚睡前，雙手環抱自己一下，為即將在明天展開的「更新21」旅程獻上感恩——你已經準備好了！" }
 ];
