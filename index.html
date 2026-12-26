@@ -1780,13 +1780,21 @@
     box-shadow: 0 16px 36px rgba(0,0,0,.45);
     display: flex; flex-direction: column; justify-content: space-between; text-align: center;
   }
+  .yv-quote-footer {
+    width: 100%; max-width: 310px; margin: 0 auto;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  }
+  .yv-quote-footer .yv-add-note-btn {
+    margin-top: 4px; padding: 8px 10px; font-size: .84rem; white-space: nowrap;
+  }
   .yv-coach-sticker-wrap {
-    position: relative; z-index: 3;
-    width: clamp(118px, 19vh, 152px); height: clamp(118px, 19vh, 152px);
-    margin: -2px auto -6px; padding: 0; border: 0; background: transparent;
+    position: relative; z-index: 4; flex-shrink: 0;
+    width: clamp(96px, 26vw, 124px); height: clamp(96px, 26vw, 124px);
+    margin: -14px -10px -8px 0; padding: 0; border: 0; background: transparent;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; -webkit-tap-highlight-color: transparent;
-    opacity: 0; transform: translateY(38px) scale(0.32) rotate(-8deg);
+    transform-origin: bottom right;
+    opacity: 0; transform: translate(12px, 34px) scale(0.32) rotate(10deg);
     pointer-events: none;
   }
   .yv-coach-sticker-wrap.popped {
@@ -1802,18 +1810,19 @@
     animation: yvCoachFloat 3.2s ease-in-out .72s infinite;
   }
   @keyframes yvCoachPop {
-    0% { opacity: 0; transform: translateY(38px) scale(0.32) rotate(-8deg); }
-    65% { opacity: 1; transform: translateY(-6px) scale(1.08) rotate(3deg); }
-    84% { opacity: 1; transform: translateY(2px) scale(0.97) rotate(-1.5deg); }
-    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    0% { opacity: 0; transform: translate(12px, 34px) scale(0.32) rotate(10deg); }
+    65% { opacity: 1; transform: translate(-2px, -6px) scale(1.08) rotate(-3deg); }
+    84% { opacity: 1; transform: translate(1px, 2px) scale(0.97) rotate(1.5deg); }
+    100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
   }
   @keyframes yvCoachFloat {
     0%, 100% { transform: translateY(0) rotate(0deg); }
     50% { transform: translateY(-5px) rotate(1.5deg); }
   }
   @media (max-height: 700px) {
-    .yv-coach-sticker-wrap { width: 104px; height: 104px; margin: -4px auto -6px; }
-    .yv-quote-art { max-width: 274px; padding: 20px 18px; }
+    .yv-coach-sticker-wrap { width: 92px; height: 92px; margin: -12px -8px -6px 0; }
+    .yv-quote-art { max-width: 282px; padding: 22px 18px; }
+    .yv-quote-footer { max-width: 282px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .yv-coach-sticker-wrap.popped { animation: none; opacity: 1; transform: none; }
@@ -5701,9 +5710,6 @@ function u21RenderStory(initialSlide = 0) {
     <section class="yv-slide yv-bg-dark" data-slide="6">
       <div class="yv-slide-inner" style="align-items:center">
         <div class="yv-kicker" style="align-self:flex-start">得著激勵 · 5 / 5</div>
-        <button type="button" class="yv-coach-sticker-wrap" id="yvCoachStickerWrap" data-sticker-id="${coachSticker.id}" onclick="u21ShuffleCoachSticker()" aria-label="${escapeAttr(coachSticker.alt)}（點一下換一張打氣貼圖）" title="點一下換一張教練打氣貼圖">
-          <img class="yv-coach-sticker-img" id="yvCoachStickerImg" src="${escapeAttr(u21AssetUrl(coachSticker.img))}" alt="${escapeAttr(coachSticker.alt)}" decoding="async">
-        </button>
         <div class="yv-quote-art">
           ${ds.scratched ? '' : `<button type="button" class="yv-scratch-veil" id="yvScratchVeil" onclick="yvScratchReveal()">
             <span style="font-size:2rem">✨</span>
@@ -5716,9 +5722,14 @@ function u21RenderStory(initialSlide = 0) {
           </div>
           <div style="font-size:.76rem;color:rgba(255,255,255,.78)">Day ${d.day} · ${escapeHtml(d.title)}｜${escapeHtml(d.ref)}</div>
         </div>
-        <button class="yv-add-note-btn" onclick="u21DownloadQuotePng()">
-          <span>⊕</span><span id="yvSaveImgLbl">分享／儲存金句圖卡</span>
-        </button>
+        <div class="yv-quote-footer">
+          <button class="yv-add-note-btn" onclick="u21DownloadQuotePng()">
+            <span>⊕</span><span id="yvSaveImgLbl">分享／儲存金句圖卡</span>
+          </button>
+          <button type="button" class="yv-coach-sticker-wrap" id="yvCoachStickerWrap" data-sticker-id="${coachSticker.id}" onclick="u21ShuffleCoachSticker()" aria-label="${escapeAttr(coachSticker.alt)}（點一下換一張打氣貼圖）" title="點一下換一張教練打氣貼圖">
+            <img class="yv-coach-sticker-img" id="yvCoachStickerImg" src="${escapeAttr(u21AssetUrl(coachSticker.img))}" alt="${escapeAttr(coachSticker.alt)}" decoding="async">
+          </button>
+        </div>
       </div>
       <div class="yv-swipe-hint">⌃ 向上滑動 · 完成與小組分享</div>
     </section>
