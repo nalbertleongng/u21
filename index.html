@@ -1768,11 +1768,19 @@
     background: #5eead4; border-color: #5eead4; color: #042f2e;
   }
 
-  /* Slide 5: Square Shareable Quote Image Card (00:30 - 00:33) */
+  /* Slide 5: Portrait Shareable Quote Image Card (00:30 - 00:33) */
+  .yv-quote-slide {
+    padding: calc(58px + env(safe-area-inset-top, 0px)) 28px calc(34px + env(safe-area-inset-bottom, 0px)) 18px;
+  }
+  .yv-quote-slide .yv-slide-inner {
+    max-width: 420px; gap: 12px;
+  }
   .yv-quote-art {
     position: relative; overflow: hidden;
-    width: 100%; aspect-ratio: 1 / 1; max-width: 348px; margin: 0 auto;
-    border-radius: 22px; padding: 28px 24px;
+    width: 100%; max-width: none; margin: 0 auto;
+    min-height: clamp(260px, 49vh, 460px);
+    min-height: clamp(260px, 49dvh, 460px);
+    border-radius: 24px; padding: clamp(24px, 4vh, 36px) clamp(22px, 5.5vw, 32px);
     background:
       radial-gradient(110% 70% at 50% 85%, rgba(230, 138, 0, 0.42) 0%, transparent 68%),
       linear-gradient(155deg, #003966 0%, #00599d 48%, #0a2538 100%);
@@ -1781,16 +1789,18 @@
     display: flex; flex-direction: column; justify-content: space-between; text-align: center;
   }
   .yv-quote-footer {
-    width: 100%; max-width: 348px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; max-width: none; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .yv-quote-footer .yv-add-note-btn {
-    margin-top: 0; padding: 9px 12px; font-size: .86rem; white-space: nowrap;
+    margin-top: 0; padding: 10px 15px; font-size: .88rem; white-space: nowrap;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
   }
   .yv-coach-sticker-wrap {
     position: relative; z-index: 4; flex-shrink: 0;
-    width: clamp(122px, 35vw, 168px); height: clamp(122px, 35vw, 168px);
-    margin: -18px 0 -10px 0; padding: 0; border: 0; background: transparent;
+    width: clamp(112px, 38vw, 176px); height: clamp(112px, 38vw, 176px);
+    width: clamp(112px, min(38vw, 22dvh), 176px); height: clamp(112px, min(38vw, 22dvh), 176px);
+    margin: -20px -2px -10px 0; padding: 0; border: 0; background: transparent;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; -webkit-tap-highlight-color: transparent;
     transform-origin: bottom right;
@@ -1819,10 +1829,9 @@
     0%, 100% { transform: translateY(0) rotate(0deg); }
     50% { transform: translateY(-5px) rotate(1.5deg); }
   }
-  @media (max-height: 700px) {
-    .yv-coach-sticker-wrap { width: 112px; height: 112px; margin: -12px 0 -6px 0; }
-    .yv-quote-art { max-width: 288px; padding: 22px 18px; }
-    .yv-quote-footer { max-width: 288px; }
+  @media (max-height: 580px) {
+    .yv-coach-sticker-wrap { width: 100px; height: 100px; margin: -12px 0 -6px 0; }
+    .yv-quote-art { min-height: 230px; padding: 18px 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .yv-coach-sticker-wrap.popped { animation: none; opacity: 1; transform: none; }
@@ -5707,7 +5716,7 @@ function u21RenderStory(initialSlide = 0) {
     </section>
 
     <!-- SLIDE 6: STEP 5 SHAREABLE QUOTE IMAGE CARD (YouVersion 00:30-00:33) -->
-    <section class="yv-slide yv-bg-dark" data-slide="6">
+    <section class="yv-slide yv-bg-dark yv-quote-slide" data-slide="6">
       <div class="yv-slide-inner" style="align-items:center">
         <div class="yv-kicker" style="align-self:flex-start">得著激勵 · 5 / 5</div>
         <div class="yv-quote-art">
@@ -5716,11 +5725,11 @@ function u21RenderStory(initialSlide = 0) {
             <span style="font-size:1.05rem;font-weight:800;letter-spacing:.5px">刮開今日教練「同行」金句</span>
             <span style="font-size:.78rem;opacity:.88">點一下揭曉盲盒 · 收集第 5 滴新酒</span>
           </button>`}
-          <div style="font-size:.72rem;font-weight:800;letter-spacing:1.2px;color:rgba(255,255,255,.78)">基督教復興教會 · 更新21</div>
-          <div style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;line-height:1.62;color:#fff">
+          <div style="font-size:.78rem;font-weight:800;letter-spacing:1.2px;color:rgba(255,255,255,.82)">基督教復興教會 · 更新21</div>
+          <div style="font-family:var(--font-serif);font-size:clamp(1.26rem,4.6vw,1.48rem);font-weight:700;line-height:1.66;color:#fff">
             ${d.coach}
           </div>
-          <div style="font-size:.76rem;color:rgba(255,255,255,.78)">Day ${d.day} · ${escapeHtml(d.title)}｜${escapeHtml(d.ref)}</div>
+          <div style="font-size:.8rem;color:rgba(255,255,255,.82)">Day ${d.day} · ${escapeHtml(d.title)}｜${escapeHtml(d.ref)}</div>
         </div>
         <div class="yv-quote-footer">
           <button class="yv-add-note-btn" onclick="u21DownloadQuotePng()">
