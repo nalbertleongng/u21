@@ -208,7 +208,8 @@
   .guide-arrow-group.lit-3 .guide-arrow-head { stroke: var(--amber); stroke-width: 3; opacity: 1; }
   .guide-arrow-group.lit-4 .guide-arrow-path,
   .guide-arrow-group.lit-4 .guide-arrow-head { stroke: var(--coral); stroke-width: 3; opacity: 1; }
-  .diagram-pair.has-dyn-arrows .step-arrow { opacity: 0; }
+  .diagram-pair.has-dyn-arrows .step-arrow { display: none; }
+  .diagram-pair.has-dyn-arrows .step-trigger { grid-template-columns: 38px auto auto; }
 
   .steps-wrap {
     display: flex;
@@ -225,6 +226,7 @@
     font-family: var(--font-ui);
     font-size: 0.76rem;
     color: var(--ink-soft);
+    white-space: nowrap;
   }
   .toggle-all-btn {
     border: 1.5px solid rgba(31, 36, 43, 0.35);
@@ -269,15 +271,13 @@
     text-align: left;
     background: transparent;
     border: 0;
-    list-style: none;
     font-family: inherit;
     color: inherit;
     transition: background-color 180ms ease, transform 180ms ease;
   }
-  .step-trigger::-webkit-details-marker { display: none; }
   .step-trigger:hover,
   .step-trigger:focus-visible,
-  .step-item[open] .step-trigger {
+  .step-item.active .step-trigger {
     background: rgba(255, 253, 248, 0.92);
     outline: none;
   }
@@ -302,7 +302,7 @@
     transition: transform 180ms ease;
   }
   .step-trigger:hover .step-num,
-  .step-item[open] .step-num { transform: scale(1.08); }
+  .step-item.active .step-num { transform: scale(1.08); }
   .step-num.n1 { background: var(--blue); }
   .step-num.n2 { background: var(--green); }
   .step-num.n3 { background: var(--amber); }
@@ -310,33 +310,28 @@
 
   .step-head {
     min-width: 0;
+    justify-self: start;
   }
   .step-head h2 {
     font-size: 1.16rem;
     font-weight: 700;
     line-height: 1.25;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex-wrap: wrap;
+    white-space: nowrap;
   }
-  .step-chev {
-    display: inline-block;
-    width: 15px;
-    height: 15px;
-    color: var(--ink-soft);
-    transition: transform 200ms ease;
-    flex-shrink: 0;
-  }
-  .step-item[open] .step-chev { transform: rotate(180deg); color: var(--blue); }
   .step-tap-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
     font-family: var(--font-ui);
     font-size: 0.68rem;
     font-weight: 600;
-    color: var(--ink-soft);
-    margin-top: 2px;
+    color: var(--blue);
+    margin-top: 3px;
+    white-space: nowrap;
   }
-  .step-item[open] .step-tap-cue { display: none; }
+  .step-item[data-step="2"] .step-tap-cue { color: var(--green); }
+  .step-item[data-step="3"] .step-tap-cue { color: #B86F0A; }
+  .step-item[data-step="4"] .step-tap-cue { color: var(--coral); }
 
   /* Mini hand-drawn feature doodles next to step title */
   .step-doodle {
@@ -346,6 +341,7 @@
     justify-content: center;
     gap: 4px;
     min-width: 86px;
+    justify-self: start;
   }
   .mini-pill {
     font-family: var(--font-ui);
@@ -389,37 +385,234 @@
     overflow: visible;
     display: block;
   }
-  .step-item[open] .step-arrow,
+  .step-item.active .step-arrow,
   .step-trigger:hover .step-arrow {
     transform: translateX(3px);
     color: var(--blue);
   }
-  .step-item[data-step="2"][open] .step-arrow { color: var(--green); }
-  .step-item[data-step="3"][open] .step-arrow { color: var(--amber); }
-  .step-item[data-step="4"][open] .step-arrow { color: var(--coral); }
+  .step-item[data-step="2"].active .step-arrow { color: var(--green); }
+  .step-item[data-step="3"].active .step-arrow { color: var(--amber); }
+  .step-item[data-step="4"].active .step-arrow { color: var(--coral); }
 
-  /* Collapsible explanation drawer */
-  .step-desc-wrap {
-    margin-top: 6px;
-  }
-  .step-desc-inner {
+  /* ================= FULL-PAGE STEP EXPLANATION DIALOG ================= */
+  dialog.step-modal {
+    padding: 0;
+    border: 2.5px solid var(--ink);
+    border-radius: 24px;
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(31, 36, 43, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    width: min(760px, 92vw);
+    max-width: 760px;
+    max-height: 90dvh;
+    margin: auto;
+    box-shadow: 0 24px 60px rgba(31, 36, 43, 0.3);
     overflow: hidden;
   }
-  .step-desc-card {
-    margin: 0 4px 2px 4px;
-    padding: 9px 12px;
-    background: var(--paper-card);
-    border: 1.8px solid var(--ink);
-    border-radius: 12px;
-    box-shadow: 2px 3px 0 rgba(31, 36, 43, 0.09);
-    font-size: 0.85rem;
-    color: var(--ink);
-    line-height: 1.5;
+  dialog.step-modal[open] {
+    display: flex;
+    flex-direction: column;
   }
-  .step-item[data-step="1"] .step-desc-card { border-left: 4px solid var(--blue); }
-  .step-item[data-step="2"] .step-desc-card { border-left: 4px solid var(--green); }
-  .step-item[data-step="3"] .step-desc-card { border-left: 4px solid var(--amber); }
-  .step-item[data-step="4"] .step-desc-card { border-left: 4px solid var(--coral); }
+  dialog.step-modal:modal {
+    overscroll-behavior: contain;
+  }
+  dialog.step-modal::backdrop {
+    background: rgba(20, 26, 36, 0.56);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .sm-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 18px;
+    background: var(--paper-card);
+    border-bottom: 2px dashed rgba(31, 36, 43, 0.2);
+    flex-shrink: 0;
+  }
+  .sm-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .sm-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 2px solid rgba(31, 36, 43, 0.26);
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  .sm-tab:hover { border-color: var(--ink); }
+  .sm-tab:focus-visible { outline: 3px solid rgba(20, 99, 168, 0.4); outline-offset: 2px; }
+  .sm-tab.active[data-tab="1"] { background: var(--blue); color: #fff; border-color: var(--ink); }
+  .sm-tab.active[data-tab="2"] { background: var(--green); color: #fff; border-color: var(--ink); }
+  .sm-tab.active[data-tab="3"] { background: var(--amber); color: #fff; border-color: var(--ink); }
+  .sm-tab.active[data-tab="4"] { background: var(--coral); color: #fff; border-color: var(--ink); }
+  .sm-tab.active[data-tab="all"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .sm-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--paper-card);
+    color: var(--ink);
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 140ms ease, transform 140ms ease;
+  }
+  .sm-close:hover { background: var(--coral-light); transform: scale(1.05); }
+  .sm-close:focus-visible { outline: 3px solid rgba(20, 99, 168, 0.45); outline-offset: 2px; }
+
+  .sm-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 22px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sm-card {
+    background: var(--paper-card);
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    padding: 20px 20px 18px;
+    box-shadow: 4px 5px 0 rgba(31, 36, 43, 0.1);
+  }
+  .sm-card.s1 { border-top: 6px solid var(--blue); }
+  .sm-card.s2 { border-top: 6px solid var(--green); }
+  .sm-card.s3 { border-top: 6px solid var(--amber); }
+  .sm-card.s4 { border-top: 6px solid var(--coral); }
+
+  .sm-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .sm-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 1.24rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--ink);
+    box-shadow: 2px 3px 0 rgba(31, 36, 43, 0.14);
+    flex-shrink: 0;
+  }
+  .sm-badge.n1 { background: var(--blue); }
+  .sm-badge.n2 { background: var(--green); }
+  .sm-badge.n3 { background: var(--amber); }
+  .sm-badge.n4 { background: var(--coral); }
+
+  .sm-title-group h1,
+  .sm-title-group h2 {
+    font-size: clamp(1.3rem, 3.8vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .sm-subtitle {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .sm-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .sm-lead {
+    font-size: 1.02rem;
+    line-height: 1.72;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .sm-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sm-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: var(--paper);
+    border: 1.5px solid rgba(31, 36, 43, 0.16);
+    border-radius: 13px;
+    padding: 10px 12px;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+  .sm-pt-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .sm-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--paper-card);
+    border-top: 2px dashed rgba(31, 36, 43, 0.2);
+    flex-shrink: 0;
+  }
+  .sm-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: var(--paper-card);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 rgba(31, 36, 43, 0.12);
+    transition: background-color 140ms ease, transform 140ms ease;
+  }
+  .sm-nav-btn:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .sm-nav-btn.primary { background: var(--blue); color: #fff; }
+  .sm-nav-btn.primary:hover { background: #0f538f; }
+  .sm-nav-btn:disabled { opacity: 0.38; cursor: not-allowed; transform: none; }
 
   /* ================= RIGHT-OF-ARROWS PHONE MOCKUP ================= */
   .phone-col {
@@ -812,30 +1005,46 @@
     .subtitle-pill { padding: 7px 14px; margin-bottom: 14px; border-radius: 18px; }
 
     .diagram-pair {
-      grid-template-columns: minmax(0, 1fr) clamp(174px, 49vw, 224px);
-      gap: 24px;
+      grid-template-columns: minmax(0, 1fr) clamp(162px, 45vw, 212px);
+      gap: 18px;
       align-items: stretch;
     }
-    .steps-bar { font-size: 0.66rem; padding: 0 2px 6px; }
-    .toggle-all-btn { font-size: 0.64rem; padding: 2px 8px; }
+    .steps-bar { font-size: 0.62rem; gap: 4px; padding: 0 2px 6px; }
+    .toggle-all-btn { font-size: 0.62rem; padding: 2px 8px; }
     .steps-col { padding: 14px 0 24px; gap: 6px; }
     .step-item { padding-bottom: 6px; border-bottom-width: 1.5px; }
     .step-trigger {
-      grid-template-columns: 28px auto minmax(34px, 1fr);
-      gap: 4px 6px;
+      grid-template-columns: 24px auto minmax(20px, 1fr);
+      gap: 3px 6px;
       padding: 6px 2px;
     }
-    .step-arrow {
-      width: calc(100% + 20px);
-      min-width: 34px;
-      margin-right: -20px;
+    .diagram-pair.has-dyn-arrows .step-trigger {
+      grid-template-columns: 24px minmax(0, 1fr);
     }
-    .step-num { width: 28px; height: 28px; font-size: 0.86rem; border-width: 1.5px; }
-    .step-head h2 { font-size: 0.86rem; gap: 3px; }
-    .step-chev { width: 13px; height: 13px; }
+    .step-arrow {
+      width: calc(100% + 16px);
+      min-width: 22px;
+      margin-right: -16px;
+    }
+    .step-num { width: 24px; height: 24px; font-size: 0.78rem; border-width: 1.5px; }
+    .step-head h2 { font-size: clamp(0.74rem, 3.2vw, 0.92rem); white-space: nowrap; letter-spacing: -0.015em; }
     .step-tap-cue { font-size: 0.6rem; }
     .step-doodle { display: none; }
-    .step-desc-card { margin: 0 2px 2px 2px; padding: 7px 9px; font-size: 0.72rem; line-height: 1.44; border-width: 1.5px; }
+
+    dialog.step-modal {
+      width: 100vw;
+      max-width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      border: 0;
+      margin: 0;
+    }
+    .sm-topbar { padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px; }
+    .sm-body { padding: 16px 14px 22px; }
+    .sm-card { padding: 16px 15px; border-radius: 16px; }
+    .sm-lead { font-size: 0.96rem; }
+    .sm-points li { font-size: 0.88rem; padding: 9px 11px; }
 
     .phone-frame { padding: 6px; border-width: 2.5px; border-radius: 24px; box-shadow: 3px 6px 0 rgba(31, 36, 43, 0.14); }
     .phone-screen { border-radius: 18px; border-width: 1.5px; }
@@ -914,21 +1123,18 @@
         <svg class="guide-arrows-svg" id="guideArrowsSvg" aria-hidden="true"></svg>
         <div class="steps-wrap">
           <div class="steps-bar">
-            <span>點擊數字展開說明</span>
-            <button type="button" class="toggle-all-btn" id="toggleAllBtn">全部展開</button>
+            <span>點擊數字查看說明</span>
+            <button type="button" class="toggle-all-btn" id="openAllBtn">全部說明</button>
           </div>
 
           <div class="steps-col">
             <!-- STEP 1 -->
-            <details class="step-item" data-step="1">
-              <summary class="step-trigger" aria-controls="desc-1">
+            <div class="step-item" data-step="1">
+              <button type="button" class="step-trigger" aria-haspopup="dialog">
                 <span class="step-num n1">1</span>
                 <div class="step-head">
-                  <h2>
-                    <span>今日五件事</span>
-                    <svg class="step-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
-                  </h2>
-                  <div class="step-tap-cue">點擊查看說明</div>
+                  <h2><span>今日五件事</span></h2>
+                  <div class="step-tap-cue">點擊查看說明 ›</div>
                 </div>
                 <div class="step-doodle" aria-hidden="true">
                   <span class="mini-pill blue">進入今日五件事</span>
@@ -942,26 +1148,16 @@
                     <path d="M2 4 L13 10 L2 16"/>
                   </svg>
                 </span>
-              </summary>
-              <div class="step-desc-wrap" id="desc-1">
-                <div class="step-desc-inner">
-                  <div class="step-desc-card">
-                    全屏上下滑動靈修：依次閱讀經文與《天天靈聽》文字版、選取心聲反思、勾選靈魂體行動，最後刮開金色盲盒領取金句，並綻放彩紙彈出打氣公仔！
-                  </div>
-                </div>
-              </div>
-            </details>
+              </button>
+            </div>
 
             <!-- STEP 2 -->
-            <details class="step-item" data-step="2">
-              <summary class="step-trigger" aria-controls="desc-2">
+            <div class="step-item" data-step="2">
+              <button type="button" class="step-trigger" aria-haspopup="dialog">
                 <span class="step-num n2">2</span>
                 <div class="step-head">
-                  <h2>
-                    <span>每日兩大主力</span>
-                    <svg class="step-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
-                  </h2>
-                  <div class="step-tap-cue">點擊查看說明</div>
+                  <h2><span>每日兩大主力</span></h2>
+                  <div class="step-tap-cue">點擊查看說明 ›</div>
                 </div>
                 <div class="step-doodle" aria-hidden="true">
                   <span class="mini-pill blue">天天靈聽 +20</span>
@@ -975,26 +1171,16 @@
                     <path d="M2 4 L13 10 L2 16"/>
                   </svg>
                 </span>
-              </summary>
-              <div class="step-desc-wrap" id="desc-2">
-                <div class="step-desc-inner">
-                  <div class="step-desc-card">
-                    早上收聽《天天靈聽》（支援廣東話與普通話）+20 分；每晚 20:30 參與《八點半直播》（主日為《主日崇拜》）+20 分，播放即自動推進「靈」環。
-                  </div>
-                </div>
-              </div>
-            </details>
+              </button>
+            </div>
 
             <!-- STEP 3 -->
-            <details class="step-item" data-step="3">
-              <summary class="step-trigger" aria-controls="desc-3">
+            <div class="step-item" data-step="3">
+              <button type="button" class="step-trigger" aria-haspopup="dialog">
                 <span class="step-num n3">3</span>
                 <div class="step-head">
-                  <h2>
-                    <span>靈魂體三環</span>
-                    <svg class="step-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
-                  </h2>
-                  <div class="step-tap-cue">點擊查看說明</div>
+                  <h2><span>靈魂體三環</span></h2>
+                  <div class="step-tap-cue">點擊查看說明 ›</div>
                 </div>
                 <div class="step-doodle" aria-hidden="true">
                   <svg width="42" height="42" viewBox="0 0 56 56" fill="none" stroke-width="4.5" stroke-linecap="round">
@@ -1014,26 +1200,16 @@
                     <path d="M2 4 L13 10 L2 16"/>
                   </svg>
                 </span>
-              </summary>
-              <div class="step-desc-wrap" id="desc-3">
-                <div class="step-desc-inner">
-                  <div class="step-desc-card">
-                    5 項核心操練各 +20 分、靈修回應 +10 分、飲水滿 2000ml +5 分、睡眠 ≥7 小時 +5 分，單日滿分 120 分！累積積分由 Lv.1 升級至 Lv.21。
-                  </div>
-                </div>
-              </div>
-            </details>
+              </button>
+            </div>
 
             <!-- STEP 4 -->
-            <details class="step-item" data-step="4">
-              <summary class="step-trigger" aria-controls="desc-4">
+            <div class="step-item" data-step="4">
+              <button type="button" class="step-trigger" aria-haspopup="dialog">
                 <span class="step-num n4">4</span>
                 <div class="step-head">
-                  <h2>
-                    <span>小組與快速記錄</span>
-                    <svg class="step-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
-                  </h2>
-                  <div class="step-tap-cue">點擊查看說明</div>
+                  <h2><span>小組與快速記錄</span></h2>
+                  <div class="step-tap-cue">點擊查看說明 ›</div>
                 </div>
                 <div class="step-doodle" aria-hidden="true">
                   <span class="mini-pill wa">WhatsApp 一鍵分享</span>
@@ -1047,15 +1223,8 @@
                     <path d="M2 4 L13 10 L2 16"/>
                   </svg>
                 </span>
-              </summary>
-              <div class="step-desc-wrap" id="desc-4">
-                <div class="step-desc-inner">
-                  <div class="step-desc-card">
-                    點擊底部「小組互動」可一鍵將今日得著分享至 WhatsApp 群組，並點名傳火炬為夥伴打氣；右下角「＋」按鈕可隨時快速開啟靈聽與直播。
-                  </div>
-                </div>
-              </div>
-            </details>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1143,7 +1312,7 @@
               </div>
             </div>
           </div>
-          <div class="phone-hint">點擊左側數字或手機區塊，展開對應說明</div>
+          <div class="phone-hint">點擊左側數字或手機區塊，全頁查看說明</div>
         </div>
       </div>
 
@@ -1201,11 +1370,27 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
       <span>開啟《更新21》開始操練</span>
     </a>
-    <button type="button" class="act-btn secondary" onclick="window.print()">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-      <span>列印／儲存 PDF 指南</span>
-    </button>
   </div>
+
+  <!-- FULL-PAGE STEP EXPLANATION DIALOG -->
+  <dialog id="stepModal" class="step-modal" closedby="any" aria-labelledby="stepModalHeading">
+    <div class="sm-topbar">
+      <div class="sm-tabs" role="tablist" aria-label="功能步驟切換">
+        <button type="button" class="sm-tab" data-tab="1">1</button>
+        <button type="button" class="sm-tab" data-tab="2">2</button>
+        <button type="button" class="sm-tab" data-tab="3">3</button>
+        <button type="button" class="sm-tab" data-tab="4">4</button>
+        <button type="button" class="sm-tab" data-tab="all">全部</button>
+      </div>
+      <button type="button" class="sm-close" id="smCloseBtn" aria-label="關閉說明視窗" autofocus>✕</button>
+    </div>
+    <div class="sm-body" id="smBody"></div>
+    <div class="sm-footer">
+      <button type="button" class="sm-nav-btn" id="smPrevBtn">‹ 上一項</button>
+      <button type="button" class="sm-nav-btn primary" id="smDoneBtn">返回總覽</button>
+      <button type="button" class="sm-nav-btn" id="smNextBtn">下一項 ›</button>
+    </div>
+  </dialog>
 
 <script>
 (function () {
@@ -1222,124 +1407,225 @@
     startBtn.href = u.pathname + u.search;
   }
 
-  // Tap-the-number accordion + phone zone highlight + precision dynamic curved arrows
+  const STEP_DATA = {
+    1: {
+      num: 1,
+      title: '今日五件事',
+      subtitle: '每日靈修核心 · 全屏上下滑動完成',
+      color: 'var(--blue)',
+      tags: [
+        { cls: 'blue', text: '進入今日五件事' },
+        { cls: 'cream', text: '收集 5 / 5 滴' },
+        { cls: 'cream', text: '金色盲盒打氣公仔' }
+      ],
+      lead: '點擊首頁「進入今日五件事」，即可透過全屏上下滑動，輕鬆完成每日五步靈修與全人更新操練。',
+      points: [
+        '依序閱讀今日經文與《天天靈聽》文字版，在安靜中領受神的話語。',
+        '選取貼合當下狀態的心聲反思，並勾選今日靈・魂・體實踐行動。',
+        '滑至第 5 步刮開金色盲盒領取專屬金句圖卡，綻放彩色紙碎並彈出 13 款教練打氣公仔（點擊公仔更可隨機切換款式）。'
+      ]
+    },
+    2: {
+      num: 2,
+      title: '每日兩大主力',
+      subtitle: '早晚雙重靈糧 · 播放自動推進「靈」環',
+      color: 'var(--green)',
+      tags: [
+        { cls: 'blue', text: '天天靈聽 +20 分' },
+        { cls: 'mint', text: '八點半直播 +20 分' }
+      ],
+      lead: '每日早上收聽《天天靈聽》、晚上 20:30 參與《八點半直播》，播放即可自動計分並推進「靈」環進度。',
+      points: [
+        '《天天靈聽》（每早固定）：支援廣東話與普通話版本切換，點擊收聽即可自動獲得 +20 分。',
+        '《八點半直播》（每晚 20:30，主日為《主日崇拜》）：一鍵進入直播與教會同行聚集，自動獲得 +20 分。'
+      ]
+    },
+    3: {
+      num: 3,
+      title: '靈魂體三環',
+      subtitle: '單日滿分 120 分 · 累積升級至 Lv.21',
+      color: 'var(--amber)',
+      tags: [
+        { cls: 'blue', text: '5 項操練各 +20' },
+        { cls: 'mint', text: '反思 +10' },
+        { cls: 'cream', text: '飲水 +5 · 睡眠 +5' }
+      ],
+      lead: '以清晰的三環儀表板記錄「靈・魂・體」每日更新狀態，讓全人健康與屬靈成長一目了然。',
+      points: [
+        '核心操練（最高 100 分）：完成每日 5 項靈・魂・體核心操練，每項 +20 分。',
+        '加分操練（最高 20 分）：提交靈修回應 +10 分、記錄飲水滿 2000ml +5 分、記錄睡眠 ≥7 小時 +5 分，單日滿分 120 分。',
+        '累積升級：每日得分累積由 Lv.1 逐步升級至 Lv.21，並可在「21 天護照」檢視 21 天更新趨勢與補記真實操練。'
+      ]
+    },
+    4: {
+      num: 4,
+      title: '小組與快速記錄',
+      subtitle: '底部導覽列 · WhatsApp 分享與右下角「＋」按鈕',
+      color: 'var(--coral)',
+      tags: [
+        { cls: 'wa', text: 'WhatsApp 一鍵分享' },
+        { cls: 'cream', text: '點名傳火炬打氣' },
+        { cls: 'blue', text: '右下角「＋」快記' }
+      ],
+      lead: '透過底部導覽列切換各個頁面，與屬靈夥伴保持同行連結，並善用右下角「＋」按鈕隨時快速開啟操練。',
+      points: [
+        '小組互動：一鍵將今日領受與打卡成果分享至 WhatsApp 群組，亦可設定夥伴名單點名傳火炬送上溫馨打氣。',
+        '右下角「＋」快速記錄：在首頁點擊浮動「＋」按鈕，即可快速開啟《天天靈聽》或進入《八點半直播》，省時便捷。'
+      ]
+    }
+  };
+
+  // Dynamic precision curved arrows from text end to exact phone badges
   const pairEl = document.getElementById('diagramPair');
   const arrowsSvg = document.getElementById('guideArrowsSvg');
   const items = Array.from(document.querySelectorAll('.step-item'));
   const zones = Array.from(document.querySelectorAll('.ph-zone'));
-  const toggleAllBtn = document.getElementById('toggleAllBtn');
+  const openAllBtn = document.getElementById('openAllBtn');
+  const modal = document.getElementById('stepModal');
+  const smBody = document.getElementById('smBody');
+  const smCloseBtn = document.getElementById('smCloseBtn');
+  const smDoneBtn = document.getElementById('smDoneBtn');
+  const smPrevBtn = document.getElementById('smPrevBtn');
+  const smNextBtn = document.getElementById('smNextBtn');
+  const smTabs = Array.from(document.querySelectorAll('.sm-tab'));
+
+  let activeStep = null;
 
   function drawArrows() {
     if (!pairEl || !arrowsSvg) return;
+    pairEl.classList.add('has-dyn-arrows');
     const pr = pairEl.getBoundingClientRect();
     if (!pr.width || !pr.height) return;
     arrowsSvg.setAttribute('viewBox', `0 0 ${pr.width.toFixed(1)} ${pr.height.toFixed(1)}`);
-    const openSteps = new Set(items.filter(it => it.open).map(it => it.dataset.step));
     let html = '';
-    let drawn = 0;
     for (let n = 1; n <= 4; n++) {
       const item = items.find(it => it.dataset.step === String(n));
       const trigger = item && item.querySelector('.step-trigger');
-      const head = item && item.querySelector('.step-head');
+      const titleSpan = item && item.querySelector('.step-head h2 span');
+      const cue = item && item.querySelector('.step-tap-cue');
       const doodle = item && item.querySelector('.step-doodle');
       const badge = pairEl.querySelector(`.ph-badge.b${n}`);
       if (!trigger || !badge) continue;
       const tr = trigger.getBoundingClientRect();
       const dr = doodle ? doodle.getBoundingClientRect() : null;
-      const hr = head ? head.getBoundingClientRect() : tr;
-      const startAnchor = (dr && dr.width > 0) ? dr : hr;
+      const tRight = titleSpan ? titleSpan.getBoundingClientRect().right : tr.right;
+      const cRight = cue ? cue.getBoundingClientRect().right : 0;
+      const textRight = Math.max(tRight, cRight);
+      const anchorRight = (dr && dr.width > 0) ? dr.right : textRight;
       const br = badge.getBoundingClientRect();
-      const x1 = Math.min(startAnchor.right - pr.left + 10, br.left - pr.left - 24);
+      const x1 = Math.min(anchorRight - pr.left + 8, br.left - pr.left - 18);
       const y1 = tr.top + tr.height * 0.5 - pr.top;
       const x2 = br.left - pr.left - 4;
       const y2 = br.top + br.height * 0.5 - pr.top;
-      const dx = Math.max(18, x2 - x1);
+      const dx = Math.max(16, x2 - x1);
       const dy = y2 - y1;
       const c1x = x1 + dx * 0.45;
-      const c1y = y1 + dy * 0.14 + (dy >= 0 ? 8 : -8);
+      const c1y = y1 + dy * 0.14 + (dy >= 0 ? 7 : -7);
       const c2x = x1 + dx * 0.78;
       const c2y = y2 - dy * 0.08 + (dy >= 0 ? 3 : -3);
       const ang = Math.atan2(y2 - c2y, x2 - c2x);
-      const headLen = pr.width < 520 ? 9 : 11;
+      const headLen = pr.width < 520 ? 8.5 : 11;
       const a1 = ang - 0.52, a2 = ang + 0.52;
       const hx1 = x2 - headLen * Math.cos(a1), hy1 = y2 - headLen * Math.sin(a1);
       const hx2 = x2 - headLen * Math.cos(a2), hy2 = y2 - headLen * Math.sin(a2);
-      const litCls = openSteps.has(String(n)) ? ` lit-${n}` : '';
+      const litCls = activeStep === n ? ` lit-${n}` : '';
       html += `<g class="guide-arrow-group${litCls}">`
         + `<path class="guide-arrow-path" d="M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`
         + `<path class="guide-arrow-head" d="M ${hx1.toFixed(1)} ${hy1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)} L ${hx2.toFixed(1)} ${hy2.toFixed(1)}"/>`
         + `</g>`;
-      drawn++;
     }
     arrowsSvg.innerHTML = html;
-    if (drawn === 4) pairEl.classList.add('has-dyn-arrows');
   }
 
-  let arrowRaf = 0;
-  function animateArrowsFor(ms) {
-    const end = performance.now() + ms;
-    const step = () => {
-      drawArrows();
-      if (performance.now() < end) arrowRaf = requestAnimationFrame(step);
-      else arrowRaf = 0;
-    };
-    if (arrowRaf) cancelAnimationFrame(arrowRaf);
-    arrowRaf = requestAnimationFrame(step);
-  }
-
-  function syncZones() {
-    const openSteps = new Set(items.filter(it => it.open).map(it => it.dataset.step));
+  function syncHighlight(stepNum) {
+    activeStep = stepNum;
+    items.forEach(it => it.classList.toggle('active', Number(it.dataset.step) === stepNum));
     zones.forEach(z => {
       z.classList.remove('lit', 'lit-2', 'lit-3', 'lit-4');
-      if (openSteps.has(z.dataset.zone)) {
+      if (Number(z.dataset.zone) === stepNum) {
         z.classList.add('lit');
-        const n = Number(z.dataset.zone);
-        if (n >= 2) z.classList.add('lit-' + n);
+        if (stepNum >= 2) z.classList.add('lit-' + stepNum);
       }
     });
-    if (toggleAllBtn) {
-      toggleAllBtn.textContent = openSteps.size === items.length ? '全部收起' : '全部展開';
-    }
-    animateArrowsFor(220);
+    drawArrows();
   }
 
-  function toggleStep(stepNum) {
-    const target = items.find(it => it.dataset.step === String(stepNum));
-    if (!target) return;
-    const willOpen = !target.open;
-    items.forEach(it => {
-      it.open = it === target ? willOpen : false;
-    });
-    syncZones();
+  function renderCardHtml(step, isPrimaryHeading) {
+    const tag = isPrimaryHeading ? 'h1' : 'h2';
+    const idAttr = isPrimaryHeading ? ' id="stepModalHeading"' : '';
+    const tagsHtml = step.tags.map(t => `<span class="mini-pill ${t.cls}">${t.text}</span>`).join('');
+    const ptsHtml = step.points.map(p => `<li><span class="sm-pt-dot" style="background:${step.color}"></span><span>${p}</span></li>`).join('');
+    return `<article class="sm-card s${step.num}">`
+      + `<div class="sm-card-head">`
+      + `<span class="sm-badge n${step.num}">${step.num}</span>`
+      + `<div class="sm-title-group"><${tag}${idAttr}>${step.title}</${tag}><div class="sm-subtitle">${step.subtitle}</div></div>`
+      + `</div>`
+      + `<div class="sm-tags">${tagsHtml}</div>`
+      + `<p class="sm-lead">${step.lead}</p>`
+      + `<ul class="sm-points">${ptsHtml}</ul>`
+      + `</article>`;
+  }
+
+  function renderModal(mode) {
+    if (!smBody) return;
+    smTabs.forEach(t => t.classList.toggle('active', t.dataset.tab === String(mode)));
+    if (mode === 'all') {
+      syncHighlight(null);
+      smBody.innerHTML = `<h1 id="stepModalHeading" style="font-size:1.3rem;padding:0 4px">《更新21》四步功能完整說明</h1>`
+        + [1, 2, 3, 4].map(n => renderCardHtml(STEP_DATA[n], false)).join('');
+      if (smPrevBtn) smPrevBtn.disabled = true;
+      if (smNextBtn) smNextBtn.disabled = true;
+    } else {
+      const n = Number(mode);
+      syncHighlight(n);
+      smBody.innerHTML = renderCardHtml(STEP_DATA[n], true);
+      if (smPrevBtn) smPrevBtn.disabled = n <= 1;
+      if (smNextBtn) smNextBtn.disabled = n >= 4;
+    }
+    smBody.scrollTop = 0;
+  }
+
+  function openModal(mode) {
+    if (!modal) return;
+    renderModal(mode);
+    if (!modal.open) modal.showModal();
   }
 
   items.forEach(it => {
     const btn = it.querySelector('.step-trigger');
-    if (btn) btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      toggleStep(Number(it.dataset.step));
-    });
+    if (btn) btn.addEventListener('click', () => openModal(Number(it.dataset.step)));
   });
 
   zones.forEach(z => {
-    z.addEventListener('click', () => toggleStep(Number(z.dataset.zone)));
+    z.addEventListener('click', () => openModal(Number(z.dataset.zone)));
     z.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStep(Number(z.dataset.zone)); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(Number(z.dataset.zone)); }
     });
   });
 
-  if (toggleAllBtn) {
-    toggleAllBtn.addEventListener('click', () => {
-      const allOpen = items.every(it => it.open);
-      items.forEach(it => { it.open = !allOpen; });
-      syncZones();
+  if (openAllBtn) openAllBtn.addEventListener('click', () => openModal('all'));
+  if (smCloseBtn) smCloseBtn.addEventListener('click', () => modal && modal.close());
+  if (smDoneBtn) smDoneBtn.addEventListener('click', () => modal && modal.close());
+  if (smPrevBtn) smPrevBtn.addEventListener('click', () => { if (activeStep && activeStep > 1) renderModal(activeStep - 1); });
+  if (smNextBtn) smNextBtn.addEventListener('click', () => { if (activeStep && activeStep < 4) renderModal(activeStep + 1); });
+  smTabs.forEach(t => t.addEventListener('click', () => renderModal(t.dataset.tab === 'all' ? 'all' : Number(t.dataset.tab))));
+
+  if (modal) {
+    modal.addEventListener('close', () => {
+      modal.returnValue = '';
+      syncHighlight(null);
     });
+    // Light-dismiss fallback for browsers without native closedby support (e.g. Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = modal.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      modal.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+      modal.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) modal.close(); });
+    }
   }
-
-  window.addEventListener('beforeprint', () => {
-    items.forEach(it => { it.open = true; });
-    drawArrows();
-  });
 
   window.addEventListener('resize', drawArrows);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawArrows);
