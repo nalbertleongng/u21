@@ -3082,7 +3082,14 @@ function loadState() {
   if (!s || typeof s !== 'object') s = { currentDay:1, weightKg:60, days:{}, logs:{} };
   if (!s.days) s.days = {}; if (!s.currentDay) s.currentDay = 1; if (!s.weightKg) s.weightKg = 60;
   if (!s.v6) s.v6 = {};
-  if (!s.v6.team) s.v6.team = { myName:'我', teamName:'喜樂三人同行隊', mates:['林姊妹','張弟兄'] };
+  if (!s.v6.team) s.v6.team = { myName:'我', teamName:'喜樂三人同行隊', mates:[] };
+  if (!Array.isArray(s.v6.team.mates)) s.v6.team.mates = [];
+  if (!s.v6.defaultMatesCleaned) {
+    if (s.v6.team.mates.length === 2 && s.v6.team.mates[0] === '林姊妹' && s.v6.team.mates[1] === '張弟兄') {
+      s.v6.team.mates = [];
+    }
+    s.v6.defaultMatesCleaned = true;
+  }
   delete s.v6.team.code; /* 房間碼已移除：清理舊本機資料，分享連結不再帶 code */
   if (!s.v6.morningUrls) s.v6.morningUrls = {};
   if (!s.v6.liveUrls) s.v6.liveUrls = {};
@@ -4947,7 +4954,7 @@ function renderHome() {
       </div>
     </div>`;
 
-  // ⑤ 本週每日三環 + ⑥ 小隊新酒缸
+  // ⑤ 本週每日三環 + ⑥ 屬靈二人行
   const sharedLowerCards = `
     <div class="fit-card">
       <div class="fit-card-head">
@@ -4969,8 +4976,7 @@ function renderHome() {
     <div class="fit-card" style="cursor:pointer" onclick="setTab('circle')">
       <div class="fit-card-head">
         <div>
-          <div class="fit-card-title">小隊新酒缸 · ${w.name}（${w.theme}）</div>
-          <div class="fit-card-sub">${escapeHtml(state.v6.team.teamName)} · 協同進度</div>
+          <div class="fit-card-title">屬靈二人行 · ${w.name}（${w.theme}）</div>
         </div>
         <span style="color:var(--rcc-blue);font-weight:700">›</span>
       </div>
@@ -4987,7 +4993,7 @@ function renderHome() {
   let heroBelowHtml = '';
 
   if (homeMode === 'A') {
-    /* ===== 首頁次序：① 每日圖卡 → ② 今日五件事 → [播放槽] → ③ 每日兩大主力 → ④ 靈魂體三環 → ⑤ 本週每日三環 → ⑥ 小隊新酒缸 ===== */
+    /* ===== 首頁次序：① 每日圖卡 → ② 今日五件事 → [播放槽] → ③ 每日兩大主力 → ④ 靈魂體三環 → ⑤ 本週每日三環 → ⑥ 屬靈二人行 ===== */
     topHeroHtml = dayCardsTopHtml + fiveThingsEntryHtml;
 
     /* ↓↓ 播放視窗／mp3 播放器就插喺呢個位（② 今日五件事下面、③ 每日兩大主力上面）↓↓ */
@@ -6085,7 +6091,6 @@ function renderCircle() {
       <div class="fit-card-head">
         <div>
           <div class="fit-card-title">WhatsApp 小組發射台</div>
-          <div class="fit-card-sub">稱呼：${escapeHtml(team.myName||'組員')} · ${escapeHtml(team.teamName)}（互動全部喺 WhatsApp 群組進行）</div>
         </div>
         <button class="btn" onclick="openTeamModal()">設定</button>
       </div>
@@ -7623,7 +7628,7 @@ function saveTeamSettings(inv) {
   const myName = document.getElementById('inpMyName').value.trim()||'我';
   if (!state.v6.staffAuthed && RESERVED_TITLES.some(t=>myName.includes(t))) return showSnack('不可冒用牧者職稱');
   const mates = document.getElementById('inpMates').value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean);
-  state.v6.team = { myName, teamName:document.getElementById('inpTeamName').value.trim()||'喜樂三人同行隊', mates:mates.length?mates:['林姊妹','張弟兄'] };
+  state.v6.team = { myName, teamName:document.getElementById('inpTeamName').value.trim()||'喜樂三人同行隊', mates };
   saveState(); closeModal('teamModal'); renderAll(); if (inv) inviteTeamWA();
 }
 function openStaffModal() {
