@@ -5841,20 +5841,25 @@ function u21OpenStory(slideIdx = 0) {
   ov.classList.add('open');
   document.body.style.overflow = 'hidden';
 
-  requestAnimationFrame(() => {
+  const focusSlide = () => {
     const slides = track.querySelectorAll('.yv-slide');
-    if (slides[u21StorySlide]) {
-      // scroll-behavior:smooth + scroll-snap mandatory can interrupt programmatic
-      // jumps and leave slide 6 half off-screen, so snap instantly for direct opens.
-      const prevBehavior = track.style.scrollBehavior;
-      track.style.scrollBehavior = 'auto';
-      track.scrollTop = slides[u21StorySlide].offsetTop;
-      track.style.scrollBehavior = prevBehavior;
-    }
+    const target = slides[u21StorySlide];
+    if (!target) return;
+    // scroll-behavior:smooth + scroll-snap mandatory can interrupt programmatic
+    // jumps and leave slide 6 half off-screen, so snap instantly for direct opens.
+    const prevBehavior = track.style.scrollBehavior;
+    track.style.scrollBehavior = 'auto';
+    track.scrollTop = target.offsetTop;
+    track.style.scrollBehavior = prevBehavior;
+  };
+  requestAnimationFrame(() => {
+    focusSlide();
     if (u21StorySlide === 6 && (getDayState(state.currentDay).scratched || u21IsStaffPreview())) {
       if (u21CoachPopTimer) clearTimeout(u21CoachPopTimer);
       u21CoachPopTimer = setTimeout(() => {
         u21CoachPopTimer = null;
+        if (u21StorySlide !== 6) return;
+        focusSlide();
         const el = document.getElementById('yvCoachStickerWrap');
         if (el && !el.classList.contains('popped')) u21PopCoachSticker(true);
       }, 120);
@@ -5876,7 +5881,7 @@ function u21OpenStory(slideIdx = 0) {
       } else if (idx !== 6 && ent.intersectionRatio >= 0.55) {
         if (u21CoachPopTimer) { clearTimeout(u21CoachPopTimer); u21CoachPopTimer = null; }
         const w = document.getElementById('yvCoachStickerWrap');
-        if (w) w.classList.remove('popped');
+        if (w && u21StorySlide !== 6) w.classList.remove('popped');
       }
     });
   }, { root: track, threshold: [0.35, 0.55, 0.75] });
