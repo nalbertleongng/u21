@@ -5069,7 +5069,7 @@ function renderHome() {
         <div class="fit-pillar-row">
           <div class="fit-pillar-box morning">
             <div>
-              <div style="font-size:.72rem;font-weight:700;color:var(--rcc-blue)">每早固定操練</div>
+              <div style="font-size:.72rem;font-weight:700;color:var(--rcc-blue)">每早固定操練（+20 分）</div>
               <div style="font-weight:800;font-size:.94rem;margin-top:2px">天天靈聽</div>
             </div>
             <button class="btn ${ds.morning ? 'btn-mint' : 'btn-blue'}" style="width:100%" onclick="playPillar('morning')" title="播放並進入今日五步《天天靈聽》文字版">
@@ -5078,7 +5078,7 @@ function renderHome() {
           </div>
           <div class="fit-pillar-box live">
             <div>
-              <div style="font-size:.72rem;font-weight:700;color:var(--fit-red)">${d.day % 7 === 0 ? '主日聚集' : '每晚 20:30 聚集'}</div>
+              <div style="font-size:.72rem;font-weight:700;color:var(--fit-red)">${d.day % 7 === 0 ? '主日聚集（+20 分）' : '每晚 20:30 聚集（+20 分）'}</div>
               <div style="font-weight:800;font-size:.94rem;margin-top:2px">${d.day % 7 === 0 ? '主日崇拜' : '八點半直播'}</div>
             </div>
             <button class="btn ${ds.evening ? 'btn-mint' : 'btn-blue'}" style="width:100%" onclick="playPillar('evening')">
@@ -5117,19 +5117,19 @@ function renderHome() {
         <div class="fit-metrics-strip">
           <button class="fit-metric-cell" onclick="playPillar('morning')">
             <div class="fit-metric-val">${ds.morning ? '✓ 已聽' : '▶ 播放'}</div>
-            <div class="fit-metric-lbl">天天靈聽</div>
+            <div class="fit-metric-lbl">天天靈聽 +20</div>
           </button>
           <button class="fit-metric-cell" onclick="playPillar('evening')">
             <div class="fit-metric-val soul">${ds.evening ? '✓ 已看' : '20:30'}</div>
-            <div class="fit-metric-lbl">八點半</div>
+            <div class="fit-metric-lbl">八點半 +20</div>
           </button>
           <button class="fit-metric-cell" onclick="adjustWater(250)">
             <div class="fit-metric-val body">${ds.waterMl}${r.waterBonus ? ' ✓' : ''}</div>
-            <div class="fit-metric-lbl">${r.waterBonus ? '飲水達標' : 'ml 飲水(滿2000)'}</div>
+            <div class="fit-metric-lbl">${r.waterBonus ? '飲水達標 +5' : 'ml 飲水(滿2000+5)'}</div>
           </button>
           <button class="fit-metric-cell" onclick="openSleepPicker()">
             <div class="fit-metric-val purple">${ds.sleepLogged ? (sleepH + 'h' + (sleepM ? sleepM + 'm' : '') + (r.sleepBonus ? ' ✓' : '')) : '--'}</div>
-            <div class="fit-metric-lbl">${r.sleepBonus ? '睡眠達標' : '記錄睡眠(≥7h)'}</div>
+            <div class="fit-metric-lbl">${r.sleepBonus ? '睡眠達標 +5' : '記錄睡眠(≥7h+5)'}</div>
           </button>
         </div>
       </section>`;
@@ -7277,8 +7277,8 @@ function openQuickAdd() {
   const d = state.currentDay;
   document.getElementById('quickAddBody').innerHTML = `
     <div style="font-size:.76rem;font-weight:700;color:var(--rcc-blue);margin-bottom:10px">快速記錄 · DAY ${d}</div>
-    <button class="quick-action-btn" onclick="closeModal('quickAddModal');playPillar('morning')"><span>☀️ 播放「天天靈聽」（自動推靈環）</span><span style="color:var(--ring-spirit)">+20 分</span></button>
-    <button class="quick-action-btn" onclick="closeModal('quickAddModal');playPillar('evening')"><span>📺 進入 20:30「八點半」（自動推靈環）</span><span style="color:var(--fit-red)">+20 分</span></button>
+    <button class="quick-action-btn" onclick="closeModal('quickAddModal');playPillar('morning')"><span>☀️ 播放「天天靈聽」</span><span style="color:var(--ring-spirit)">+20 分</span></button>
+    <button class="quick-action-btn" onclick="closeModal('quickAddModal');playPillar('evening')"><span>📺 進入 20:30「八點半」</span><span style="color:var(--fit-red)">+20 分</span></button>
   `;
   document.getElementById('quickAddModal').classList.add('open');
 }
