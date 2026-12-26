@@ -1818,6 +1818,9 @@
     font-size: clamp(14px, 3.4vw, 20px); color: #ffd970; pointer-events: none; opacity: 0;
     text-shadow: 1.2em -0.1em 0 #ffe699, 1.35em 0.85em 0 #ffc247, -0.15em 0.9em 0 #ffd970;
   }
+  .yv-coach-sticker-wrap.settled {
+    opacity: 1; transform: none; pointer-events: auto;
+  }
   .yv-coach-sticker-wrap.popped {
     pointer-events: auto;
     animation: yvCoachPop .88s cubic-bezier(.22, 1.4, .36, 1) forwards;
@@ -5613,6 +5616,28 @@ function u21ShuffleCoachSticker() {
   u21PopCoachSticker(true);
   playTone('exp');
 }
+/* 刮開今日金句後，用 Countdown 拆禮物同一套全屏彈窗彈出教練打氣公仔：
+   0.6s 醞釀 → 3D 禮盒爆開 → 公仔由下方彈入中央 → 8-bit 爆裂音效。 */
+function u21OpenCoachGift(playFull) {
+  const wrap = document.getElementById('yvCoachStickerWrap');
+  if (!wrap || !getDayState(state.currentDay).scratched) return;
+  const d = DAYS[state.currentDay - 1];
+  const id = Number(wrap.getAttribute('data-sticker-id') || 0);
+  const st = U21_COACH_STICKERS.find(s => s.id === id) || u21GetCoachSticker(d.day);
+  const g = {
+    short: '教練「同行」打氣公仔',
+    left: `Day ${d.day}`,
+    img: st.img,
+    icon: '🎁',
+    note: d.coach,
+    ref: `Day ${d.day} · ${d.title}｜${d.ref}`,
+    verse: '',
+    special: true,
+    music: '',
+    soundTip: true
+  };
+  if (typeof u21OpenAdventGift === 'function') u21OpenAdventGift(g, playFull !== false);
+}
 
 function u21RenderStory(initialSlide = 0) {
   const d = DAYS[state.currentDay - 1], ds = getDayState(d.day);
@@ -5774,7 +5799,7 @@ function u21RenderStory(initialSlide = 0) {
           <button class="yv-add-note-btn" onclick="u21DownloadQuotePng()">
             <span>⊕</span><span id="yvSaveImgLbl">分享／儲存金句圖卡</span>
           </button>
-          <button type="button" class="yv-coach-sticker-wrap" id="yvCoachStickerWrap" data-sticker-id="${coachSticker.id}" onclick="u21ShuffleCoachSticker()" aria-label="${escapeAttr(coachSticker.alt)}（點一下換一張打氣貼圖）" title="點一下換一張教練打氣貼圖">
+          <button type="button" class="yv-coach-sticker-wrap${ds.scratched ? ' settled' : ''}" id="yvCoachStickerWrap" data-sticker-id="${coachSticker.id}" onclick="u21OpenCoachGift(true)" aria-label="${escapeAttr(coachSticker.alt)}（點一下重播打氣公仔彈出）" title="點一下重播打氣公仔彈出">
             <img class="yv-coach-sticker-img" id="yvCoachStickerImg" src="${escapeAttr(u21AssetUrl(coachSticker.img))}" alt="${escapeAttr(coachSticker.alt)}" decoding="async">
           </button>
         </div>
@@ -5854,14 +5879,11 @@ function u21OpenStory(slideIdx = 0) {
   };
   requestAnimationFrame(() => {
     focusSlide();
-    if (u21StorySlide === 6 && (getDayState(state.currentDay).scratched || u21IsStaffPreview())) {
+    if (u21StorySlide === 6 && getDayState(state.currentDay).scratched) {
       if (u21CoachPopTimer) clearTimeout(u21CoachPopTimer);
       u21CoachPopTimer = setTimeout(() => {
         u21CoachPopTimer = null;
-        if (u21StorySlide !== 6) return;
-        focusSlide();
-        const el = document.getElementById('yvCoachStickerWrap');
-        if (el && !el.classList.contains('popped')) u21PopCoachSticker(true);
+        if (u21StorySlide === 6) focusSlide();
       }, 120);
     }
   });
@@ -5875,10 +5897,7 @@ function u21OpenStory(slideIdx = 0) {
         u21StorySlide = idx;
         u21UpdateStoryProgressUI();
       }
-      if (idx === 6 && ent.intersectionRatio >= 0.55 && (getDayState(state.currentDay).scratched || u21IsStaffPreview())) {
-        const w = document.getElementById('yvCoachStickerWrap');
-        if (w && !w.classList.contains('popped')) u21PopCoachSticker(false);
-      } else if (idx !== 6 && ent.intersectionRatio >= 0.55) {
+      if (idx !== 6 && ent.intersectionRatio >= 0.55) {
         if (u21CoachPopTimer) { clearTimeout(u21CoachPopTimer); u21CoachPopTimer = null; }
         const w = document.getElementById('yvCoachStickerWrap');
         if (w && u21StorySlide !== 6) w.classList.remove('popped');
@@ -5939,7 +5958,12 @@ function yvScratchReveal() {
     veil.classList.add('gone');
     setTimeout(() => veil.remove(), 400);
   }
-  u21PopCoachSticker(true);
+  const stickerWrap = document.getElementById('yvCoachStickerWrap');
+  if (stickerWrap) {
+    stickerWrap.classList.remove('popped');
+    stickerWrap.classList.add('settled');
+  }
+  u21OpenCoachGift(true);
   u21UpdateStoryProgressUI();
   showSnack(newly ? '🎉 刮開今日教練金句！(+5 EXP)' : '✨ 已揭曉今日教練金句');
 }
@@ -7029,7 +7053,7 @@ function u21OpenAdventGift(g, playFull) {
   const verseEl = document.getElementById('u21GcVerse');
   if (verseEl) verseEl.hidden = !g.verse;
   const soundTipEl = document.getElementById('u21GcSoundTip');
-  if (soundTipEl) soundTipEl.hidden = !g.music;
+  if (soundTipEl) soundTipEl.hidden = !(g.music || g.soundTip);
   const hintEl = document.getElementById('u21GcTapHint');
   if (hintEl) {
     hintEl.textContent = g.bonus ? (g.bonusHint || '🎁 仲有一份限定加碼驚喜！輕點拆開 ›') : '輕點禮物或任意處收下 ✓';
