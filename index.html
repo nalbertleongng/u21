@@ -1804,19 +1804,19 @@
     margin: -20px -2px -10px 0; padding: 0; border: 0; background: transparent;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; -webkit-tap-highlight-color: transparent;
-    transform-origin: 55% 92%; transform-style: preserve-3d;
-    opacity: 0; transform: translate3d(20px, 110px, -60px) scale(0.08) rotate(18deg);
-    pointer-events: none; will-change: transform, opacity;
+    transform-origin: 55% 92%;
+    opacity: 0; transform: translateY(96px) scale(0.18) rotate(15deg);
+    pointer-events: none;
   }
   .yv-coach-sticker-wrap::before {
-    content: ""; position: absolute; inset: -12%; border-radius: 50%; z-index: -1;
-    background: radial-gradient(circle, rgba(255,214,102,.72) 0%, rgba(245,158,11,.32) 42%, transparent 72%);
+    content: ""; position: absolute; inset: -12%; border-radius: 50%; z-index: 0;
+    background: radial-gradient(circle, rgba(255,214,102,.78) 0%, rgba(245,158,11,.38) 42%, transparent 72%);
     opacity: 0; transform: scale(0.25); pointer-events: none;
   }
   .yv-coach-sticker-wrap::after {
     content: "✦"; position: absolute; top: 4%; left: 6%; z-index: 5;
-    font-size: 1.05rem; color: #ffd970; pointer-events: none; opacity: 0;
-    text-shadow: 92px -6px 0 #ffe699, 104px 56px 0 #ffc247, -10px 64px 0 #ffd970;
+    font-size: clamp(14px, 3.4vw, 20px); color: #ffd970; pointer-events: none; opacity: 0;
+    text-shadow: 1.2em -0.1em 0 #ffe699, 1.35em 0.85em 0 #ffc247, -0.15em 0.9em 0 #ffd970;
   }
   .yv-coach-sticker-wrap.popped {
     pointer-events: auto;
@@ -1829,6 +1829,7 @@
     animation: yvCoachSparkBurst 1.1s .12s ease-out forwards;
   }
   .yv-coach-sticker-img {
+    position: relative; z-index: 1;
     width: 100%; height: 100%; object-fit: contain;
     filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .55)) drop-shadow(0 0 18px rgba(255, 198, 88, .26));
     user-select: none; -webkit-user-drag: none;
@@ -1837,16 +1838,16 @@
     animation: yvCoachFloat 2.6s ease-in-out .9s infinite;
   }
   @keyframes yvCoachPop {
-    0% { opacity: 0; transform: translate3d(20px, 110px, -60px) scale(0.08) rotate(18deg); }
-    46% { opacity: 1; transform: translate3d(-6px, -26px, 32px) scale(1.22, 1.26) rotate(-7deg); }
-    66% { opacity: 1; transform: translate3d(3px, 7px, 0) scale(1.06, 0.91) rotate(3.5deg); }
-    84% { opacity: 1; transform: translate3d(-2px, -7px, 12px) scale(0.98, 1.05) rotate(-1.8deg); }
-    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    0% { opacity: 0; transform: translateY(96px) scale(0.18) rotate(15deg); }
+    46% { opacity: 1; transform: translateY(-28px) scale(1.22, 1.26) rotate(-7deg); }
+    66% { opacity: 1; transform: translateY(8px) scale(1.06, 0.91) rotate(3.5deg); }
+    84% { opacity: 1; transform: translateY(-7px) scale(0.98, 1.05) rotate(-1.8deg); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
   }
   @keyframes yvCoachHaloBurst {
     0% { opacity: 0; transform: scale(0.25); }
     38% { opacity: 1; transform: scale(1.28); }
-    100% { opacity: .36; transform: scale(0.96); }
+    100% { opacity: .5; transform: scale(0.96); }
   }
   @keyframes yvCoachSparkBurst {
     0% { opacity: 0; transform: scale(0.4) translateY(14px); }
@@ -5589,21 +5590,14 @@ function u21PopCoachSticker(forceReplay) {
   if (!wrap) return;
   if (u21CoachPopTimer) { clearTimeout(u21CoachPopTimer); u21CoachPopTimer = null; }
   const img = document.getElementById('yvCoachStickerImg');
-  const fire = () => {
-    const w = document.getElementById('yvCoachStickerWrap');
-    if (!w) return;
-    if (forceReplay) {
-      w.classList.remove('popped');
-      void w.offsetWidth;
-    }
-    w.classList.add('popped');
-  };
-  if (img && !(img.complete && img.naturalWidth > 0) && typeof img.decode === 'function') {
-    if (forceReplay) wrap.classList.remove('popped');
-    Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 220))]).then(fire);
-  } else {
-    fire();
+  // iOS Safari: decoding must never gate the animation; start the pop synchronously
+  // inside the same frame the slide becomes visible, then let decode warm the image.
+  if (img && typeof img.decode === 'function') img.decode().catch(() => {});
+  if (forceReplay) {
+    wrap.classList.remove('popped');
+    void wrap.offsetWidth;
   }
+  wrap.classList.add('popped');
 }
 function u21ShuffleCoachSticker() {
   const wrap = document.getElementById('yvCoachStickerWrap');
@@ -5852,7 +5846,11 @@ function u21OpenStory(slideIdx = 0) {
     if (slides[u21StorySlide]) track.scrollTop = slides[u21StorySlide].offsetTop;
     if (u21StorySlide === 6 && getDayState(state.currentDay).scratched) {
       if (u21CoachPopTimer) clearTimeout(u21CoachPopTimer);
-      u21CoachPopTimer = setTimeout(() => { u21CoachPopTimer = null; u21PopCoachSticker(true); }, 180);
+      u21CoachPopTimer = setTimeout(() => {
+        u21CoachPopTimer = null;
+        const el = document.getElementById('yvCoachStickerWrap');
+        if (el && !el.classList.contains('popped')) u21PopCoachSticker(true);
+      }, 120);
     }
   });
 
@@ -5865,21 +5863,16 @@ function u21OpenStory(slideIdx = 0) {
         u21StorySlide = idx;
         u21UpdateStoryProgressUI();
       }
-      if (idx === 6 && ent.intersectionRatio >= 0.82 && getDayState(state.currentDay).scratched) {
+      if (idx === 6 && ent.intersectionRatio >= 0.55 && getDayState(state.currentDay).scratched) {
         const w = document.getElementById('yvCoachStickerWrap');
-        if (w && !w.classList.contains('popped') && !u21CoachPopTimer) {
-          u21CoachPopTimer = setTimeout(() => {
-            u21CoachPopTimer = null;
-            if (u21StorySlide === 6) u21PopCoachSticker(true);
-          }, 160);
-        }
+        if (w && !w.classList.contains('popped')) u21PopCoachSticker(false);
       } else if (idx !== 6 && ent.intersectionRatio >= 0.55) {
         if (u21CoachPopTimer) { clearTimeout(u21CoachPopTimer); u21CoachPopTimer = null; }
         const w = document.getElementById('yvCoachStickerWrap');
         if (w) w.classList.remove('popped');
       }
     });
-  }, { root: track, threshold: [0.58, 0.85] });
+  }, { root: track, threshold: [0.35, 0.55, 0.75] });
 
   track.querySelectorAll('.yv-slide').forEach(s => u21StoryObserver.observe(s));
 }
@@ -5889,6 +5882,7 @@ function u21CloseStory() {
   if (ov) ov.classList.remove('open');
   u21StoryOpen = false;
   document.body.style.overflow = '';
+  if (u21CoachPopTimer) { clearTimeout(u21CoachPopTimer); u21CoachPopTimer = null; }
   if (u21StoryObserver) { u21StoryObserver.disconnect(); u21StoryObserver = null; }
   if (currentTab === 'journal') currentTab = 'home';
   ['home','journal','circle','profile'].forEach(k => {
