@@ -10,7 +10,7 @@
    跨域（123health mp3 / Google Fonts / YouTube / FB）一律不攔截。
    注意：sharecode 寫死兩處（本檔 SHARE 常數 + manifest.webmanifest），將來換碼要同步改。 */
 const SHARE = 'W6AZEGXQPG';
-const CACHE = 'u21-v79-20261226';
+const CACHE = 'u21-v80-20261226';
 const BASE = self.location.href;
 const BASE_DIR = new URL('./', BASE).pathname;
 
@@ -18,6 +18,7 @@ const abs = (p) => new URL(p, BASE).href;
 const SHELL = [
   './?sharecode=' + SHARE,
   './index.html?sharecode=' + SHARE,
+  './assets/guide.html?sharecode=' + SHARE,
   './daily.json?sharecode=' + SHARE,
   './manifest.webmanifest?sharecode=' + SHARE,
   './assets/rcc-icon.png?sharecode=' + SHARE,
