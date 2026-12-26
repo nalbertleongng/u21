@@ -5565,18 +5565,24 @@ function u21SyncStoryLingting() {
 
 /* ================= 教練「同行」打氣公仔貼圖（Slide 6 得著激勵 5/5）================= */
 const U21_COACH_STICKERS = [
-  { id: 1, img: 'assets/stickers/coach-01.webp', alt: '教練豎起大拇指為你讚好' },
+  { id: 1, img: 'assets/stickers/coach-01.webp', alt: '教練豎起大拇指：你真棒！' },
   { id: 2, img: 'assets/stickers/coach-02.webp', alt: '教練比心為你加油' },
   { id: 3, img: 'assets/stickers/coach-03.webp', alt: '皮袋更新・承載新恩' },
-  { id: 4, img: 'assets/stickers/coach-04.webp', alt: '教練拍手為你喝采' },
-  { id: 5, img: 'assets/stickers/coach-05.webp', alt: '教練揮舞彩球為你打氣' },
-  { id: 6, img: 'assets/stickers/coach-06.webp', alt: '教練比出勝利手勢：必勝！' },
-  { id: 7, img: 'assets/stickers/coach-07.webp', alt: '教練舉拳打氣：堅持到底，實有嘢睇！' }
+  { id: 4, img: 'assets/stickers/coach-04.webp', alt: '教練拍手：為你鼓掌！' },
+  { id: 5, img: 'assets/stickers/coach-05.webp', alt: '教練揮舞彩球：為你打氣！' },
+  { id: 6, img: 'assets/stickers/coach-06.webp', alt: '唔好同別人比！贏過昨日嘅自己' },
+  { id: 7, img: 'assets/stickers/coach-07.webp', alt: '堅持到底，實有嘢睇！' },
+  { id: 8, img: 'assets/stickers/coach-08.webp', alt: '動起來的你已經好叻！' },
+  { id: 9, img: 'assets/stickers/coach-09.webp', alt: '撐住！成果係屬於你！' },
+  { id: 10, img: 'assets/stickers/coach-10.webp', alt: '唔好停！遲啲就見到變化！' },
+  { id: 11, img: 'assets/stickers/coach-11.webp', alt: '練到才是屬於你的' },
+  { id: 12, img: 'assets/stickers/coach-12.webp', alt: '每一下都唔會白做，繼續堅持' },
+  { id: 13, img: 'assets/stickers/coach-13.webp', alt: '靠着那加我力量的，凡事都能做' }
 ];
 const U21_COACH_STICKER_BY_DAY = {
-  1: 3, 2: 6, 3: 2, 4: 5, 5: 2, 6: 7, 7: 4,
-  8: 1, 9: 5, 10: 7, 11: 3, 12: 1, 13: 2, 14: 4,
-  15: 6, 16: 5, 17: 1, 18: 6, 19: 7, 20: 4, 21: 3
+  1: 3, 2: 11, 3: 2, 4: 5, 5: 2, 6: 9, 7: 4,
+  8: 1, 9: 9, 10: 12, 11: 8, 12: 6, 13: 13, 14: 4,
+  15: 10, 16: 13, 17: 11, 18: 6, 19: 7, 20: 1, 21: 3
 };
 function u21GetCoachSticker(dayNum) {
   const id = U21_COACH_STICKER_BY_DAY[dayNum];
