@@ -140,7 +140,7 @@
 
   .subtitle-pill {
     max-width: 740px;
-    margin: 0 auto 24px;
+    margin: 0 auto 22px;
     text-align: center;
     background: var(--paper-card);
     border: 2px solid var(--ink);
@@ -157,7 +157,7 @@
     color: var(--coral);
   }
 
-  /* ================= MAIN BOARD: [LEFT EXPLANATION + ARROWS + PHONE] + [RIGHT CALLOUT] ================= */
+  /* ================= MAIN BOARD ================= */
   .board {
     display: grid;
     grid-template-columns: minmax(0, 1.95fr) minmax(240px, 0.85fr);
@@ -165,7 +165,7 @@
     align-items: center;
   }
 
-  /* Always side-by-side: Left explanations + arrows pointing to Right phone */
+  /* Always side-by-side: Left tap-to-reveal steps + arrows -> Right phone */
   .diagram-pair {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 298px;
@@ -173,43 +173,76 @@
     align-items: stretch;
   }
 
-  /* Left column: Steps 1-4 */
+  .steps-wrap {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .steps-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 4px 8px;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+  }
+  .toggle-all-btn {
+    border: 1.5px solid rgba(31, 36, 43, 0.35);
+    background: var(--paper-card);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+  .toggle-all-btn:hover { background: var(--blue-light); border-color: var(--blue); }
+  .toggle-all-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
   .steps-col {
+    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 8px;
-    padding: 26px 0 6px;
+    gap: 6px;
+    padding: 8px 0 4px;
   }
 
-  .step-card {
-    position: relative;
+  .step-item {
+    border-bottom: 2px dashed rgba(31, 36, 43, 0.22);
+    padding-bottom: 8px;
+  }
+  .step-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .step-trigger {
+    width: 100%;
     display: grid;
     grid-template-columns: 38px minmax(0, 1fr) auto 48px;
     align-items: center;
     gap: 8px 10px;
-    padding: 11px 2px 13px 6px;
-    border-bottom: 2px dashed rgba(31, 36, 43, 0.24);
+    padding: 8px 2px 8px 4px;
     border-radius: 14px;
     cursor: pointer;
     text-align: left;
     background: transparent;
-    border-top: 0;
-    border-left: 0;
-    border-right: 0;
+    border: 0;
     font-family: inherit;
     color: inherit;
     transition: background-color 180ms ease, transform 180ms ease;
   }
-  .step-card:last-child { border-bottom: 0; }
-  .step-card:hover,
-  .step-card:focus-visible,
-  .step-card.active {
+  .step-trigger:hover,
+  .step-trigger:focus-visible,
+  .step-item.open .step-trigger {
     background: rgba(255, 253, 248, 0.92);
     outline: none;
-    transform: translateX(2px);
   }
-  .step-card:focus-visible {
+  .step-trigger:focus-visible {
     box-shadow: 0 0 0 3px rgba(20, 99, 168, 0.32);
   }
 
@@ -227,38 +260,59 @@
     border: 2px solid var(--ink);
     box-shadow: 2px 2px 0 rgba(31, 36, 43, 0.16);
     flex-shrink: 0;
+    transition: transform 180ms ease;
   }
+  .step-trigger:hover .step-num,
+  .step-item.open .step-num { transform: scale(1.08); }
   .step-num.n1 { background: var(--blue); }
   .step-num.n2 { background: var(--green); }
   .step-num.n3 { background: var(--amber); }
   .step-num.n4 { background: var(--coral); }
 
-  .step-text h2 {
-    font-size: 1.18rem;
+  .step-head {
+    min-width: 0;
+  }
+  .step-head h2 {
+    font-size: 1.16rem;
     font-weight: 700;
     line-height: 1.25;
-    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
   }
-  .step-text p {
-    font-size: 0.85rem;
+  .step-chev {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
     color: var(--ink-soft);
-    line-height: 1.46;
+    transition: transform 200ms ease;
+    flex-shrink: 0;
   }
+  .step-item.open .step-chev { transform: rotate(180deg); color: var(--blue); }
+  .step-tap-cue {
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .step-item.open .step-tap-cue { display: none; }
 
-  /* Mini hand-drawn feature doodles next to step text */
+  /* Mini hand-drawn feature doodles next to step title */
   .step-doodle {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    min-width: 92px;
+    gap: 4px;
+    min-width: 86px;
   }
   .mini-pill {
     font-family: var(--font-ui);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 700;
-    padding: 4px 9px;
+    padding: 3px 8px;
     border-radius: 999px;
     border: 1.8px solid var(--ink);
     white-space: nowrap;
@@ -270,19 +324,51 @@
 
   .step-arrow {
     width: 46px;
-    height: 32px;
+    height: 30px;
     color: var(--ink);
     flex-shrink: 0;
     transition: transform 200ms ease, color 200ms ease;
   }
-  .step-card.active .step-arrow,
-  .step-card:hover .step-arrow {
+  .step-item.open .step-arrow,
+  .step-trigger:hover .step-arrow {
     transform: translateX(4px);
     color: var(--blue);
   }
-  .step-card[data-step="2"].active .step-arrow { color: var(--green); }
-  .step-card[data-step="3"].active .step-arrow { color: var(--amber); }
-  .step-card[data-step="4"].active .step-arrow { color: var(--coral); }
+  .step-item[data-step="2"].open .step-arrow { color: var(--green); }
+  .step-item[data-step="3"].open .step-arrow { color: var(--amber); }
+  .step-item[data-step="4"].open .step-arrow { color: var(--coral); }
+
+  /* Collapsible explanation drawer */
+  .step-desc-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 220ms ease, opacity 200ms ease, margin-top 200ms ease;
+    margin-top: 0;
+  }
+  .step-item.open .step-desc-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 6px;
+  }
+  .step-desc-inner {
+    overflow: hidden;
+  }
+  .step-desc-card {
+    margin: 0 34px 2px 4px;
+    padding: 9px 12px;
+    background: var(--paper-card);
+    border: 1.8px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 2px 3px 0 rgba(31, 36, 43, 0.09);
+    font-size: 0.85rem;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .step-item[data-step="1"] .step-desc-card { border-left: 4px solid var(--blue); }
+  .step-item[data-step="2"] .step-desc-card { border-left: 4px solid var(--green); }
+  .step-item[data-step="3"] .step-desc-card { border-left: 4px solid var(--amber); }
+  .step-item[data-step="4"] .step-desc-card { border-left: 4px solid var(--coral); }
 
   /* ================= RIGHT-OF-ARROWS PHONE MOCKUP ================= */
   .phone-col {
@@ -666,56 +752,60 @@
     .coach-peek-box { flex: 1 1 260px; }
   }
 
-  /* Keep Left Explanations + Curved Arrows + Right Phone side-by-side even on mobile! */
+  /* Compact side-by-side on mobile: Left numbers + arrows -> Right larger phone */
   @media (max-width: 760px) {
     body { padding: 10px 8px 28px; }
     .poster { padding: 18px 10px 20px; border-radius: 18px; }
     .doodle-star.tr { width: 26px; height: 26px; top: 12px; right: 12px; }
     .doodle-star.bl, .doodle-star.br { display: none; }
-    .subtitle-pill { padding: 7px 14px; margin-bottom: 16px; border-radius: 18px; }
+    .subtitle-pill { padding: 7px 14px; margin-bottom: 14px; border-radius: 18px; }
 
     .diagram-pair {
-      grid-template-columns: minmax(0, 1fr) clamp(154px, 44vw, 210px);
+      grid-template-columns: minmax(0, 1fr) clamp(174px, 49vw, 224px);
       gap: 4px;
-      align-items: stretch;
+      align-items: start;
     }
-    .steps-col { padding: 16px 0 4px; gap: 4px; }
-    .step-card {
-      grid-template-columns: 24px minmax(0, 1fr) 26px;
+    .steps-bar { font-size: 0.66rem; padding: 0 2px 6px; }
+    .toggle-all-btn { font-size: 0.64rem; padding: 2px 8px; }
+    .steps-col { padding: 12px 0 4px; gap: 6px; }
+    .step-item { padding-bottom: 6px; border-bottom-width: 1.5px; }
+    .step-trigger {
+      grid-template-columns: 28px minmax(0, 1fr) 26px;
       gap: 4px 6px;
-      padding: 7px 0 8px 2px;
-      border-bottom-width: 1.5px;
+      padding: 6px 0 6px 2px;
     }
-    .step-num { width: 24px; height: 24px; font-size: 0.78rem; border-width: 1.5px; }
-    .step-text h2 { font-size: 0.86rem; margin-bottom: 2px; }
-    .step-text p { font-size: 0.7rem; line-height: 1.35; }
+    .step-num { width: 28px; height: 28px; font-size: 0.86rem; border-width: 1.5px; }
+    .step-head h2 { font-size: 0.88rem; gap: 3px; }
+    .step-chev { width: 13px; height: 13px; }
+    .step-tap-cue { font-size: 0.62rem; }
     .step-doodle { display: none; }
     .step-arrow { width: 26px; height: 22px; }
+    .step-desc-card { margin: 0 6px 2px 2px; padding: 7px 9px; font-size: 0.72rem; line-height: 1.44; border-width: 1.5px; }
 
     .phone-frame { padding: 6px; border-width: 2.5px; border-radius: 24px; box-shadow: 3px 6px 0 rgba(31, 36, 43, 0.14); }
     .phone-screen { border-radius: 18px; border-width: 1.5px; }
-    .phone-notch { width: 54px; height: 9px; margin-bottom: 2px; }
-    .ph-topbar { padding: 3px 5px; font-size: 0.5rem; }
+    .phone-notch { width: 56px; height: 10px; margin-bottom: 2px; }
+    .ph-topbar { padding: 3px 6px; font-size: 0.52rem; }
     .ph-tools { display: none; }
-    .ph-body { padding: 5px; gap: 5px; }
-    .ph-zone { padding: 5px; border-radius: 9px; }
-    .ph-badge { width: 15px; height: 15px; font-size: 0.52rem; top: -6px; left: -5px; }
-    .ph-kicker { font-size: 0.5rem; }
-    .ph-drop-tag { font-size: 0.46rem; padding: 1px 4px; }
-    .ph-five-title { font-size: 0.56rem; margin: 2px 0 3px; }
-    .ph-five-cta { font-size: 0.48rem; padding: 2px 6px; }
-    .ph-pillars { gap: 3px; }
-    .ph-pil { padding: 3px 4px; }
-    .ph-pil small { font-size: 0.42rem; }
-    .ph-pil b { font-size: 0.54rem; }
-    .ph-pil span { font-size: 0.44rem; padding: 1px 2px; }
-    .ph-ring-svg { width: 48px; height: 48px; }
-    .ph-ring-meta { font-size: 0.46rem; }
-    .ph-ring-meta b { font-size: 0.54rem; }
-    .ph-ring-tags span { font-size: 0.42rem; padding: 1px 3px; }
-    .ph-nav { padding: 4px 2px 5px; font-size: 0.44rem; }
-    .ph-fab { width: 20px; height: 20px; font-size: 0.68rem; top: -13px; right: 5px; }
-    .phone-hint { font-size: 0.7rem; margin-top: 6px; }
+    .ph-body { padding: 6px; gap: 6px; }
+    .ph-zone { padding: 6px; border-radius: 9px; }
+    .ph-badge { width: 16px; height: 16px; font-size: 0.54rem; top: -6px; left: -5px; }
+    .ph-kicker { font-size: 0.52rem; }
+    .ph-drop-tag { font-size: 0.48rem; padding: 1px 4px; }
+    .ph-five-title { font-size: 0.58rem; margin: 2px 0 3px; }
+    .ph-five-cta { font-size: 0.5rem; padding: 2px 6px; }
+    .ph-pillars { gap: 4px; }
+    .ph-pil { padding: 4px; }
+    .ph-pil small { font-size: 0.44rem; }
+    .ph-pil b { font-size: 0.56rem; }
+    .ph-pil span { font-size: 0.46rem; padding: 1px 3px; }
+    .ph-ring-svg { width: 52px; height: 52px; }
+    .ph-ring-meta { font-size: 0.48rem; }
+    .ph-ring-meta b { font-size: 0.58rem; }
+    .ph-ring-tags span { font-size: 0.44rem; padding: 1px 3px; }
+    .ph-nav { padding: 5px 2px 6px; font-size: 0.46rem; }
+    .ph-fab { width: 22px; height: 22px; font-size: 0.72rem; top: -14px; right: 5px; }
+    .phone-hint { font-size: 0.68rem; margin-top: 6px; }
     .bottom-ribbon { border-radius: 18px; padding: 10px 14px; }
   }
 
@@ -726,7 +816,8 @@
   @media print {
     body { background: #fff; padding: 0; }
     .poster { box-shadow: none; border-width: 1.5px; }
-    .actions, .phone-hint { display: none !important; }
+    .actions, .phone-hint, .steps-bar, .step-tap-cue, .step-chev { display: none !important; }
+    .step-desc-wrap { grid-template-rows: 1fr !important; opacity: 1 !important; margin-top: 6px !important; }
   }
 </style>
 </head>
@@ -776,79 +867,137 @@
 
     <!-- MAIN BOARD -->
     <section class="board" aria-label="功能步驟圖解">
-      <!-- ALWAYS SIDE-BY-SIDE: LEFT EXPLANATIONS + CURVED ARROWS -> RIGHT PHONE -->
+      <!-- ALWAYS SIDE-BY-SIDE: LEFT TAP-TO-EXPAND + CURVED ARROWS -> RIGHT PHONE -->
       <div class="diagram-pair">
-        <!-- LEFT: NUMBERED EXPLANATIONS WITH CURVED HAND-DRAWN ARROWS -->
-        <div class="steps-col">
-          <button type="button" class="step-card active" data-step="1">
-            <span class="step-num n1">1</span>
-            <div class="step-text">
-              <h2>今日五件事（全屏靈修）</h2>
-              <p>上下滑動閱讀經文與《天天靈聽》文字版、選取心聲反思、勾選靈魂體行動，並刮開金色盲盒領取金句與打氣公仔。</p>
-            </div>
-            <div class="step-doodle" aria-hidden="true">
-              <span class="mini-pill blue">進入今日五件事 →</span>
-              <span class="mini-pill cream">收集 5 / 5 滴</span>
-            </div>
-            <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 23 Q24 23 42 11"/>
-              <path d="M33 8 L43 11 L38 20"/>
-            </svg>
-          </button>
+        <div class="steps-wrap">
+          <div class="steps-bar">
+            <span>點擊數字展開說明</span>
+            <button type="button" class="toggle-all-btn" id="toggleAllBtn">全部展開</button>
+          </div>
 
-          <button type="button" class="step-card" data-step="2">
-            <span class="step-num n2">2</span>
-            <div class="step-text">
-              <h2>每日兩大主力（早晚聚集）</h2>
-              <p>早上收聽《天天靈聽》（支援廣東話／普通話）+20 分；每晚 20:30 參與《八點半直播》（主日崇拜）+20 分，播放即自動推進「靈」環。</p>
+          <div class="steps-col">
+            <!-- STEP 1 -->
+            <div class="step-item" data-step="1">
+              <button type="button" class="step-trigger" aria-expanded="false" aria-controls="desc-1">
+                <span class="step-num n1">1</span>
+                <div class="step-head">
+                  <h2>
+                    <span>今日五件事</span>
+                    <svg class="step-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
+                  </h2>
+                  <div class="step-tap-cue">點擊查看說明</div>
+                </div>
+                <div class="step-doodle" aria-hidden="true">
+                  <span class="mini-pill blue">進入今日五件事</span>
+                  <span class="mini-pill cream">收集 5 / 5 滴</span>
+                </div>
+                <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 23 Q24 23 42 11"/>
+                  <path d="M33 8 L43 11 L38 20"/>
+                </svg>
+              </button>
+              <div class="step-desc-wrap" id="desc-1">
+                <div class="step-desc-inner">
+                  <div class="step-desc-card">
+                    全屏上下滑動靈修：依次閱讀經文與《天天靈聽》文字版、選取心聲反思、勾選靈魂體行動，最後刮開金色盲盒領取金句，並綻放彩紙彈出打氣公仔！
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="step-doodle" aria-hidden="true">
-              <span class="mini-pill blue">天天靈聽 +20</span>
-              <span class="mini-pill mint">八點半直播 +20</span>
-            </div>
-            <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 18 Q22 18 42 15"/>
-              <path d="M34 9 L43 15 L35 22"/>
-            </svg>
-          </button>
 
-          <button type="button" class="step-card" data-step="3">
-            <span class="step-num n3">3</span>
-            <div class="step-text">
-              <h2>靈魂體三環與每日滿分 120</h2>
-              <p>5 項核心操練各 +20 分、靈修回應 +10 分、飲水滿 2000ml +5 分、睡眠 ≥7 小時 +5 分，單日滿分 120 分，累積升級至 Lv.21。</p>
+            <!-- STEP 2 -->
+            <div class="step-item" data-step="2">
+              <button type="button" class="step-trigger" aria-expanded="false" aria-controls="desc-2">
+                <span class="step-num n2">2</span>
+                <div class="step-head">
+                  <h2>
+                    <span>每日兩大主力</span>
+                    <svg class="step-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
+                  </h2>
+                  <div class="step-tap-cue">點擊查看說明</div>
+                </div>
+                <div class="step-doodle" aria-hidden="true">
+                  <span class="mini-pill blue">天天靈聽 +20</span>
+                  <span class="mini-pill mint">八點半直播 +20</span>
+                </div>
+                <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 18 Q22 18 42 15"/>
+                  <path d="M34 9 L43 15 L35 22"/>
+                </svg>
+              </button>
+              <div class="step-desc-wrap" id="desc-2">
+                <div class="step-desc-inner">
+                  <div class="step-desc-card">
+                    早上收聽《天天靈聽》（支援廣東話與普通話）+20 分；每晚 20:30 參與《八點半直播》（主日為《主日崇拜》）+20 分，播放即自動推進「靈」環。
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="step-doodle" aria-hidden="true">
-              <svg width="44" height="44" viewBox="0 0 56 56" fill="none" stroke-width="4.5" stroke-linecap="round">
-                <circle cx="28" cy="28" r="23" stroke="#DCEEFF"/>
-                <path d="M28 5 A23 23 0 1 1 8 39" stroke="#1463A8"/>
-                <circle cx="28" cy="28" r="16" stroke="#DFF4EA"/>
-                <path d="M28 12 A16 16 0 1 1 13 34" stroke="#3E8E68"/>
-                <circle cx="28" cy="28" r="9.5" stroke="#FFF0CC"/>
-                <path d="M28 18.5 A9.5 9.5 0 1 1 20 33" stroke="#E5941A"/>
-              </svg>
-            </div>
-            <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 14 Q23 20 42 16"/>
-              <path d="M34 10 L43 16 L35 23"/>
-            </svg>
-          </button>
 
-          <button type="button" class="step-card" data-step="4">
-            <span class="step-num n4">4</span>
-            <div class="step-text">
-              <h2>底部導覽、小組互動與快速記錄</h2>
-              <p>點擊底部「小組互動」可一鍵分享得著至 WhatsApp 並點名傳火炬；右下角「＋」按鈕可隨時快速開啟靈聽與直播。</p>
+            <!-- STEP 3 -->
+            <div class="step-item" data-step="3">
+              <button type="button" class="step-trigger" aria-expanded="false" aria-controls="desc-3">
+                <span class="step-num n3">3</span>
+                <div class="step-head">
+                  <h2>
+                    <span>靈魂體三環</span>
+                    <svg class="step-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
+                  </h2>
+                  <div class="step-tap-cue">點擊查看說明</div>
+                </div>
+                <div class="step-doodle" aria-hidden="true">
+                  <svg width="42" height="42" viewBox="0 0 56 56" fill="none" stroke-width="4.5" stroke-linecap="round">
+                    <circle cx="28" cy="28" r="23" stroke="#DCEEFF"/>
+                    <path d="M28 5 A23 23 0 1 1 8 39" stroke="#1463A8"/>
+                    <circle cx="28" cy="28" r="16" stroke="#DFF4EA"/>
+                    <path d="M28 12 A16 16 0 1 1 13 34" stroke="#3E8E68"/>
+                    <circle cx="28" cy="28" r="9.5" stroke="#FFF0CC"/>
+                    <path d="M28 18.5 A9.5 9.5 0 1 1 20 33" stroke="#E5941A"/>
+                  </svg>
+                </div>
+                <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 14 Q23 20 42 16"/>
+                  <path d="M34 10 L43 16 L35 23"/>
+                </svg>
+              </button>
+              <div class="step-desc-wrap" id="desc-3">
+                <div class="step-desc-inner">
+                  <div class="step-desc-card">
+                    5 項核心操練各 +20 分、靈修回應 +10 分、飲水滿 2000ml +5 分、睡眠 ≥7 小時 +5 分，單日滿分 120 分！累積積分由 Lv.1 升級至 Lv.21。
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="step-doodle" aria-hidden="true">
-              <span class="mini-pill wa">WhatsApp 一鍵分享</span>
-              <span class="mini-pill cream">傳火炬打氣</span>
+
+            <!-- STEP 4 -->
+            <div class="step-item" data-step="4">
+              <button type="button" class="step-trigger" aria-expanded="false" aria-controls="desc-4">
+                <span class="step-num n4">4</span>
+                <div class="step-head">
+                  <h2>
+                    <span>小組與快速記錄</span>
+                    <svg class="step-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
+                  </h2>
+                  <div class="step-tap-cue">點擊查看說明</div>
+                </div>
+                <div class="step-doodle" aria-hidden="true">
+                  <span class="mini-pill wa">WhatsApp 一鍵分享</span>
+                  <span class="mini-pill cream">傳火炬打氣</span>
+                </div>
+                <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 10 Q24 23 42 21"/>
+                  <path d="M34 14 L43 21 L34 27"/>
+                </svg>
+              </button>
+              <div class="step-desc-wrap" id="desc-4">
+                <div class="step-desc-inner">
+                  <div class="step-desc-card">
+                    點擊底部「小組互動」可一鍵將今日得著分享至 WhatsApp 群組，並點名傳火炬為夥伴打氣；右下角「＋」按鈕可隨時快速開啟靈聽與直播。
+                  </div>
+                </div>
+              </div>
             </div>
-            <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 10 Q24 23 42 21"/>
-              <path d="M34 14 L43 21 L34 27"/>
-            </svg>
-          </button>
+          </div>
         </div>
 
         <!-- RIGHT OF ARROWS: HAND-DRAWN UPDATE21 PHONE MOCKUP -->
@@ -867,7 +1016,7 @@
 
               <div class="ph-body">
                 <!-- Zone 1: 今日五件事 -->
-                <div class="ph-zone ph-five-box lit" data-zone="1" tabindex="0" role="button" aria-label="示意區 1：今日五件事">
+                <div class="ph-zone ph-five-box" data-zone="1" tabindex="0" role="button" aria-label="示意區 1：今日五件事">
                   <span class="ph-badge b1">1</span>
                   <div class="ph-row-between">
                     <span class="ph-kicker">今日五件事 · DAY 1</span>
@@ -935,7 +1084,7 @@
               </div>
             </div>
           </div>
-          <div class="phone-hint">點擊左側步驟或手機畫面，即可高亮對應功能位置</div>
+          <div class="phone-hint">點擊左側數字或手機區塊，展開對應說明</div>
         </div>
       </div>
 
@@ -1014,29 +1163,63 @@
     startBtn.href = u.pathname + u.search;
   }
 
-  // Interactive step <-> phone highlight
-  const steps = Array.from(document.querySelectorAll('.step-card'));
+  // Tap-the-number accordion + phone zone highlight
+  const items = Array.from(document.querySelectorAll('.step-item'));
   const zones = Array.from(document.querySelectorAll('.ph-zone'));
-  function setActive(n) {
-    steps.forEach(s => s.classList.toggle('active', s.dataset.step === String(n)));
+  const toggleAllBtn = document.getElementById('toggleAllBtn');
+
+  function syncZones() {
+    const openSteps = new Set(items.filter(it => it.classList.contains('open')).map(it => it.dataset.step));
     zones.forEach(z => {
       z.classList.remove('lit', 'lit-2', 'lit-3', 'lit-4');
-      if (z.dataset.zone === String(n)) {
+      if (openSteps.has(z.dataset.zone)) {
         z.classList.add('lit');
+        const n = Number(z.dataset.zone);
         if (n >= 2) z.classList.add('lit-' + n);
       }
     });
+    if (toggleAllBtn) {
+      toggleAllBtn.textContent = openSteps.size === items.length ? '全部收起' : '全部展開';
+    }
   }
-  steps.forEach(s => {
-    s.addEventListener('click', () => setActive(Number(s.dataset.step)));
-    s.addEventListener('mouseenter', () => setActive(Number(s.dataset.step)));
+
+  function toggleStep(stepNum) {
+    const target = items.find(it => it.dataset.step === String(stepNum));
+    if (!target) return;
+    const willOpen = !target.classList.contains('open');
+    items.forEach(it => {
+      const open = it === target ? willOpen : false;
+      it.classList.toggle('open', open);
+      const btn = it.querySelector('.step-trigger');
+      if (btn) btn.setAttribute('aria-expanded', String(open));
+    });
+    syncZones();
+  }
+
+  items.forEach(it => {
+    const btn = it.querySelector('.step-trigger');
+    if (btn) btn.addEventListener('click', () => toggleStep(Number(it.dataset.step)));
   });
+
   zones.forEach(z => {
-    z.addEventListener('click', () => setActive(Number(z.dataset.zone)));
+    z.addEventListener('click', () => toggleStep(Number(z.dataset.zone)));
     z.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActive(Number(z.dataset.zone)); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStep(Number(z.dataset.zone)); }
     });
   });
+
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      const allOpen = items.every(it => it.classList.contains('open'));
+      items.forEach(it => {
+        const next = !allOpen;
+        it.classList.toggle('open', next);
+        const btn = it.querySelector('.step-trigger');
+        if (btn) btn.setAttribute('aria-expanded', String(next));
+      });
+      syncZones();
+    });
+  }
 
   // Tap coach sticker preview to cycle through all 13 cheering stickers
   const coachImg = document.getElementById('guideCoachImg');
