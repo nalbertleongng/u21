@@ -1771,8 +1771,8 @@
   /* Slide 5: Square Shareable Quote Image Card (00:30 - 00:33) */
   .yv-quote-art {
     position: relative; overflow: hidden;
-    width: 100%; aspect-ratio: 1 / 1; max-width: 310px; margin: 0 auto;
-    border-radius: 22px; padding: 26px 22px;
+    width: 100%; aspect-ratio: 1 / 1; max-width: 348px; margin: 0 auto;
+    border-radius: 22px; padding: 28px 24px;
     background:
       radial-gradient(110% 70% at 50% 85%, rgba(230, 138, 0, 0.42) 0%, transparent 68%),
       linear-gradient(155deg, #003966 0%, #00599d 48%, #0a2538 100%);
@@ -1781,16 +1781,16 @@
     display: flex; flex-direction: column; justify-content: space-between; text-align: center;
   }
   .yv-quote-footer {
-    width: 100%; max-width: 310px; margin: 0 auto;
-    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    width: 100%; max-width: 348px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
   .yv-quote-footer .yv-add-note-btn {
-    margin-top: 4px; padding: 8px 10px; font-size: .84rem; white-space: nowrap;
+    margin-top: 0; padding: 9px 12px; font-size: .86rem; white-space: nowrap;
   }
   .yv-coach-sticker-wrap {
     position: relative; z-index: 4; flex-shrink: 0;
-    width: clamp(96px, 26vw, 124px); height: clamp(96px, 26vw, 124px);
-    margin: -14px -10px -8px 0; padding: 0; border: 0; background: transparent;
+    width: clamp(122px, 35vw, 168px); height: clamp(122px, 35vw, 168px);
+    margin: -18px 0 -10px 0; padding: 0; border: 0; background: transparent;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; -webkit-tap-highlight-color: transparent;
     transform-origin: bottom right;
@@ -1820,9 +1820,9 @@
     50% { transform: translateY(-5px) rotate(1.5deg); }
   }
   @media (max-height: 700px) {
-    .yv-coach-sticker-wrap { width: 92px; height: 92px; margin: -12px -8px -6px 0; }
-    .yv-quote-art { max-width: 282px; padding: 22px 18px; }
-    .yv-quote-footer { max-width: 282px; }
+    .yv-coach-sticker-wrap { width: 112px; height: 112px; margin: -12px 0 -6px 0; }
+    .yv-quote-art { max-width: 288px; padding: 22px 18px; }
+    .yv-quote-footer { max-width: 288px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .yv-coach-sticker-wrap.popped { animation: none; opacity: 1; transform: none; }
