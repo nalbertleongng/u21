@@ -180,34 +180,35 @@
     height: 100%;
     pointer-events: none;
     overflow: visible;
-    z-index: 6;
+    z-index: 10;
   }
   .guide-arrow-path {
     fill: none;
     stroke: var(--ink);
-    stroke-width: 2.2;
+    stroke-width: 2.4;
     stroke-linecap: round;
     stroke-linejoin: round;
-    opacity: 0.82;
+    opacity: 0.88;
     transition: stroke 180ms ease, stroke-width 180ms ease, opacity 180ms ease;
   }
   .guide-arrow-head {
     fill: none;
     stroke: var(--ink);
-    stroke-width: 2.2;
+    stroke-width: 2.5;
     stroke-linecap: round;
     stroke-linejoin: round;
-    opacity: 0.86;
+    opacity: 0.92;
     transition: stroke 180ms ease, stroke-width 180ms ease, opacity 180ms ease;
   }
   .guide-arrow-group.lit-1 .guide-arrow-path,
-  .guide-arrow-group.lit-1 .guide-arrow-head { stroke: var(--blue); stroke-width: 2.8; opacity: 1; }
+  .guide-arrow-group.lit-1 .guide-arrow-head { stroke: var(--blue); stroke-width: 3; opacity: 1; }
   .guide-arrow-group.lit-2 .guide-arrow-path,
-  .guide-arrow-group.lit-2 .guide-arrow-head { stroke: var(--green); stroke-width: 2.8; opacity: 1; }
+  .guide-arrow-group.lit-2 .guide-arrow-head { stroke: var(--green); stroke-width: 3; opacity: 1; }
   .guide-arrow-group.lit-3 .guide-arrow-path,
-  .guide-arrow-group.lit-3 .guide-arrow-head { stroke: var(--amber); stroke-width: 2.8; opacity: 1; }
+  .guide-arrow-group.lit-3 .guide-arrow-head { stroke: var(--amber); stroke-width: 3; opacity: 1; }
   .guide-arrow-group.lit-4 .guide-arrow-path,
-  .guide-arrow-group.lit-4 .guide-arrow-head { stroke: var(--coral); stroke-width: 2.8; opacity: 1; }
+  .guide-arrow-group.lit-4 .guide-arrow-head { stroke: var(--coral); stroke-width: 3; opacity: 1; }
+  .diagram-pair.has-dyn-arrows .step-arrow { opacity: 0; }
 
   .steps-wrap {
     display: flex;
@@ -259,7 +260,7 @@
   .step-trigger {
     width: 100%;
     display: grid;
-    grid-template-columns: 38px minmax(0, 1fr) auto;
+    grid-template-columns: 38px auto auto minmax(48px, 1fr);
     align-items: center;
     gap: 8px 10px;
     padding: 8px 6px 8px 4px;
@@ -268,13 +269,15 @@
     text-align: left;
     background: transparent;
     border: 0;
+    list-style: none;
     font-family: inherit;
     color: inherit;
     transition: background-color 180ms ease, transform 180ms ease;
   }
+  .step-trigger::-webkit-details-marker { display: none; }
   .step-trigger:hover,
   .step-trigger:focus-visible,
-  .step-item.open .step-trigger {
+  .step-item[open] .step-trigger {
     background: rgba(255, 253, 248, 0.92);
     outline: none;
   }
@@ -299,7 +302,7 @@
     transition: transform 180ms ease;
   }
   .step-trigger:hover .step-num,
-  .step-item.open .step-num { transform: scale(1.08); }
+  .step-item[open] .step-num { transform: scale(1.08); }
   .step-num.n1 { background: var(--blue); }
   .step-num.n2 { background: var(--green); }
   .step-num.n3 { background: var(--amber); }
@@ -325,7 +328,7 @@
     transition: transform 200ms ease;
     flex-shrink: 0;
   }
-  .step-item.open .step-chev { transform: rotate(180deg); color: var(--blue); }
+  .step-item[open] .step-chev { transform: rotate(180deg); color: var(--blue); }
   .step-tap-cue {
     font-family: var(--font-ui);
     font-size: 0.68rem;
@@ -333,7 +336,7 @@
     color: var(--ink-soft);
     margin-top: 2px;
   }
-  .step-item.open .step-tap-cue { display: none; }
+  .step-item[open] .step-tap-cue { display: none; }
 
   /* Mini hand-drawn feature doodles next to step title */
   .step-doodle {
@@ -358,33 +361,45 @@
   .mini-pill.cream { background: #FFFDF8; color: var(--ink); }
   .mini-pill.wa { background: #22C55E; color: #fff; }
 
+  /* Static fallback hand-drawn arrow (visible even when JS is disabled in previews) */
   .step-arrow {
-    width: 46px;
-    height: 30px;
+    display: flex;
+    align-items: center;
+    width: calc(100% + 28px);
+    min-width: 44px;
+    height: 24px;
+    margin-right: -28px;
     color: var(--ink);
-    flex-shrink: 0;
-    transition: transform 200ms ease, color 200ms ease;
+    opacity: 0.9;
+    pointer-events: none;
+    transition: transform 200ms ease, color 200ms ease, opacity 160ms ease;
   }
-  .step-item.open .step-arrow,
+  .step-arrow-line {
+    flex: 1 1 auto;
+    min-width: 18px;
+    height: 24px;
+    overflow: visible;
+    display: block;
+  }
+  .step-arrow-head {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 20px;
+    margin-left: -4px;
+    overflow: visible;
+    display: block;
+  }
+  .step-item[open] .step-arrow,
   .step-trigger:hover .step-arrow {
-    transform: translateX(4px);
+    transform: translateX(3px);
     color: var(--blue);
   }
-  .step-item[data-step="2"].open .step-arrow { color: var(--green); }
-  .step-item[data-step="3"].open .step-arrow { color: var(--amber); }
-  .step-item[data-step="4"].open .step-arrow { color: var(--coral); }
+  .step-item[data-step="2"][open] .step-arrow { color: var(--green); }
+  .step-item[data-step="3"][open] .step-arrow { color: var(--amber); }
+  .step-item[data-step="4"][open] .step-arrow { color: var(--coral); }
 
   /* Collapsible explanation drawer */
   .step-desc-wrap {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition: grid-template-rows 220ms ease, opacity 200ms ease, margin-top 200ms ease;
-    margin-top: 0;
-  }
-  .step-item.open .step-desc-wrap {
-    grid-template-rows: 1fr;
-    opacity: 1;
     margin-top: 6px;
   }
   .step-desc-inner {
@@ -806,9 +821,14 @@
     .steps-col { padding: 14px 0 24px; gap: 6px; }
     .step-item { padding-bottom: 6px; border-bottom-width: 1.5px; }
     .step-trigger {
-      grid-template-columns: 28px minmax(0, 1fr);
+      grid-template-columns: 28px auto minmax(34px, 1fr);
       gap: 4px 6px;
       padding: 6px 2px;
+    }
+    .step-arrow {
+      width: calc(100% + 20px);
+      min-width: 34px;
+      margin-right: -20px;
     }
     .step-num { width: 28px; height: 28px; font-size: 0.86rem; border-width: 1.5px; }
     .step-head h2 { font-size: 0.86rem; gap: 3px; }
@@ -913,8 +933,8 @@
 
           <div class="steps-col">
             <!-- STEP 1 -->
-            <div class="step-item" data-step="1">
-              <button type="button" class="step-trigger" aria-expanded="false" aria-controls="desc-1">
+            <details class="step-item" data-step="1">
+              <summary class="step-trigger" aria-controls="desc-1">
                 <span class="step-num n1">1</span>
                 <div class="step-head">
                   <h2>
@@ -927,7 +947,15 @@
                   <span class="mini-pill blue">進入今日五件事</span>
                   <span class="mini-pill cream">收集 5 / 5 滴</span>
                 </div>
-              </button>
+                <span class="step-arrow" aria-hidden="true">
+                  <svg class="step-arrow-line" viewBox="0 0 100 24" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M2 14 Q50 11 98 12" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <svg class="step-arrow-head" viewBox="0 0 15 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 4 L13 10 L2 16"/>
+                  </svg>
+                </span>
+              </summary>
               <div class="step-desc-wrap" id="desc-1">
                 <div class="step-desc-inner">
                   <div class="step-desc-card">
@@ -935,11 +963,11 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </details>
 
             <!-- STEP 2 -->
-            <div class="step-item" data-step="2">
-              <button type="button" class="step-trigger" aria-expanded="false" aria-controls="desc-2">
+            <details class="step-item" data-step="2">
+              <summary class="step-trigger" aria-controls="desc-2">
                 <span class="step-num n2">2</span>
                 <div class="step-head">
                   <h2>
@@ -952,7 +980,15 @@
                   <span class="mini-pill blue">天天靈聽 +20</span>
                   <span class="mini-pill mint">八點半直播 +20</span>
                 </div>
-              </button>
+                <span class="step-arrow" aria-hidden="true">
+                  <svg class="step-arrow-line" viewBox="0 0 100 24" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M2 14 Q50 10 98 12" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <svg class="step-arrow-head" viewBox="0 0 15 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 4 L13 10 L2 16"/>
+                  </svg>
+                </span>
+              </summary>
               <div class="step-desc-wrap" id="desc-2">
                 <div class="step-desc-inner">
                   <div class="step-desc-card">
@@ -960,11 +996,11 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </details>
 
             <!-- STEP 3 -->
-            <div class="step-item" data-step="3">
-              <button type="button" class="step-trigger" aria-expanded="false" aria-controls="desc-3">
+            <details class="step-item" data-step="3">
+              <summary class="step-trigger" aria-controls="desc-3">
                 <span class="step-num n3">3</span>
                 <div class="step-head">
                   <h2>
@@ -983,7 +1019,15 @@
                     <path d="M28 18.5 A9.5 9.5 0 1 1 20 33" stroke="#E5941A"/>
                   </svg>
                 </div>
-              </button>
+                <span class="step-arrow" aria-hidden="true">
+                  <svg class="step-arrow-line" viewBox="0 0 100 24" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M2 13 Q50 15 98 12" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <svg class="step-arrow-head" viewBox="0 0 15 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 4 L13 10 L2 16"/>
+                  </svg>
+                </span>
+              </summary>
               <div class="step-desc-wrap" id="desc-3">
                 <div class="step-desc-inner">
                   <div class="step-desc-card">
@@ -991,11 +1035,11 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </details>
 
             <!-- STEP 4 -->
-            <div class="step-item" data-step="4">
-              <button type="button" class="step-trigger" aria-expanded="false" aria-controls="desc-4">
+            <details class="step-item" data-step="4">
+              <summary class="step-trigger" aria-controls="desc-4">
                 <span class="step-num n4">4</span>
                 <div class="step-head">
                   <h2>
@@ -1008,7 +1052,15 @@
                   <span class="mini-pill wa">WhatsApp 一鍵分享</span>
                   <span class="mini-pill cream">傳火炬打氣</span>
                 </div>
-              </button>
+                <span class="step-arrow" aria-hidden="true">
+                  <svg class="step-arrow-line" viewBox="0 0 100 24" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M2 12 Q50 15 98 12" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <svg class="step-arrow-head" viewBox="0 0 15 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 4 L13 10 L2 16"/>
+                  </svg>
+                </span>
+              </summary>
               <div class="step-desc-wrap" id="desc-4">
                 <div class="step-desc-inner">
                   <div class="step-desc-card">
@@ -1016,7 +1068,7 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </details>
           </div>
         </div>
 
@@ -1195,29 +1247,33 @@
     const pr = pairEl.getBoundingClientRect();
     if (!pr.width || !pr.height) return;
     arrowsSvg.setAttribute('viewBox', `0 0 ${pr.width.toFixed(1)} ${pr.height.toFixed(1)}`);
-    const openSteps = new Set(items.filter(it => it.classList.contains('open')).map(it => it.dataset.step));
+    const openSteps = new Set(items.filter(it => it.open).map(it => it.dataset.step));
     let html = '';
+    let drawn = 0;
     for (let n = 1; n <= 4; n++) {
       const item = items.find(it => it.dataset.step === String(n));
       const trigger = item && item.querySelector('.step-trigger');
+      const head = item && item.querySelector('.step-head');
+      const doodle = item && item.querySelector('.step-doodle');
       const badge = pairEl.querySelector(`.ph-badge.b${n}`);
       if (!trigger || !badge) continue;
       const tr = trigger.getBoundingClientRect();
+      const dr = doodle ? doodle.getBoundingClientRect() : null;
+      const hr = head ? head.getBoundingClientRect() : tr;
+      const startAnchor = (dr && dr.width > 0) ? dr : hr;
       const br = badge.getBoundingClientRect();
-      const x1 = tr.right - pr.left + 2;
-      const y1 = tr.top + tr.height * 0.48 - pr.top;
-      const x2 = br.left - pr.left - 3;
+      const x1 = Math.min(startAnchor.right - pr.left + 10, br.left - pr.left - 24);
+      const y1 = tr.top + tr.height * 0.5 - pr.top;
+      const x2 = br.left - pr.left - 4;
       const y2 = br.top + br.height * 0.5 - pr.top;
-      const dx = Math.max(12, x2 - x1);
+      const dx = Math.max(18, x2 - x1);
       const dy = y2 - y1;
-      // Gentle hand-drawn downward/upward bow toward the badge
-      const c1x = x1 + dx * 0.48;
-      const c1y = y1 + dy * 0.12 + (dy >= 0 ? 10 : -8);
+      const c1x = x1 + dx * 0.45;
+      const c1y = y1 + dy * 0.14 + (dy >= 0 ? 8 : -8);
       const c2x = x1 + dx * 0.78;
-      const c2y = y2 - dy * 0.08 + (dy >= 0 ? 4 : -4);
-      // Arrowhead aligned to final curve tangent (c2 -> end)
+      const c2y = y2 - dy * 0.08 + (dy >= 0 ? 3 : -3);
       const ang = Math.atan2(y2 - c2y, x2 - c2x);
-      const headLen = pr.width < 520 ? 7.5 : 9.5;
+      const headLen = pr.width < 520 ? 9 : 11;
       const a1 = ang - 0.52, a2 = ang + 0.52;
       const hx1 = x2 - headLen * Math.cos(a1), hy1 = y2 - headLen * Math.sin(a1);
       const hx2 = x2 - headLen * Math.cos(a2), hy2 = y2 - headLen * Math.sin(a2);
@@ -1226,8 +1282,10 @@
         + `<path class="guide-arrow-path" d="M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`
         + `<path class="guide-arrow-head" d="M ${hx1.toFixed(1)} ${hy1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)} L ${hx2.toFixed(1)} ${hy2.toFixed(1)}"/>`
         + `</g>`;
+      drawn++;
     }
     arrowsSvg.innerHTML = html;
+    if (drawn === 4) pairEl.classList.add('has-dyn-arrows');
   }
 
   let arrowRaf = 0;
@@ -1243,7 +1301,7 @@
   }
 
   function syncZones() {
-    const openSteps = new Set(items.filter(it => it.classList.contains('open')).map(it => it.dataset.step));
+    const openSteps = new Set(items.filter(it => it.open).map(it => it.dataset.step));
     zones.forEach(z => {
       z.classList.remove('lit', 'lit-2', 'lit-3', 'lit-4');
       if (openSteps.has(z.dataset.zone)) {
@@ -1255,25 +1313,25 @@
     if (toggleAllBtn) {
       toggleAllBtn.textContent = openSteps.size === items.length ? '全部收起' : '全部展開';
     }
-    animateArrowsFor(260);
+    animateArrowsFor(220);
   }
 
   function toggleStep(stepNum) {
     const target = items.find(it => it.dataset.step === String(stepNum));
     if (!target) return;
-    const willOpen = !target.classList.contains('open');
+    const willOpen = !target.open;
     items.forEach(it => {
-      const open = it === target ? willOpen : false;
-      it.classList.toggle('open', open);
-      const btn = it.querySelector('.step-trigger');
-      if (btn) btn.setAttribute('aria-expanded', String(open));
+      it.open = it === target ? willOpen : false;
     });
     syncZones();
   }
 
   items.forEach(it => {
     const btn = it.querySelector('.step-trigger');
-    if (btn) btn.addEventListener('click', () => toggleStep(Number(it.dataset.step)));
+    if (btn) btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleStep(Number(it.dataset.step));
+    });
   });
 
   zones.forEach(z => {
@@ -1285,16 +1343,16 @@
 
   if (toggleAllBtn) {
     toggleAllBtn.addEventListener('click', () => {
-      const allOpen = items.every(it => it.classList.contains('open'));
-      items.forEach(it => {
-        const next = !allOpen;
-        it.classList.toggle('open', next);
-        const btn = it.querySelector('.step-trigger');
-        if (btn) btn.setAttribute('aria-expanded', String(next));
-      });
+      const allOpen = items.every(it => it.open);
+      items.forEach(it => { it.open = !allOpen; });
       syncZones();
     });
   }
+
+  window.addEventListener('beforeprint', () => {
+    items.forEach(it => { it.open = true; });
+    drawArrows();
+  });
 
   window.addEventListener('resize', drawArrows);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawArrows);
