@@ -1780,6 +1780,45 @@
     box-shadow: 0 16px 36px rgba(0,0,0,.45);
     display: flex; flex-direction: column; justify-content: space-between; text-align: center;
   }
+  .yv-coach-sticker-wrap {
+    position: relative; z-index: 3;
+    width: clamp(118px, 19vh, 152px); height: clamp(118px, 19vh, 152px);
+    margin: -2px auto -6px; padding: 0; border: 0; background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    opacity: 0; transform: translateY(38px) scale(0.32) rotate(-8deg);
+    pointer-events: none;
+  }
+  .yv-coach-sticker-wrap.popped {
+    pointer-events: auto;
+    animation: yvCoachPop .68s cubic-bezier(.34, 1.56, .64, 1) forwards;
+  }
+  .yv-coach-sticker-img {
+    width: 100%; height: 100%; object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, .48));
+    user-select: none; -webkit-user-drag: none;
+  }
+  .yv-coach-sticker-wrap.popped .yv-coach-sticker-img {
+    animation: yvCoachFloat 3.2s ease-in-out .72s infinite;
+  }
+  @keyframes yvCoachPop {
+    0% { opacity: 0; transform: translateY(38px) scale(0.32) rotate(-8deg); }
+    65% { opacity: 1; transform: translateY(-6px) scale(1.08) rotate(3deg); }
+    84% { opacity: 1; transform: translateY(2px) scale(0.97) rotate(-1.5deg); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  }
+  @keyframes yvCoachFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(1.5deg); }
+  }
+  @media (max-height: 700px) {
+    .yv-coach-sticker-wrap { width: 104px; height: 104px; margin: -4px auto -6px; }
+    .yv-quote-art { max-width: 274px; padding: 20px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .yv-coach-sticker-wrap.popped { animation: none; opacity: 1; transform: none; }
+    .yv-coach-sticker-wrap.popped .yv-coach-sticker-img { animation: none; }
+  }
 
   /* Bottom Swipe Hint & Right-Bottom Vertical Pill Dots (Exact YouVersion 00:03-00:34) */
   .yv-swipe-hint {
@@ -5473,6 +5512,51 @@ function u21SyncStoryLingting() {
   if (m) m.classList.toggle('active', u21AudioLang === 'M');
 }
 
+/* ================= 教練「同行」打氣公仔貼圖（Slide 6 得著激勵 5/5）================= */
+const U21_COACH_STICKERS = [
+  { id: 1, img: 'assets/stickers/coach-01.webp', alt: '教練豎起大拇指為你讚好' },
+  { id: 2, img: 'assets/stickers/coach-02.webp', alt: '教練比心為你加油' },
+  { id: 3, img: 'assets/stickers/coach-03.webp', alt: '皮袋更新・承載新恩' },
+  { id: 4, img: 'assets/stickers/coach-04.webp', alt: '教練拍手為你喝采' },
+  { id: 5, img: 'assets/stickers/coach-05.webp', alt: '教練揮舞彩球為你打氣' },
+  { id: 6, img: 'assets/stickers/coach-06.webp', alt: '教練比出勝利手勢：必勝！' },
+  { id: 7, img: 'assets/stickers/coach-07.webp', alt: '教練舉拳打氣：堅持到底，實有嘢睇！' }
+];
+const U21_COACH_STICKER_BY_DAY = {
+  1: 3, 2: 6, 3: 2, 4: 5, 5: 2, 6: 7, 7: 4,
+  8: 1, 9: 5, 10: 7, 11: 3, 12: 1, 13: 2, 14: 4,
+  15: 6, 16: 5, 17: 1, 18: 6, 19: 7, 20: 4, 21: 3
+};
+function u21GetCoachSticker(dayNum) {
+  const id = U21_COACH_STICKER_BY_DAY[dayNum];
+  const found = U21_COACH_STICKERS.find(s => s.id === id);
+  if (found) return found;
+  return U21_COACH_STICKERS[Math.floor(Math.random() * U21_COACH_STICKERS.length)];
+}
+function u21PopCoachSticker(forceReplay) {
+  const wrap = document.getElementById('yvCoachStickerWrap');
+  if (!wrap) return;
+  if (forceReplay) {
+    wrap.classList.remove('popped');
+    void wrap.offsetWidth;
+  }
+  wrap.classList.add('popped');
+}
+function u21ShuffleCoachSticker() {
+  const wrap = document.getElementById('yvCoachStickerWrap');
+  const img = document.getElementById('yvCoachStickerImg');
+  if (!wrap || !img || U21_COACH_STICKERS.length < 2) return;
+  const curId = Number(wrap.getAttribute('data-sticker-id') || 0);
+  const pool = U21_COACH_STICKERS.filter(s => s.id !== curId);
+  const next = pool[Math.floor(Math.random() * pool.length)] || U21_COACH_STICKERS[0];
+  wrap.setAttribute('data-sticker-id', String(next.id));
+  img.src = u21AssetUrl(next.img);
+  img.alt = next.alt;
+  wrap.setAttribute('aria-label', next.alt + '（點一下換一張打氣貼圖）');
+  u21PopCoachSticker(true);
+  playTone('exp');
+}
+
 function u21RenderStory(initialSlide = 0) {
   const d = DAYS[state.currentDay - 1], ds = getDayState(d.day);
   const info = u21DayInteractive(d);
@@ -5480,6 +5564,8 @@ function u21RenderStory(initialSlide = 0) {
   const cards = u21GetDayCards(d.day);
   const drops = u21CountDrops(d.day);
   const st = calcStats();
+  const coachSticker = u21GetCoachSticker(d.day);
+  if (typeof u21PreloadGiftImg === 'function') u21PreloadGiftImg(coachSticker.img);
 
   const pill = document.getElementById('yvTopDayPill');
   if (pill) {
@@ -5615,6 +5701,9 @@ function u21RenderStory(initialSlide = 0) {
     <section class="yv-slide yv-bg-dark" data-slide="6">
       <div class="yv-slide-inner" style="align-items:center">
         <div class="yv-kicker" style="align-self:flex-start">得著激勵 · 5 / 5</div>
+        <button type="button" class="yv-coach-sticker-wrap" id="yvCoachStickerWrap" data-sticker-id="${coachSticker.id}" onclick="u21ShuffleCoachSticker()" aria-label="${escapeAttr(coachSticker.alt)}（點一下換一張打氣貼圖）" title="點一下換一張教練打氣貼圖">
+          <img class="yv-coach-sticker-img" id="yvCoachStickerImg" src="${escapeAttr(u21AssetUrl(coachSticker.img))}" alt="${escapeAttr(coachSticker.alt)}" decoding="async">
+        </button>
         <div class="yv-quote-art">
           ${ds.scratched ? '' : `<button type="button" class="yv-scratch-veil" id="yvScratchVeil" onclick="yvScratchReveal()">
             <span style="font-size:2rem">✨</span>
@@ -5696,6 +5785,9 @@ function u21OpenStory(slideIdx = 0) {
   requestAnimationFrame(() => {
     const slides = track.querySelectorAll('.yv-slide');
     if (slides[u21StorySlide]) track.scrollTop = slides[u21StorySlide].offsetTop;
+    if (u21StorySlide === 6 && getDayState(state.currentDay).scratched) {
+      setTimeout(() => u21PopCoachSticker(true), 120);
+    }
   });
 
   if (u21StoryObserver) u21StoryObserver.disconnect();
@@ -5705,6 +5797,12 @@ function u21OpenStory(slideIdx = 0) {
       const idx = parseInt(ent.target.getAttribute('data-slide') || '0', 10);
       u21StorySlide = idx;
       u21UpdateStoryProgressUI();
+      if (idx === 6 && getDayState(state.currentDay).scratched) {
+        u21PopCoachSticker(true);
+      } else if (idx !== 6) {
+        const w = document.getElementById('yvCoachStickerWrap');
+        if (w) w.classList.remove('popped');
+      }
     });
   }, { root: track, threshold: 0.58 });
 
@@ -5760,6 +5858,7 @@ function yvScratchReveal() {
     veil.classList.add('gone');
     setTimeout(() => veil.remove(), 400);
   }
+  u21PopCoachSticker(true);
   u21UpdateStoryProgressUI();
   showSnack(newly ? '🎉 刮開今日教練金句！(+5 EXP)' : '✨ 已揭曉今日教練金句');
 }
