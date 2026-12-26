@@ -4037,7 +4037,8 @@ function u21StopGiftBurst() {
   if (c && c.getContext) { const ctx = c.getContext('2d'); ctx.clearRect(0, 0, c.width, c.height); }
 }
 function fireGiftBurst() {
-  const mode = (u21ActiveAdventGift && u21ActiveAdventGift.music) || '';
+  const originEl = arguments[0] || null;
+  const mode = originEl ? '' : ((u21ActiveAdventGift && u21ActiveAdventGift.music) || '');
   const c = document.getElementById('confettiCanvas');
   if (!c || !c.getContext) return;
   const ctx = c.getContext('2d');
@@ -4049,12 +4050,12 @@ function fireGiftBurst() {
   c.style.width = vw + 'px'; c.style.height = vh + 'px';
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   let ox = vw / 2, oy = vh * .52;
-  const box = document.querySelector('.u21-gift-ov.show .u21-3d-box');
-  if (box) {
+  const box = originEl || document.querySelector('.u21-gift-ov.show .u21-3d-box');
+  if (box && typeof box.getBoundingClientRect === 'function') {
     const r = box.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0 && r.top >= 0 && r.top <= vh) {
+    if (r.width > 0 && r.height > 0 && r.top >= -r.height && r.top <= vh + r.height) {
       ox = r.left + r.width / 2;
-      oy = r.top + r.height * .22;
+      oy = originEl ? (r.top + r.height * .55) : (r.top + r.height * .22);
     }
   }
   if (mode === 'launch-321') {
@@ -5860,11 +5861,11 @@ function u21OpenStory(slideIdx = 0) {
   };
   requestAnimationFrame(() => {
     focusSlide();
-    if (u21StorySlide === 6 && (getDayState(state.currentDay).scratched || u21IsStaffPreview())) {
+    if (u21StorySlide === 6 && getDayState(state.currentDay).scratched) {
       if (u21CoachPopTimer) clearTimeout(u21CoachPopTimer);
       u21CoachPopTimer = setTimeout(() => {
         u21CoachPopTimer = null;
-        if (u21StorySlide !== 6) return;
+        if (u21StorySlide !== 6 || !getDayState(state.currentDay).scratched) return;
         focusSlide();
         const el = document.getElementById('yvCoachStickerWrap');
         if (el && !el.classList.contains('popped')) u21PopCoachSticker(true);
@@ -5881,7 +5882,7 @@ function u21OpenStory(slideIdx = 0) {
         u21StorySlide = idx;
         u21UpdateStoryProgressUI();
       }
-      if (idx === 6 && ent.intersectionRatio >= 0.55 && (getDayState(state.currentDay).scratched || u21IsStaffPreview())) {
+      if (idx === 6 && ent.intersectionRatio >= 0.55 && getDayState(state.currentDay).scratched) {
         const w = document.getElementById('yvCoachStickerWrap');
         if (w && !w.classList.contains('popped')) u21PopCoachSticker(false);
       } else if (idx !== 6 && ent.intersectionRatio >= 0.55) {
@@ -5938,14 +5939,21 @@ function yvScratchReveal() {
   const newly = !ds.scratched;
   ds.scratched = true;
   saveState();
-  playTone('levelup');
-  fireConfetti();
+  if (typeof playGiftPop === 'function') playGiftPop(0, false, '');
+  else playTone('levelup');
   const veil = document.getElementById('yvScratchVeil');
   if (veil) {
     veil.classList.add('gone');
     setTimeout(() => veil.remove(), 400);
   }
-  u21PopCoachSticker(true);
+  const stickerWrap = document.getElementById('yvCoachStickerWrap');
+  if (typeof fireGiftBurst === 'function') fireGiftBurst(stickerWrap);
+  else fireConfetti();
+  if (u21CoachPopTimer) clearTimeout(u21CoachPopTimer);
+  u21CoachPopTimer = setTimeout(() => {
+    u21CoachPopTimer = null;
+    u21PopCoachSticker(true);
+  }, 90);
   u21UpdateStoryProgressUI();
   showSnack(newly ? '🎉 刮開今日教練金句！(+5 EXP)' : '✨ 已揭曉今日教練金句');
 }
