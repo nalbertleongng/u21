@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>更新21 點樣玩？· 基督教復興教會 3 分鐘上手指南</title>
+<title>《更新21》使用指南 · 基督教復興教會 3 分鐘上手圖解</title>
 <link rel="icon" type="image/png" href="rcc-icon.png?sharecode=W6AZEGXQPG">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +52,7 @@
     border: 2.5px solid rgba(31, 36, 43, 0.14);
     border-radius: 26px 22px 28px 20px / 22px 26px 20px 28px;
     box-shadow: 0 18px 46px rgba(31, 36, 43, 0.11), 0 2px 6px rgba(31, 36, 43, 0.06);
-    padding: 28px 28px 30px;
+    padding: 28px 26px 30px;
     overflow: hidden;
   }
 
@@ -130,7 +130,7 @@
     text-align: center;
   }
   .main-title {
-    font-size: clamp(2rem, 4.6vw, 3.2rem);
+    font-size: clamp(1.85rem, 4.4vw, 3.1rem);
     font-weight: 700;
     letter-spacing: 0.03em;
     line-height: 1.15;
@@ -139,14 +139,14 @@
   .main-title .brand-r { color: var(--coral); }
 
   .subtitle-pill {
-    max-width: 720px;
+    max-width: 740px;
     margin: 0 auto 24px;
     text-align: center;
     background: var(--paper-card);
     border: 2px solid var(--ink);
     border-radius: 999px;
     padding: 8px 22px;
-    font-size: clamp(0.95rem, 1.9vw, 1.16rem);
+    font-size: clamp(0.92rem, 1.9vw, 1.14rem);
     font-weight: 700;
     box-shadow: 2px 3px 0 rgba(31, 36, 43, 0.1);
   }
@@ -157,30 +157,40 @@
     color: var(--coral);
   }
 
-  /* ================= 3-COLUMN SKETCHNOTE BOARD ================= */
+  /* ================= MAIN BOARD: [LEFT EXPLANATION + ARROWS + PHONE] + [RIGHT CALLOUT] ================= */
   .board {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) 316px minmax(0, 0.85fr);
-    gap: 20px;
+    grid-template-columns: minmax(0, 1.95fr) minmax(240px, 0.85fr);
+    gap: 22px;
     align-items: center;
+  }
+
+  /* Always side-by-side: Left explanations + arrows pointing to Right phone */
+  .diagram-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 298px;
+    gap: 10px;
+    align-items: stretch;
   }
 
   /* Left column: Steps 1-4 */
   .steps-col {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 26px 0 6px;
   }
 
   .step-card {
     position: relative;
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) auto 46px;
+    grid-template-columns: 38px minmax(0, 1fr) auto 48px;
     align-items: center;
-    gap: 10px 12px;
-    padding: 13px 4px 15px 6px;
+    gap: 8px 10px;
+    padding: 11px 2px 13px 6px;
     border-bottom: 2px dashed rgba(31, 36, 43, 0.24);
-    border-radius: 16px;
+    border-radius: 14px;
     cursor: pointer;
     text-align: left;
     background: transparent;
@@ -195,21 +205,21 @@
   .step-card:hover,
   .step-card:focus-visible,
   .step-card.active {
-    background: rgba(255, 253, 248, 0.88);
+    background: rgba(255, 253, 248, 0.92);
     outline: none;
-    transform: translateX(3px);
+    transform: translateX(2px);
   }
   .step-card:focus-visible {
     box-shadow: 0 0 0 3px rgba(20, 99, 168, 0.32);
   }
 
   .step-num {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     color: #fff;
     font-family: var(--font-ui);
-    font-size: 1.15rem;
+    font-size: 1.08rem;
     font-weight: 800;
     display: flex;
     align-items: center;
@@ -224,15 +234,15 @@
   .step-num.n4 { background: var(--coral); }
 
   .step-text h2 {
-    font-size: 1.24rem;
+    font-size: 1.18rem;
     font-weight: 700;
     line-height: 1.25;
     margin-bottom: 3px;
   }
   .step-text p {
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     color: var(--ink-soft);
-    line-height: 1.48;
+    line-height: 1.46;
   }
 
   /* Mini hand-drawn feature doodles next to step text */
@@ -242,13 +252,13 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    min-width: 98px;
+    min-width: 92px;
   }
   .mini-pill {
     font-family: var(--font-ui);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
-    padding: 4px 10px;
+    padding: 4px 9px;
     border-radius: 999px;
     border: 1.8px solid var(--ink);
     white-space: nowrap;
@@ -259,9 +269,10 @@
   .mini-pill.wa { background: #22C55E; color: #fff; }
 
   .step-arrow {
-    width: 44px;
-    height: 30px;
+    width: 46px;
+    height: 32px;
     color: var(--ink);
+    flex-shrink: 0;
     transition: transform 200ms ease, color 200ms ease;
   }
   .step-card.active .step-arrow,
@@ -269,36 +280,41 @@
     transform: translateX(4px);
     color: var(--blue);
   }
+  .step-card[data-step="2"].active .step-arrow { color: var(--green); }
+  .step-card[data-step="3"].active .step-arrow { color: var(--amber); }
+  .step-card[data-step="4"].active .step-arrow { color: var(--coral); }
 
-  /* ================= CENTER PHONE MOCKUP ================= */
+  /* ================= RIGHT-OF-ARROWS PHONE MOCKUP ================= */
   .phone-col {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
   }
 
   .phone-frame {
     position: relative;
-    width: 296px;
+    width: 100%;
+    max-width: 294px;
     background: #1B2027;
     border: 3.5px solid var(--ink);
-    border-radius: 38px 34px 36px 35px / 35px 38px 34px 36px;
-    padding: 11px;
+    border-radius: 36px 32px 34px 33px / 33px 36px 32px 34px;
+    padding: 10px;
     box-shadow: 6px 10px 0 rgba(31, 36, 43, 0.14), 0 16px 34px rgba(31, 36, 43, 0.16);
   }
   .phone-screen {
     background: #F4F7FB;
     border: 2px solid var(--ink);
-    border-radius: 28px;
+    border-radius: 26px;
     overflow: hidden;
     font-family: var(--font-ui);
     color: #152232;
   }
   .phone-notch {
-    width: 96px;
-    height: 16px;
+    width: 86px;
+    height: 14px;
     background: #1B2027;
-    border-radius: 0 0 12px 12px;
+    border-radius: 0 0 11px 11px;
     margin: 0 auto 4px;
   }
 
@@ -306,50 +322,55 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 4px 10px 6px;
-    font-size: 0.68rem;
+    padding: 4px 8px 6px;
+    font-size: 0.65rem;
     font-weight: 800;
     border-bottom: 1px solid rgba(21, 34, 50, 0.1);
     background: #fff;
+    gap: 4px;
   }
   .ph-day-pill {
     background: #E8F2FC;
     color: var(--blue);
-    padding: 2px 9px;
+    padding: 2px 7px;
     border-radius: 999px;
     border: 1px solid rgba(20, 99, 168, 0.25);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .ph-tools {
     display: inline-flex;
-    gap: 4px;
+    gap: 3px;
     color: #4A5568;
-    font-size: 0.64rem;
+    font-size: 0.6rem;
+    flex-shrink: 0;
   }
   .ph-tools span {
     background: #F1F5F9;
-    padding: 1px 5px;
-    border-radius: 6px;
+    padding: 1px 4px;
+    border-radius: 5px;
   }
 
   .ph-body {
-    padding: 8px 9px;
+    padding: 8px 8px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
   }
 
   .ph-zone {
     position: relative;
     background: #fff;
     border: 1.5px solid rgba(21, 34, 50, 0.14);
-    border-radius: 13px;
-    padding: 8px 9px;
+    border-radius: 12px;
+    padding: 8px 8px;
     cursor: pointer;
     transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
   }
   .ph-zone.lit {
     border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(20, 99, 168, 0.26);
+    box-shadow: 0 0 0 3px rgba(20, 99, 168, 0.28);
     transform: scale(1.018);
   }
   .ph-zone.lit-2 { border-color: var(--green); box-shadow: 0 0 0 3px rgba(62, 142, 104, 0.28); }
@@ -359,12 +380,12 @@
   .ph-badge {
     position: absolute;
     top: -8px;
-    left: -8px;
-    width: 20px;
-    height: 20px;
+    left: -7px;
+    width: 19px;
+    height: 19px;
     border-radius: 50%;
     color: #fff;
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     font-weight: 800;
     display: flex;
     align-items: center;
@@ -383,57 +404,59 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 4px;
   }
   .ph-kicker {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     font-weight: 800;
     color: var(--blue);
   }
   .ph-drop-tag {
-    font-size: 0.6rem;
+    font-size: 0.56rem;
     font-weight: 800;
     background: #fff;
     color: var(--blue);
-    padding: 1px 6px;
+    padding: 1px 5px;
     border-radius: 999px;
     border: 1px solid rgba(20, 99, 168, 0.22);
+    white-space: nowrap;
   }
   .ph-five-title {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 800;
-    margin: 3px 0 4px;
+    margin: 3px 0 5px;
+    line-height: 1.3;
   }
   .ph-five-cta {
     display: inline-block;
     background: var(--blue);
     color: #fff;
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     font-weight: 700;
-    padding: 3px 9px;
+    padding: 3px 8px;
     border-radius: 999px;
   }
 
   .ph-pillars {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    gap: 5px;
   }
   .ph-pil {
-    border-radius: 9px;
-    padding: 6px 7px;
+    border-radius: 8px;
+    padding: 5px 6px;
     border: 1px solid rgba(21, 34, 50, 0.1);
   }
   .ph-pil.m { background: #EEF6FF; }
   .ph-pil.e { background: #FFF2F0; }
-  .ph-pil small { display: block; font-size: 0.56rem; font-weight: 700; color: #4A5568; }
-  .ph-pil b { display: block; font-size: 0.7rem; margin: 1px 0 3px; }
+  .ph-pil small { display: block; font-size: 0.54rem; font-weight: 700; color: #4A5568; }
+  .ph-pil b { display: block; font-size: 0.68rem; margin: 1px 0 3px; }
   .ph-pil span {
     display: block;
     text-align: center;
-    font-size: 0.58rem;
+    font-size: 0.56rem;
     font-weight: 800;
-    padding: 2px 4px;
+    padding: 2px 3px;
     border-radius: 999px;
     background: var(--blue);
     color: #fff;
@@ -444,16 +467,16 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
   }
-  .ph-ring-svg { width: 78px; height: 78px; flex-shrink: 0; }
-  .ph-ring-meta { flex: 1; font-size: 0.62rem; line-height: 1.5; }
-  .ph-ring-meta b { display: block; font-size: 0.74rem; color: var(--blue); }
-  .ph-ring-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
+  .ph-ring-svg { width: 72px; height: 72px; flex-shrink: 0; }
+  .ph-ring-meta { flex: 1; font-size: 0.6rem; line-height: 1.45; min-width: 0; }
+  .ph-ring-meta b { display: block; font-size: 0.72rem; color: var(--blue); }
+  .ph-ring-tags { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 3px; }
   .ph-ring-tags span {
-    font-size: 0.56rem;
+    font-size: 0.54rem;
     font-weight: 700;
-    padding: 1px 5px;
+    padding: 1px 4px;
     border-radius: 999px;
     background: #F1F5F9;
   }
@@ -464,19 +487,19 @@
     grid-template-columns: repeat(4, 1fr);
     background: #fff;
     border-top: 1px solid rgba(21, 34, 50, 0.12);
-    padding: 6px 4px 7px;
+    padding: 6px 3px 7px;
     text-align: center;
-    font-size: 0.58rem;
+    font-size: 0.56rem;
     font-weight: 700;
     color: #5A6577;
   }
   .ph-nav .cur { color: var(--blue); font-weight: 800; }
   .ph-fab {
     position: absolute;
-    right: 10px;
-    top: -18px;
-    width: 28px;
-    height: 28px;
+    right: 8px;
+    top: -17px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: var(--blue);
     color: #fff;
@@ -485,13 +508,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     font-weight: 800;
   }
 
   .phone-hint {
     margin-top: 10px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--ink-soft);
     text-align: center;
   }
@@ -527,7 +550,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 1.16rem;
+    font-size: 1.14rem;
     font-weight: 700;
     margin-bottom: 10px;
   }
@@ -543,7 +566,7 @@
     display: flex;
     align-items: flex-start;
     gap: 7px;
-    line-height: 1.48;
+    line-height: 1.5;
   }
   .egg-dot {
     width: 8px;
@@ -594,7 +617,7 @@
     border-radius: 999px;
     padding: 11px 24px;
     text-align: center;
-    font-size: clamp(0.98rem, 2.1vw, 1.24rem);
+    font-size: clamp(0.96rem, 2.1vw, 1.22rem);
     font-weight: 700;
     box-shadow: 3px 4px 0 rgba(31, 36, 43, 0.1);
   }
@@ -630,13 +653,12 @@
   .act-btn.secondary { background: var(--paper-card); color: var(--ink); }
 
   /* ================= RESPONSIVE ================= */
-  @media (max-width: 1024px) {
+  @media (max-width: 1060px) {
     .board {
-      grid-template-columns: 1fr 300px;
-      align-items: start;
+      grid-template-columns: 1fr;
+      gap: 20px;
     }
     .side-col {
-      grid-column: 1 / -1;
       flex-direction: row;
       flex-wrap: wrap;
     }
@@ -644,15 +666,57 @@
     .coach-peek-box { flex: 1 1 260px; }
   }
 
+  /* Keep Left Explanations + Curved Arrows + Right Phone side-by-side even on mobile! */
   @media (max-width: 760px) {
-    body { padding: 12px 10px 32px; }
-    .poster { padding: 20px 14px 22px; border-radius: 20px; }
-    .board { grid-template-columns: 1fr; gap: 18px; }
-    .phone-col { order: -1; }
-    .step-card { grid-template-columns: 36px minmax(0, 1fr); gap: 8px 10px; padding: 12px 6px; }
-    .step-doodle { grid-column: 2; flex-direction: row; justify-content: flex-start; min-width: 0; }
-    .step-arrow { display: none; }
-    .bottom-ribbon { border-radius: 20px; padding: 12px 16px; }
+    body { padding: 10px 8px 28px; }
+    .poster { padding: 18px 10px 20px; border-radius: 18px; }
+    .doodle-star.tr { width: 26px; height: 26px; top: 12px; right: 12px; }
+    .doodle-star.bl, .doodle-star.br { display: none; }
+    .subtitle-pill { padding: 7px 14px; margin-bottom: 16px; border-radius: 18px; }
+
+    .diagram-pair {
+      grid-template-columns: minmax(0, 1fr) clamp(154px, 44vw, 210px);
+      gap: 4px;
+      align-items: stretch;
+    }
+    .steps-col { padding: 16px 0 4px; gap: 4px; }
+    .step-card {
+      grid-template-columns: 24px minmax(0, 1fr) 26px;
+      gap: 4px 6px;
+      padding: 7px 0 8px 2px;
+      border-bottom-width: 1.5px;
+    }
+    .step-num { width: 24px; height: 24px; font-size: 0.78rem; border-width: 1.5px; }
+    .step-text h2 { font-size: 0.86rem; margin-bottom: 2px; }
+    .step-text p { font-size: 0.7rem; line-height: 1.35; }
+    .step-doodle { display: none; }
+    .step-arrow { width: 26px; height: 22px; }
+
+    .phone-frame { padding: 6px; border-width: 2.5px; border-radius: 24px; box-shadow: 3px 6px 0 rgba(31, 36, 43, 0.14); }
+    .phone-screen { border-radius: 18px; border-width: 1.5px; }
+    .phone-notch { width: 54px; height: 9px; margin-bottom: 2px; }
+    .ph-topbar { padding: 3px 5px; font-size: 0.5rem; }
+    .ph-tools { display: none; }
+    .ph-body { padding: 5px; gap: 5px; }
+    .ph-zone { padding: 5px; border-radius: 9px; }
+    .ph-badge { width: 15px; height: 15px; font-size: 0.52rem; top: -6px; left: -5px; }
+    .ph-kicker { font-size: 0.5rem; }
+    .ph-drop-tag { font-size: 0.46rem; padding: 1px 4px; }
+    .ph-five-title { font-size: 0.56rem; margin: 2px 0 3px; }
+    .ph-five-cta { font-size: 0.48rem; padding: 2px 6px; }
+    .ph-pillars { gap: 3px; }
+    .ph-pil { padding: 3px 4px; }
+    .ph-pil small { font-size: 0.42rem; }
+    .ph-pil b { font-size: 0.54rem; }
+    .ph-pil span { font-size: 0.44rem; padding: 1px 2px; }
+    .ph-ring-svg { width: 48px; height: 48px; }
+    .ph-ring-meta { font-size: 0.46rem; }
+    .ph-ring-meta b { font-size: 0.54rem; }
+    .ph-ring-tags span { font-size: 0.42rem; padding: 1px 3px; }
+    .ph-nav { padding: 4px 2px 5px; font-size: 0.44rem; }
+    .ph-fab { width: 20px; height: 20px; font-size: 0.68rem; top: -13px; right: 5px; }
+    .phone-hint { font-size: 0.7rem; margin-top: 6px; }
+    .bottom-ribbon { border-radius: 18px; padding: 10px 14px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -667,7 +731,7 @@
 </style>
 </head>
 <body>
-  <main class="poster" aria-label="更新21 App 使用指南">
+  <main class="poster" aria-label="更新21 應用程式使用指南">
     <!-- Decorative hand-drawn stars -->
     <svg class="doodle-star tr" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M20 4 L23.5 14.5 L35 15 L26 22 L29 33 L20 26.5 L11 33 L14 22 L5 15 L16.5 14.5 Z"/>
@@ -690,7 +754,7 @@
         </svg>
         <div class="sticky-note-txt">
           給同行者的<br>
-          <span class="u-amber">3 分鐘上手</span><span class="u-blue">懶人包</span>
+          <span class="u-amber">3 分鐘入門</span><span class="u-blue">使用指南</span>
         </div>
       </div>
 
@@ -698,7 +762,7 @@
         <svg width="26" height="34" viewBox="0 0 26 34" fill="none" stroke="#1F242B" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
           <path d="M22 6 L8 2 M20 17 L4 17 M22 28 L8 32"/>
         </svg>
-        <h1 class="main-title"><span class="brand-b">更新</span><span class="brand-r">21</span> 點樣玩？</h1>
+        <h1 class="main-title"><span class="brand-b">更新</span><span class="brand-r">21</span> 使用指南</h1>
         <svg width="26" height="34" viewBox="0 0 26 34" fill="none" stroke="#1F242B" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
           <path d="M4 6 L18 2 M6 17 L22 17 M4 28 L18 32"/>
         </svg>
@@ -706,207 +770,210 @@
     </header>
 
     <div class="subtitle-pill">
-      基督教復興教會 21 天<span class="u-amber">靈・魂・體全人重塑</span>：每日只需 3 分鐘，一撳打卡同行！
+      基督教復興教會 21 天<span class="u-amber">靈・魂・體全人重塑</span>：每日只需 3 分鐘，一鍵打卡同行！
       <svg class="heart-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
     </div>
 
-    <!-- 3-COLUMN BOARD -->
+    <!-- MAIN BOARD -->
     <section class="board" aria-label="功能步驟圖解">
-      <!-- LEFT: NUMBERED STEPS WITH HAND-DRAWN ARROWS -->
-      <div class="steps-col">
-        <button type="button" class="step-card active" data-step="1">
-          <span class="step-num n1">1</span>
-          <div class="step-text">
-            <h2>今日五件事（全屏靈修）</h2>
-            <p>上下滑動讀經文、睇靈聽文字版、揀心聲反思、勾選靈魂體行動，最後刮開金色盲盒領金句＋爆彩紙彈出打氣公仔！</p>
-          </div>
-          <div class="step-doodle" aria-hidden="true">
-            <span class="mini-pill blue">進入今日五件事 →</span>
-            <span class="mini-pill cream">收集 5 / 5 滴</span>
-          </div>
-          <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 22 Q24 24 41 12"/>
-            <path d="M33 9 L42 12 L38 20"/>
-          </svg>
-        </button>
-
-        <button type="button" class="step-card" data-step="2">
-          <span class="step-num n2">2</span>
-          <div class="step-text">
-            <h2>每日兩大主力（早晚聚集）</h2>
-            <p>早上聽《天天靈聽》（廣東話／普通話）+20 分；每晚 20:30《八點半直播》（主日崇拜）+20 分，一播即自動推「靈」環。</p>
-          </div>
-          <div class="step-doodle" aria-hidden="true">
-            <span class="mini-pill blue">天天靈聽 +20</span>
-            <span class="mini-pill mint">八點半直播 +20</span>
-          </div>
-          <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 18 Q22 18 42 15"/>
-            <path d="M34 9 L43 15 L35 22"/>
-          </svg>
-        </button>
-
-        <button type="button" class="step-card" data-step="3">
-          <span class="step-num n3">3</span>
-          <div class="step-text">
-            <h2>靈魂體三環 &amp; 每日滿分 120</h2>
-            <p>5 項核心各 +20、回應 +10、飲水滿 2000ml +5、睡眠 ≥7h +5，單日滿分 120 分！累積積分由 Lv.1 升至 Lv.21。</p>
-          </div>
-          <div class="step-doodle" aria-hidden="true">
-            <svg width="46" height="46" viewBox="0 0 56 56" fill="none" stroke-width="4.5" stroke-linecap="round">
-              <circle cx="28" cy="28" r="23" stroke="#DCEEFF"/>
-              <path d="M28 5 A23 23 0 1 1 8 39" stroke="#1463A8"/>
-              <circle cx="28" cy="28" r="16" stroke="#DFF4EA"/>
-              <path d="M28 12 A16 16 0 1 1 13 34" stroke="#3E8E68"/>
-              <circle cx="28" cy="28" r="9.5" stroke="#FFF0CC"/>
-              <path d="M28 18.5 A9.5 9.5 0 1 1 20 33" stroke="#E5941A"/>
-            </svg>
-          </div>
-          <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 16 Q24 22 42 16"/>
-            <path d="M34 10 L43 16 L35 23"/>
-          </svg>
-        </button>
-
-        <button type="button" class="step-card" data-step="4">
-          <span class="step-num n4">4</span>
-          <div class="step-text">
-            <h2>屬靈二人行 &amp; 小組互動</h2>
-            <p>點底部「小組互動」一撳將今日得著、破冰題直發 WhatsApp；「點名傳火炬」可編輯同行夥伴名單，溫馨打氣唔催功課！</p>
-          </div>
-          <div class="step-doodle" aria-hidden="true">
-            <span class="mini-pill wa">WhatsApp 1 撳發</span>
-            <span class="mini-pill cream">傳火炬打氣</span>
-          </div>
-          <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12 Q24 24 41 20"/>
-            <path d="M34 14 L42 20 L34 26"/>
-          </svg>
-        </button>
-      </div>
-
-      <!-- CENTER: HAND-DRAWN UPDATE21 PHONE MOCKUP -->
-      <div class="phone-col">
-        <div class="phone-frame" aria-label="更新21 App 首頁畫面示意">
-          <div class="phone-screen">
-            <div class="phone-notch"></div>
-            <div class="ph-topbar">
-              <span class="ph-day-pill">&lsaquo; Day 1 · 脫去舊我 &rsaquo;</span>
-              <div class="ph-tools">
-                <span>简</span>
-                <span>Aa</span>
-                <span>日/夜</span>
-              </div>
+      <!-- ALWAYS SIDE-BY-SIDE: LEFT EXPLANATIONS + CURVED ARROWS -> RIGHT PHONE -->
+      <div class="diagram-pair">
+        <!-- LEFT: NUMBERED EXPLANATIONS WITH CURVED HAND-DRAWN ARROWS -->
+        <div class="steps-col">
+          <button type="button" class="step-card active" data-step="1">
+            <span class="step-num n1">1</span>
+            <div class="step-text">
+              <h2>今日五件事（全屏靈修）</h2>
+              <p>上下滑動閱讀經文與《天天靈聽》文字版、選取心聲反思、勾選靈魂體行動，並刮開金色盲盒領取金句與打氣公仔。</p>
             </div>
+            <div class="step-doodle" aria-hidden="true">
+              <span class="mini-pill blue">進入今日五件事 →</span>
+              <span class="mini-pill cream">收集 5 / 5 滴</span>
+            </div>
+            <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 23 Q24 23 42 11"/>
+              <path d="M33 8 L43 11 L38 20"/>
+            </svg>
+          </button>
 
-            <div class="ph-body">
-              <!-- Zone 1: 今日五件事 -->
-              <div class="ph-zone ph-five-box lit" data-zone="1" tabindex="0" role="button" aria-label="示意區 1：今日五件事">
-                <span class="ph-badge b1">1</span>
-                <div class="ph-row-between">
-                  <span class="ph-kicker">今日五件事 · DAY 1</span>
-                  <span class="ph-drop-tag">5 / 5 滴</span>
+          <button type="button" class="step-card" data-step="2">
+            <span class="step-num n2">2</span>
+            <div class="step-text">
+              <h2>每日兩大主力（早晚聚集）</h2>
+              <p>早上收聽《天天靈聽》（支援廣東話／普通話）+20 分；每晚 20:30 參與《八點半直播》（主日崇拜）+20 分，播放即自動推進「靈」環。</p>
+            </div>
+            <div class="step-doodle" aria-hidden="true">
+              <span class="mini-pill blue">天天靈聽 +20</span>
+              <span class="mini-pill mint">八點半直播 +20</span>
+            </div>
+            <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 18 Q22 18 42 15"/>
+              <path d="M34 9 L43 15 L35 22"/>
+            </svg>
+          </button>
+
+          <button type="button" class="step-card" data-step="3">
+            <span class="step-num n3">3</span>
+            <div class="step-text">
+              <h2>靈魂體三環與每日滿分 120</h2>
+              <p>5 項核心操練各 +20 分、靈修回應 +10 分、飲水滿 2000ml +5 分、睡眠 ≥7 小時 +5 分，單日滿分 120 分，累積升級至 Lv.21。</p>
+            </div>
+            <div class="step-doodle" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 56 56" fill="none" stroke-width="4.5" stroke-linecap="round">
+                <circle cx="28" cy="28" r="23" stroke="#DCEEFF"/>
+                <path d="M28 5 A23 23 0 1 1 8 39" stroke="#1463A8"/>
+                <circle cx="28" cy="28" r="16" stroke="#DFF4EA"/>
+                <path d="M28 12 A16 16 0 1 1 13 34" stroke="#3E8E68"/>
+                <circle cx="28" cy="28" r="9.5" stroke="#FFF0CC"/>
+                <path d="M28 18.5 A9.5 9.5 0 1 1 20 33" stroke="#E5941A"/>
+              </svg>
+            </div>
+            <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 14 Q23 20 42 16"/>
+              <path d="M34 10 L43 16 L35 23"/>
+            </svg>
+          </button>
+
+          <button type="button" class="step-card" data-step="4">
+            <span class="step-num n4">4</span>
+            <div class="step-text">
+              <h2>底部導覽、小組互動與快速記錄</h2>
+              <p>點擊底部「小組互動」可一鍵分享得著至 WhatsApp 並點名傳火炬；右下角「＋」按鈕可隨時快速開啟靈聽與直播。</p>
+            </div>
+            <div class="step-doodle" aria-hidden="true">
+              <span class="mini-pill wa">WhatsApp 一鍵分享</span>
+              <span class="mini-pill cream">傳火炬打氣</span>
+            </div>
+            <svg class="step-arrow" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 10 Q24 23 42 21"/>
+              <path d="M34 14 L43 21 L34 27"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- RIGHT OF ARROWS: HAND-DRAWN UPDATE21 PHONE MOCKUP -->
+        <div class="phone-col">
+          <div class="phone-frame" aria-label="更新21 應用程式首頁畫面示意">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="ph-topbar">
+                <span class="ph-day-pill">&lsaquo; Day 1 · 脫去舊我 &rsaquo;</span>
+                <div class="ph-tools">
+                  <span>简</span>
+                  <span>Aa</span>
+                  <span>日/夜</span>
                 </div>
-                <div class="ph-five-title">以弗所書 4:21-24 · 脫去舊我</div>
-                <span class="ph-five-cta">進入今日五件事 &rsaquo;</span>
               </div>
 
-              <!-- Zone 2: 每日兩大主力 -->
-              <div class="ph-zone" data-zone="2" tabindex="0" role="button" aria-label="示意區 2：每日兩大主力">
-                <span class="ph-badge b2">2</span>
-                <div class="ph-kicker" style="color:#165136;margin-bottom:4px">每日兩大主力</div>
-                <div class="ph-pillars">
-                  <div class="ph-pil m">
-                    <small>每早固定（+20 分）</small>
-                    <b>天天靈聽</b>
-                    <span>▶ 立即收聽</span>
+              <div class="ph-body">
+                <!-- Zone 1: 今日五件事 -->
+                <div class="ph-zone ph-five-box lit" data-zone="1" tabindex="0" role="button" aria-label="示意區 1：今日五件事">
+                  <span class="ph-badge b1">1</span>
+                  <div class="ph-row-between">
+                    <span class="ph-kicker">今日五件事 · DAY 1</span>
+                    <span class="ph-drop-tag">5 / 5 滴</span>
                   </div>
-                  <div class="ph-pil e">
-                    <small>每晚 20:30（+20 分）</small>
-                    <b>八點半直播</b>
-                    <span>▶ 進入直播</span>
+                  <div class="ph-five-title">以弗所書 4:21-24 · 脫去舊我</div>
+                  <span class="ph-five-cta">進入今日五件事 &rsaquo;</span>
+                </div>
+
+                <!-- Zone 2: 每日兩大主力 -->
+                <div class="ph-zone" data-zone="2" tabindex="0" role="button" aria-label="示意區 2：每日兩大主力">
+                  <span class="ph-badge b2">2</span>
+                  <div class="ph-kicker" style="color:#165136;margin-bottom:4px">每日兩大主力</div>
+                  <div class="ph-pillars">
+                    <div class="ph-pil m">
+                      <small>每早固定（+20 分）</small>
+                      <b>天天靈聽</b>
+                      <span>▶ 立即收聽</span>
+                    </div>
+                    <div class="ph-pil e">
+                      <small>每晚 20:30（+20 分）</small>
+                      <b>八點半直播</b>
+                      <span>▶ 進入直播</span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- Zone 3: 靈魂體三環 -->
-              <div class="ph-zone" data-zone="3" tabindex="0" role="button" aria-label="示意區 3：靈魂體三環與滿分 120">
-                <span class="ph-badge b3">3</span>
-                <div class="ph-rings-wrap">
-                  <svg class="ph-ring-svg" viewBox="0 0 90 90" fill="none" stroke-width="7" stroke-linecap="round" aria-hidden="true">
-                    <circle cx="45" cy="45" r="38" stroke="#DCEEFF"/>
-                    <path d="M45 7 A38 38 0 1 1 11 62" stroke="#1463A8"/>
-                    <circle cx="45" cy="45" r="28" stroke="#DFF4EA"/>
-                    <path d="M45 17 A28 28 0 1 1 20 58" stroke="#0891B2"/>
-                    <circle cx="45" cy="45" r="18" stroke="#FFF0CC"/>
-                    <path d="M45 27 A18 18 0 1 1 29 53" stroke="#E5941A"/>
-                    <text x="45" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#1463A8">+120</text>
-                    <text x="45" y="54" text-anchor="middle" font-size="6.5" font-weight="700" fill="#0891B2">滿分 120</text>
-                  </svg>
-                  <div class="ph-ring-meta">
-                    <b>靈・魂・體三環</b>
-                    <div>一撳記錄飲水與睡眠</div>
-                    <div class="ph-ring-tags">
-                      <span>靈 100%</span>
-                      <span>魂 100%</span>
-                      <span>體 100%</span>
-                      <span>飲水 +5</span>
-                      <span>睡眠 +5</span>
+                <!-- Zone 3: 靈魂體三環 -->
+                <div class="ph-zone" data-zone="3" tabindex="0" role="button" aria-label="示意區 3：靈魂體三環與滿分 120">
+                  <span class="ph-badge b3">3</span>
+                  <div class="ph-rings-wrap">
+                    <svg class="ph-ring-svg" viewBox="0 0 90 90" fill="none" stroke-width="7" stroke-linecap="round" aria-hidden="true">
+                      <circle cx="45" cy="45" r="38" stroke="#DCEEFF"/>
+                      <path d="M45 7 A38 38 0 1 1 11 62" stroke="#1463A8"/>
+                      <circle cx="45" cy="45" r="28" stroke="#DFF4EA"/>
+                      <path d="M45 17 A28 28 0 1 1 20 58" stroke="#0891B2"/>
+                      <circle cx="45" cy="45" r="18" stroke="#FFF0CC"/>
+                      <path d="M45 27 A18 18 0 1 1 29 53" stroke="#E5941A"/>
+                      <text x="45" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#1463A8">+120</text>
+                      <text x="45" y="54" text-anchor="middle" font-size="6.5" font-weight="700" fill="#0891B2">滿分 120</text>
+                    </svg>
+                    <div class="ph-ring-meta">
+                      <b>靈・魂・體三環</b>
+                      <div>一鍵記錄飲水與睡眠</div>
+                      <div class="ph-ring-tags">
+                        <span>靈 100%</span>
+                        <span>魂 100%</span>
+                        <span>體 100%</span>
+                        <span>飲水 +5</span>
+                        <span>睡眠 +5</span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Zone 4: Bottom Nav + FAB -->
-            <div class="ph-zone ph-nav" data-zone="4" tabindex="0" role="button" aria-label="示意區 4：底部導覽列與快速記錄按鈕" style="border-radius:0;border-left:0;border-right:0;border-bottom:0">
-              <span class="ph-badge b4" style="top:-10px;left:6px">4</span>
-              <span class="cur">首頁</span>
-              <span>今日五步</span>
-              <span>小組互動</span>
-              <span>21天護照</span>
-              <span class="ph-fab" title="右下角快速記錄">+</span>
+              <!-- Zone 4: Bottom Nav + FAB -->
+              <div class="ph-zone ph-nav" data-zone="4" tabindex="0" role="button" aria-label="示意區 4：底部導覽列與快速記錄按鈕" style="border-radius:0;border-left:0;border-right:0;border-bottom:0">
+                <span class="ph-badge b4" style="top:-9px;left:5px">4</span>
+                <span class="cur">首頁</span>
+                <span>今日五步</span>
+                <span>小組互動</span>
+                <span>21天護照</span>
+                <span class="ph-fab" title="右下角快速記錄">+</span>
+              </div>
             </div>
           </div>
+          <div class="phone-hint">點擊左側步驟或手機畫面，即可高亮對應功能位置</div>
         </div>
-        <div class="phone-hint">點左邊步驟或手機畫面，對應位置會發光標示！</div>
       </div>
 
-      <!-- RIGHT: DASHED CALLOUT & COACH STICKER EASTER EGG -->
-      <aside class="side-col" aria-label="21 天護照與必玩亮點">
+      <!-- RIGHT COLUMN: DASHED CALLOUT & COACH STICKER PREVIEW -->
+      <aside class="side-col" aria-label="21 天護照與實用亮點">
         <div class="dashed-card">
           <div class="dashed-title">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
             </svg>
-            <span>21 天護照 &amp; 彩蛋</span>
+            <span>21 天護照與亮點</span>
           </div>
           <ul class="egg-list">
             <li>
               <span class="egg-dot" style="background:var(--amber)"></span>
-              <span><b>5/5 金色盲盒</b>：刮開爆彩紙彈出 13 款教練打氣公仔，點公仔仲可以隨機換圖！</span>
+              <span><b>第 5 步金色盲盒</b>：刮開後綻放彩色紙碎並彈出 13 款教練打氣公仔，點擊公仔更可隨機切換款式。</span>
             </li>
             <li>
               <span class="egg-dot" style="background:var(--blue)"></span>
-              <span><b>21 天護照</b>：睇 21 天更新趨勢柱狀圖，隨時展開補記真實操練、記體重腰圍。</span>
+              <span><b>21 天護照</b>：檢視 21 天更新趨勢柱狀圖，隨時展開補記真實操練、記錄體重與腰圍變化。</span>
             </li>
             <li>
               <span class="egg-dot" style="background:var(--green)"></span>
-              <span><b>前後自評雷達圖</b>：計劃前後自我評估，一撳匯出雷達圖同小組見證蛻變！</span>
+              <span><b>前後自評雷達圖</b>：完成計劃前後自我評估，一鍵匯出雷達圖與小組見證生命蛻變。</span>
             </li>
             <li>
               <span class="egg-dot" style="background:var(--coral)"></span>
-              <span><b>實用貼士</b>：頂部可切換繁／簡、放大「Aa」字體、日／夜模式，並支援「加入主畫面」成 App！</span>
+              <span><b>個人化工具列</b>：頂部支援繁簡切換、「Aa」字體縮放、日／夜模式，並可「加入主畫面」作手機程式使用。</span>
             </li>
           </ul>
         </div>
 
         <div class="coach-peek-box">
           <div class="coach-peek-copy">
-            <b>教練「同行」彩蛋</b>
-            點一下右邊公仔試玩隨機打氣！每日 5/5 刮開金色盲盒都會有專屬打氣公仔陪你行完 21 天！
+            <b>教練「同行」打氣公仔</b>
+            點擊右側公仔即可預覽隨機打氣貼圖！每日於第 5 步刮開金色盲盒，皆有專屬打氣公仔陪伴完成 21 天旅程。
           </div>
-          <img class="coach-peek-img" id="guideCoachImg" src="stickers/coach-03.webp?sharecode=W6AZEGXQPG" alt="更新21 教練打氣公仔：皮袋更新・承載新恩" title="點一下換一張教練打氣公仔">
+          <img class="coach-peek-img" id="guideCoachImg" src="stickers/coach-03.webp?sharecode=W6AZEGXQPG" alt="更新21 教練打氣公仔：皮袋更新・承載新恩" title="點擊切換教練打氣公仔">
         </div>
       </aside>
     </section>
@@ -914,21 +981,21 @@
     <!-- BOTTOM TAKEAWAY -->
     <div class="bottom-ribbon">
       每日 3 分鐘，全人更新秘訣：
-      <span class="u-blue">聽靈聽</span>、
-      <span class="u-green">看八點半</span>、
-      <span class="u-amber">畫三環</span>、
-      <span class="u-coral">小組打氣</span>！
+      <span class="u-blue">收聽靈聽</span>、
+      <span class="u-green">參與八點半</span>、
+      <span class="u-amber">完成三環</span>、
+      <span class="u-coral">小組同行打氣</span>！
     </div>
   </main>
 
   <div class="actions">
     <a class="act-btn primary" id="guideStartBtn" href="../index.html?sharecode=W6AZEGXQPG">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      <span>打開《更新21》開始操練</span>
+      <span>開啟《更新21》開始操練</span>
     </a>
     <button type="button" class="act-btn secondary" onclick="window.print()">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-      <span>列印／存成 PDF 指南</span>
+      <span>列印／儲存 PDF 指南</span>
     </button>
   </div>
 
@@ -938,7 +1005,7 @@
   const sc = qs.get('sharecode') || 'W6AZEGXQPG';
   const coach = qs.get('coach');
 
-  // Preserve sharecode & coach query params when jumping back to main app
+  // Preserve sharecode & coach query params when returning to main app
   const startBtn = document.getElementById('guideStartBtn');
   if (startBtn) {
     const u = new URL('../index.html', window.location.href);
