@@ -7468,16 +7468,6 @@ function renderProfile() {
 
     ${u21RenderFootprintCardHtml()}
 
-    <div class="fit-card" id="u21AdventArchiveProfileCard">
-      <div class="fit-card-head" style="margin-bottom:4px">
-        <div>
-          <div class="fit-card-title">🎁 開營前 15 份小禮物回味箱</div>
-          <div class="fit-card-sub">已領取 ${U21_ADVENT_GIFTS.filter(g => !!u21GetAdventOpened()[g.date]).length} / ${U21_ADVENT_GIFTS.length} 份（含冬至／平安夜／聖誕／元旦／前夕特別音效）</div>
-        </div>
-        <button type="button" class="btn btn-blue" style="white-space:nowrap;flex-shrink:0" onclick="u21OpenAdventArchive()">開啟回味 ›</button>
-      </div>
-    </div>
-
     <div class="fit-card" id="u21MilestonesCard">
       <div class="fit-card-title" style="margin-bottom:10px">Day 1 ➔ Day 14 ➔ Day 21 成果對比</div>
       ${[{k:'d1',t:'Day 1 起點'},{k:'d14',t:'Day 14 中期'},{k:'d21',t:'Day 21 結業'}].map(x=>`
