@@ -821,6 +821,90 @@
     background: rgba(255,214,117,.12); border: 1px solid rgba(255,214,117,.28);
   }
   .u21-gc-sound-tip[hidden] { display: none; }
+
+  /* ================= 1/4 後新手起跑卡、未填問卷提醒、倒數禮物回味箱與 Day 21 完賽證明 ================= */
+  .u21-late-card {
+    background: linear-gradient(135deg, rgba(0,89,157,.1), rgba(245,179,53,.12));
+    border: 1px solid rgba(0,89,157,.28); border-radius: 16px;
+    padding: 14px 15px; margin-bottom: 14px; position: relative;
+  }
+  body.dark-theme .u21-late-card {
+    background: linear-gradient(135deg, rgba(62,160,242,.14), rgba(245,179,53,.12));
+    border-color: rgba(255,214,117,.3);
+  }
+  .u21-late-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .u21-late-title { font-size: .92rem; font-weight: 800; color: var(--rcc-blue); }
+  body.dark-theme .u21-late-title { color: #ffd675; }
+  .u21-late-close {
+    border: 0; background: transparent; color: var(--ink-2); font-size: .8rem; font-weight: 700;
+    cursor: pointer; padding: 2px 6px; border-radius: 8px; white-space: nowrap;
+  }
+  .u21-late-sub { font-size: .79rem; color: var(--ink-2); line-height: 1.55; margin: 0 0 10px; }
+  .u21-late-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .u21-late-actions .btn { min-height: 36px; padding: 6px 12px; font-size: .78rem; }
+  .u21-after-remind {
+    background: linear-gradient(135deg, rgba(5,150,105,.12), rgba(245,179,53,.14));
+    border: 1px solid rgba(5,150,105,.35); border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 14px; display: flex; align-items: center;
+    justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  body.dark-theme .u21-after-remind { background: rgba(16,185,129,.15); border-color: rgba(110,231,183,.35); }
+  .u21-stamp-card {
+    background: linear-gradient(145deg, #0f243b, #163354);
+    border: 1px solid rgba(255,214,117,.4); border-radius: 16px;
+    padding: 16px; margin-bottom: 14px; color: #f1f5f9; position: relative; overflow: hidden;
+  }
+  .u21-stamp-card .fit-card-title { color: #ffd675; }
+  .u21-stamp-card .fit-card-sub { color: #b9cadb; }
+  .u21-stamp-video-wrap {
+    position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 260px;
+    border-radius: 14px; overflow: hidden; background: #09131f;
+    border: 1px solid rgba(255,214,117,.35); margin: 10px 0; display: flex;
+    align-items: center; justify-content: center;
+  }
+  .u21-stamp-video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .u21-stamp-reticle {
+    position: absolute; width: 150px; height: 150px;
+    border: 2.5px solid #ffd675; border-radius: 16px;
+    box-shadow: 0 0 0 9999px rgba(6,14,24,.45); pointer-events: none;
+  }
+  .u21-cert-sheet {
+    background: linear-gradient(160deg, #0d2036 0%, #153150 55%, #0c1b2d 100%);
+    color: #f8fafc; border: 1.5px solid rgba(255,214,117,.5);
+    border-radius: 20px; padding: 20px 18px; position: relative; overflow: hidden;
+    text-align: center; box-shadow: 0 18px 46px rgba(0,0,0,.45);
+  }
+  .u21-wax-seal {
+    width: 82px; height: 82px; border-radius: 50%; margin: 4px auto 10px;
+    border: 3px double #fde68a; background: radial-gradient(circle at 35% 30%, #d97706, #92400e 75%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transform: rotate(-10deg); box-shadow: 0 0 22px rgba(251,191,36,.45), inset 0 0 10px rgba(0,0,0,.35);
+    color: #fef3c7; line-height: 1.15;
+  }
+  .u21-wax-seal.animate { animation: u21SealDrop .52s cubic-bezier(.22,1.28,.36,1) both; }
+  @keyframes u21SealDrop {
+    0% { opacity: 0; transform: scale(2.4) rotate(-28deg); }
+    70% { opacity: 1; transform: scale(.92) rotate(-8deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-10deg); }
+  }
+  .u21-cert-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0;
+  }
+  .u21-cert-stat {
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px; padding: 9px 6px;
+  }
+  .u21-cert-stat b { display: block; font-size: 1.05rem; color: #ffd675; }
+  .u21-cert-stat span { font-size: .7rem; color: #cbd5e1; }
+  .u21-archive-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    max-height: 55vh; overflow-y: auto; padding: 4px 2px;
+  }
+  .u21-archive-grid .u21-gift-btn {
+    background: #132840; color: #f1f5f9; border-color: rgba(255,214,117,.26);
+  }
+  .u21-archive-grid .u21-gift-date { color: #fff; }
+  .u21-archive-grid .u21-gift-tag { color: #ffd675; }
   .u21-gift-wrap { position: relative; }
   .u21-gift-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px 9px;
@@ -2681,6 +2765,8 @@ try {
       這 21 天，基督教復興教會與你一同進行「更新皮袋工程」——靈、魂、體全人重塑。每早《天天靈聽》、每晚 20:30《八點半》同心聚集，收聽／觀看即自動推進「靈」環，讓你一眼看清靈魂體平衡。
     </p>
     <button class="btn btn-blue" style="width:100%" onclick="closeModal('infoModal')">阿們，繼續今天行程</button>
+    <button class="btn" id="u21InfoSignupBtn" style="width:100%;margin-top:8px" onclick="closeModal('infoModal');u21OpenSignupForm()">📝 報名表格 · 2027 更新21</button>
+    <button class="btn" style="width:100%;margin-top:8px" onclick="closeModal('infoModal');u21OpenAdventArchive()">🎁 回味開營前 15 份小禮物</button>
     <a class="btn" style="width:100%;margin-top:8px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center" href="assets/guide.html?sharecode=W6AZEGXQPG">📖 使用指南（圖解步驟）</a>
     <button class="btn" id="u21AboutInstallEntry" style="width:100%;margin-top:8px" onclick="window.u21ReopenPwaInstall && window.u21ReopenPwaInstall()">📲 加入主畫面（安裝 App）</button>
   </div>
@@ -2763,6 +2849,62 @@ try {
       <button class="btn" onclick="u21CopySharedText()">只複製 JSON</button>
       <button class="btn" onclick="closeModal('u21PublishModal')">我知道，稍後處理</button>
     </div>
+  </div>
+</div>
+
+<!-- 回味開營前 15 份小禮物彈窗（1/4 開營後永久保留） -->
+<div class="modal-bg center" id="u21AdventArchiveModal" onclick="if(event.target===this)u21CloseAdventArchive()" role="dialog" aria-modal="true" aria-label="回味開營前 15 份小禮物">
+  <div class="modal-card" style="max-width:460px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+      <div>
+        <div style="font-size:.7rem;font-weight:800;color:var(--rcc-blue);letter-spacing:.6px">ADVENT ARCHIVE · 20/12 – 3/1</div>
+        <h3 style="margin:2px 0 0;font-size:1.02rem">🎁 開營前 15 份小禮物回味箱</h3>
+      </div>
+      <button type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:.76rem" onclick="u21CloseAdventArchive()">✕ 關閉</button>
+    </div>
+    <p id="u21ArchiveHint" style="font-size:.76rem;color:var(--ink-2);line-height:1.55;margin:0 0 10px"></p>
+    <div class="u21-archive-grid" id="u21ArchiveGrid"></div>
+  </div>
+</div>
+
+<!-- 1/24 教會現場「掃 QR 蓋完成印章」雙軌彈窗 -->
+<div class="modal-bg center" id="u21StampModal" onclick="if(event.target===this)u21CloseStampModal()" role="dialog" aria-modal="true" aria-label="掃描教會完成印章 QR">
+  <div class="modal-card" style="max-width:440px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+      <div>
+        <div style="font-size:.7rem;font-weight:800;color:var(--rcc-blue);letter-spacing:.6px">RCC 2027 · DAY 21 完成印章</div>
+        <h3 style="margin:2px 0 0;font-size:1.02rem">💮 掃描教會 QR 蓋完成印章</h3>
+      </div>
+      <button type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:.76rem" onclick="u21CloseStampModal()">✕ 關閉</button>
+    </div>
+    <div id="u21StampAfterWarn" style="display:none;background:rgba(5,150,105,.12);border:1px solid rgba(5,150,105,.32);border-radius:10px;padding:8px 10px;margin:6px 0 8px;font-size:.75rem;line-height:1.5">
+      💡 系統偵測到你未填「計劃後自我評估」，建議先花 2 分鐘填寫，完賽證明就會有前後成長對比！（亦可先蓋印，稍後補填會自動更新）
+      <div style="margin-top:6px"><button type="button" class="btn btn-blue" style="min-height:30px;padding:4px 10px;font-size:.74rem" onclick="u21CloseStampModal();u21OpenAssessment('after')">🌟 先填計劃後問卷 ›</button></div>
+    </div>
+    <div class="u21-stamp-video-wrap" id="u21StampCamWrap">
+      <video id="u21StampVideo" playsinline muted></video>
+      <div class="u21-stamp-reticle" id="u21StampReticle" hidden></div>
+      <div id="u21StampCamStatus" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;color:#cbd5e1;font-size:.78rem;line-height:1.6">
+        點擊下方「啟動相機掃描」對準教會現場 QR Code<br>或直接輸入海報下方印章碼
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <button type="button" class="btn btn-blue" style="flex:1" id="u21StampCamBtn" onclick="u21StartQrCamera()">📷 啟動相機掃描 QR</button>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:10px">
+      <div style="font-size:.74rem;font-weight:700;color:var(--ink-2);margin-bottom:6px">相機開唔到？輸入教會海報印章碼：</div>
+      <div style="display:flex;gap:8px">
+        <input class="m3-input" id="u21StampCodeInp" style="margin:0;flex:1;text-transform:uppercase;letter-spacing:2px;font-weight:800" placeholder="輸入印章碼（如 2027）" autocomplete="off" onkeydown="if(event.key==='Enter')u21SubmitStampFromInput()">
+        <button type="button" class="btn btn-blue" onclick="u21SubmitStampFromInput()">蓋印 ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2027 更新21 完賽證明彈窗（Template 版） -->
+<div class="modal-bg center" id="u21GradCertModal" onclick="if(event.target===this)u21CloseGradCert()" role="dialog" aria-modal="true" aria-label="更新21 完賽證明">
+  <div class="modal-card" style="max-width:460px;padding:10px;background:transparent;box-shadow:none;border:0">
+    <div class="u21-cert-sheet" id="u21GradCertBody"></div>
   </div>
 </div>
 
@@ -3197,6 +3339,9 @@ function loadState() {
   if (typeof s.v6.levelFloor !== 'number') s.v6.levelFloor = 0;
   if (typeof s.v6.scoreMigrated !== 'string') s.v6.scoreMigrated = '';
   if (typeof s.v6.lastAutoDayDate !== 'string') s.v6.lastAutoDayDate = '';
+  if (typeof s.v6.onboardDismissed !== 'boolean') s.v6.onboardDismissed = false;
+  if (typeof s.v6.signedUp !== 'boolean') s.v6.signedUp = false;
+  if (!s.v6.gradStamp || typeof s.v6.gradStamp !== 'object') s.v6.gradStamp = null;
   if (typeof s.v6.torchAmen !== 'number') s.v6.torchAmen = 18;
   if (!s.v6.weeklyJoined) s.v6.weeklyJoined = {};
   if (!s.v6.assessment || typeof s.v6.assessment !== 'object') s.v6.assessment = { before: null, after: null };
@@ -3275,10 +3420,19 @@ function u21CheckLevelUp(dayJustClosed) {
 /* ================= S1 SHARED CONFIG（隨站發布・唯讀） ================= */
 /* 共享區只放「同工發布嘅公開內容」；個人進度／隊伍名單／偏好一律留喺各自裝置。
    內建預設令 file:// 離線預覽都有 Day 1 圖卡；線上成功讀到 daily.json 會覆蓋。 */
+const U21_GRAD_CERT_DEFAULT = {
+  enabled: true,
+  codeHash: '43a86323040b1a9e',
+  badgeTitle: '2027 更新21 · 完賽證明',
+  blessing: '你已完成 21 天靈・魂・體全人重塑旅程！皮袋更新，承載新恩，願你一生向著標竿直跑！',
+  footerNote: '憑此完賽證明可留念分享，或按教會現場指引參與結業慶典。'
+};
 const U21_SHARED_FALLBACK = {
   schema: 'u21-shared-v1',
-  updatedAt: '2026-12-23',
+  updatedAt: '2026-12-27',
   officialStartDate: '2027-01-04',
+  signupOpen: true,
+  gradStamp: { ...U21_GRAD_CERT_DEFAULT },
   morningUrls: {}, liveUrls: {},
   teachingAudio: { '1': 'assets/day01-teaching-cantonese.mp3' },
   dayCards: Object.fromEntries(Array.from({ length: 21 }, (_, i) => {
@@ -3308,6 +3462,14 @@ function u21ApplyShared(cfg) {
     schema: 'u21-shared-v1',
     updatedAt: String(cfg.updatedAt || ''),
     officialStartDate: String(cfg.officialStartDate || ''),
+    signupOpen: cfg.signupOpen !== false,
+    gradStamp: (cfg.gradStamp && typeof cfg.gradStamp === 'object') ? {
+      enabled: cfg.gradStamp.enabled !== false,
+      codeHash: String(cfg.gradStamp.codeHash || U21_GRAD_CERT_DEFAULT.codeHash),
+      badgeTitle: String(cfg.gradStamp.badgeTitle || U21_GRAD_CERT_DEFAULT.badgeTitle),
+      blessing: String(cfg.gradStamp.blessing || U21_GRAD_CERT_DEFAULT.blessing),
+      footerNote: String(cfg.gradStamp.footerNote || U21_GRAD_CERT_DEFAULT.footerNote)
+    } : { ...U21_GRAD_CERT_DEFAULT },
     morningUrls: {}, liveUrls: {}, teachingAudio: {}, dayCards: {}
   };
   const copyMap = (src, dst) => {
@@ -3331,7 +3493,8 @@ async function u21LoadShared() {
     const res = await fetch('daily.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return false;
     const cfg = await res.json();
-    if (u21ApplyShared(cfg)) { renderAll(); u21InitGate(); return true; }
+    if (u21ApplyShared(cfg)) { renderAll(); u21InitGate();
+u21InitGradStampFromUrl(); return true; }
   } catch (e) { /* file:// 或離線：用內建預設，唔影響使用 */ }
   return false;
 }
@@ -5085,8 +5248,11 @@ function renderHome() {
   let heroBelowHtml = '';
 
   if (homeMode === 'A') {
-    /* ===== 首頁次序：① 每日圖卡 → ② 今日五件事 → [播放槽] → ③ 每日兩大主力 → ④ 靈魂體三環 → ⑤ 本週每日三環 → ⑥ 屬靈二人行 ===== */
-    topHeroHtml = dayCardsTopHtml + fiveThingsEntryHtml;
+    /* ===== 首頁次序：[新手起跑卡 / Day 21 提醒與完賽印章] → ① 每日圖卡 → ② 今日五件事 → [播放槽] → ③ 每日兩大主力 → ④ 靈魂體三環 → ⑤ 本週每日三環 → ⑥ 屬靈二人行 ===== */
+    const topNoticesHtml = u21RenderLateJoinBannerHtml()
+      + u21RenderAfterRemindHtml()
+      + (d.day === 21 ? u21RenderGradStampCardHtml(true) : '');
+    topHeroHtml = topNoticesHtml + dayCardsTopHtml + fiveThingsEntryHtml;
 
     /* ↓↓ 播放視窗／mp3 播放器就插喺呢個位（② 今日五件事下面、③ 每日兩大主力上面）↓↓ */
     heroBelowHtml = `
@@ -7300,7 +7466,19 @@ function renderProfile() {
       </div>
     </div>
 
+    ${u21RenderGradStampCardHtml(false)}
+
     ${u21RenderFootprintCardHtml()}
+
+    <div class="fit-card" id="u21AdventArchiveProfileCard">
+      <div class="fit-card-head" style="margin-bottom:4px">
+        <div>
+          <div class="fit-card-title">🎁 開營前 15 份小禮物回味箱</div>
+          <div class="fit-card-sub">已領取 ${U21_ADVENT_GIFTS.filter(g => !!u21GetAdventOpened()[g.date]).length} / ${U21_ADVENT_GIFTS.length} 份（含冬至／平安夜／聖誕／元旦／前夕特別音效）</div>
+        </div>
+        <button type="button" class="btn btn-blue" style="white-space:nowrap;flex-shrink:0" onclick="u21OpenAdventArchive()">開啟回味 ›</button>
+      </div>
+    </div>
 
     <div class="fit-card" id="u21MilestonesCard">
       <div class="fit-card-title" style="margin-bottom:10px">Day 1 ➔ Day 14 ➔ Day 21 成果對比</div>
@@ -7817,7 +7995,11 @@ function inviteTeamWA() {
   const t = state.v6.team, link = buildShareLink({ mode:'join', from:t.myName||'隊友', team:t.teamName, day:state.currentDay });
   window.open(`https://wa.me/?text=${encodeURIComponent(`【更新21 · 協同小隊邀請】加入「${t.teamName}」一同行更新21：\n${link}\n有問題直接喺 WhatsApp 群組傾。`)}`, '_blank');
 }
-function openInfoModal() { document.getElementById('infoModal').classList.add('open'); }
+function openInfoModal() {
+  const sb = document.getElementById('u21InfoSignupBtn');
+  if (sb) sb.hidden = !u21IsSignupOpen();
+  document.getElementById('infoModal').classList.add('open');
+}
 function openTeamModal() { const t=state.v6.team; document.getElementById('inpMyName').value=t.myName||''; document.getElementById('inpTeamName').value=t.teamName||''; document.getElementById('inpMates').value=(t.mates||[]).join('、'); document.getElementById('teamModal').classList.add('open'); }
 function saveTeamSettings(inv) {
   const myName = document.getElementById('inpMyName').value.trim()||'我';
@@ -7991,6 +8173,505 @@ function u21GateBypass() {
   if (q.get('coach') === '1' || q.get('gate') === '0') return true;
   return u21StaffUnlocked();
 }
+/* ================= 1/4 後中途加入、問卷未填自動偵測、回味 15 份倒數禮物與 Day 21 雙軌蓋印完賽證明 ================= */
+function u21IsSignupOpen() {
+  return !(u21Shared && u21Shared.signupOpen === false);
+}
+function u21GetSignupUrl() {
+  const el = document.getElementById('u21GateSignup');
+  return (el && el.getAttribute('href')) || '';
+}
+function u21OpenSignupForm() {
+  const url = u21GetSignupUrl();
+  if (!url) return;
+  state.v6.signedUp = true;
+  saveState();
+  window.open(url, '_blank', 'noopener,noreferrer');
+  renderAll();
+}
+function u21MarkSignedUp() {
+  state.v6.signedUp = true;
+  saveState();
+  renderAll();
+  showSnack('✓ 已標記完成報名！');
+}
+function u21DismissLateJoin() {
+  state.v6.onboardDismissed = true;
+  saveState();
+  renderAll();
+}
+function u21GetMissingAssessments() {
+  const as = (typeof u21GetAssessment === 'function') ? u21GetAssessment() : { before: null, after: null };
+  const missingBefore = !(as.before && as.before.scores);
+  const missingAfter = !(as.after && as.after.scores);
+  let simDay = 0;
+  try { simDay = Number(new URLSearchParams(location.search).get('simDay') || 0); } catch (e) {}
+  const isCampStarted = simDay >= 1 || Date.now() >= u21GateTarget().getTime();
+  const assignedDay = getAssignedDay();
+  const isGradWindow = simDay >= 21 || assignedDay >= 21 || u21IsStaffPreview();
+  return { missingBefore, missingAfter, isCampStarted, isGradWindow, assignedDay };
+}
+function u21RenderLateJoinBannerHtml() {
+  const st = u21GetMissingAssessments();
+  if (!st.isCampStarted || state.v6.onboardDismissed) return '';
+  const signupOpen = u21IsSignupOpen();
+  const needSignup = signupOpen && !state.v6.signedUp;
+  if (!st.missingBefore && !needSignup) return '';
+  const lateNote = st.assignedDay > 1
+    ? `歡迎今日加入！直接由今日 Day ${st.assignedDay} 跟全教會一齊起跑，前面 Day 1–${st.assignedDay - 1} 隨時可回看補課，1/24 主日照樣可返教會蓋印領完賽證明！`
+    : '歡迎正式開營！先完成以下兩步起跑準備，即可建立靈魂體前後雷達起點並解鎖全部 15 份開營前小禮物：';
+  return `
+    <div class="u21-late-card" id="u21LateJoinCard">
+      <div class="u21-late-head">
+        <div class="u21-late-title">👋 歡迎加入《更新21》· 新手起跑站</div>
+        <button type="button" class="u21-late-close" onclick="u21DismissLateJoin()">稍後再看 ✕</button>
+      </div>
+      <p class="u21-late-sub">${lateNote}</p>
+      <div class="u21-late-actions">
+        ${needSignup ? `<button type="button" class="btn btn-blue" onclick="u21OpenSignupForm()">📝 立即補交報名表</button>
+          <button type="button" class="btn" onclick="u21MarkSignedUp()">我已報名 ✓</button>` : ''}
+        ${st.missingBefore ? `<button type="button" class="btn btn-blue" onclick="u21OpenAssessment('before')">📊 填寫計劃前問卷（2 分鐘）</button>` : `<span style="font-size:.76rem;font-weight:700;color:var(--fit-green);align-self:center">✓ 已填計劃前問卷</span>`}
+        <button type="button" class="btn" onclick="u21OpenAdventArchive()">🎁 回味開營前 15 份小禮物</button>
+      </div>
+    </div>`;
+}
+function u21RenderAfterRemindHtml() {
+  const st = u21GetMissingAssessments();
+  if (!st.isGradWindow || !st.missingAfter) return '';
+  return `
+    <div class="u21-after-remind" id="u21AfterRemindBar">
+      <div style="flex:1;min-width:180px;font-size:.79rem;line-height:1.5">
+        <b>🌟 系統偵測到你尚未填寫「計劃後自我評估」</b><br>
+        花 2 分鐘完成後，你的 21 天完賽證明與雷達圖就會自動顯示前後成長對比！
+      </div>
+      <button type="button" class="btn btn-blue" style="white-space:nowrap" onclick="u21OpenAssessment('after')">立即填寫 ›</button>
+    </div>`;
+}
+
+/* --- 回味開營前 15 份小禮物彈窗 --- */
+function u21RenderAdventArchiveGrid() {
+  const grid = document.getElementById('u21ArchiveGrid');
+  const hint = document.getElementById('u21ArchiveHint');
+  if (!grid) return;
+  const surveyDone = !!(u21GetAssessment().before && u21GetAssessment().before.scores);
+  const opened = u21GetAdventOpened();
+  const today = u21AdventToday();
+  if (hint) {
+    hint.innerHTML = surveyDone
+      ? '全部開營前小禮物（含冬至／平安夜／聖誕／元旦／前夕特別音效）都可隨時重溫或補拆，點按禮物盒即刻打開！'
+      : '🔒 系統偵測到你尚未填寫「計劃前自我評估」——完成 2 分鐘評估即刻解鎖全部 15 份小禮物！ <button type="button" class="btn btn-blue" style="min-height:28px;padding:3px 10px;font-size:.74rem;margin-left:4px" onclick="u21CloseAdventArchive();u21OpenAssessment(\'before\')">立即填寫 ›</button>';
+  }
+  grid.innerHTML = U21_ADVENT_GIFTS.map((g, i) => {
+    const isOpened = !!opened[g.date];
+    const isLocked = g.date > today;
+    const cls = ['u21-gift-btn', g.special ? 'special' : '', isOpened ? 'opened' : (isLocked ? 'locked' : '')].filter(Boolean).join(' ');
+    const tag = isOpened ? '已領取 ✓' : (isLocked ? `🔒 ${g.badge || '未到日'}` : (g.badge || '可拆開'));
+    const visual = (isOpened && g.img)
+      ? `<img class="u21-gift-mini" src="${u21AssetUrl(g.img)}" alt="" loading="lazy" decoding="async">`
+      : `<span class="u21-gift-bow">🎁</span>`;
+    return `
+      <button type="button" class="${cls}" onclick="u21TapAdventGift(${i})">
+        ${visual}
+        <span class="u21-gift-date">${g.short}</span>
+        <span class="u21-gift-tag">${tag}</span>
+      </button>`;
+  }).join('');
+}
+function u21OpenAdventArchive() {
+  u21RenderAdventArchiveGrid();
+  document.getElementById('u21AdventArchiveModal')?.classList.add('open');
+}
+function u21CloseAdventArchive() {
+  document.getElementById('u21AdventArchiveModal')?.classList.remove('open');
+}
+
+/* --- Day 21 教會掃 QR 蓋印 ＋ 完賽證明 Template --- */
+function u21GetGradCfg() {
+  return (u21Shared && u21Shared.gradStamp) ? u21Shared.gradStamp : U21_GRAD_CERT_DEFAULT;
+}
+function u21StampHash(code) {
+  const s = 'u21-rcc-2027-stamp:' + String(code || '').trim().toUpperCase();
+  let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ (c + i * 31), 0x85ebca6b) >>> 0;
+  }
+  return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+}
+function u21ExtractStampFromText(raw) {
+  const txt = String(raw || '').trim();
+  if (!txt) return '';
+  if (/^https?:\/\//i.test(txt) || txt.includes('stamp=')) {
+    try {
+      const u = new URL(txt.startsWith('http') ? txt : 'https://x.local/?' + txt.replace(/^\?/, ''));
+      const p = u.searchParams.get('stamp');
+      if (p) return p.trim().toUpperCase();
+    } catch (e) {}
+    const m = txt.match(/[?&]stamp=([^&#\s]+)/i);
+    if (m) return decodeURIComponent(m[1]).trim().toUpperCase();
+  }
+  return txt.toUpperCase();
+}
+function u21VerifyStampCode(raw) {
+  const cfg = u21GetGradCfg();
+  if (!cfg || cfg.enabled === false) return false;
+  const code = u21ExtractStampFromText(raw);
+  if (!code) return false;
+  return u21StampHash(code) === String(cfg.codeHash || '').toLowerCase();
+}
+function u21RenderGradStampCardHtml(compact) {
+  const cfg = u21GetGradCfg();
+  if (!cfg || cfg.enabled === false) return '';
+  const ms = u21GetMissingAssessments();
+  const stamped = !!(state.v6.gradStamp && state.v6.gradStamp.stampedAt);
+  const dtStr = stamped ? new Date(state.v6.gradStamp.stampedAt).toLocaleDateString('zh-HK', { year:'numeric', month:'numeric', day:'numeric' }) : '';
+  if (stamped) {
+    return `
+      <div class="u21-stamp-card" id="u21GradStampCard">
+        <div class="fit-card-head" style="margin-bottom:6px">
+          <div>
+            <div class="fit-card-title">🏆 已蓋上 2027 完賽印章！</div>
+            <div class="fit-card-sub">蓋印日期：${escapeHtml(dtStr)} · 隨時可查看或儲存你的完賽證明</div>
+          </div>
+          <button type="button" class="btn" style="background:linear-gradient(135deg,#f5b335,#ffd675);color:#1a1200;border:0;font-weight:800;white-space:nowrap" onclick="u21OpenGradCert(false)">查看完賽證明 ›</button>
+        </div>
+      </div>`;
+  }
+  if (!ms.isGradWindow) {
+    return compact ? '' : `
+      <div class="u21-stamp-card" id="u21GradStampCard" style="opacity:.92">
+        <div class="fit-card-head" style="margin-bottom:0">
+          <div>
+            <div class="fit-card-title">💮 Day 21 教會現場完賽印章（1/24 解鎖）</div>
+            <div class="fit-card-sub">堅持到 1 月 24 日主日返到教會掃描完成印章 QR，即可蓋印解鎖你的專屬完賽證明！</div>
+          </div>
+        </div>
+      </div>`;
+  }
+  return `
+    <div class="u21-stamp-card" id="u21GradStampCard">
+      <div class="fit-card-head" style="margin-bottom:8px">
+        <div>
+          <div class="fit-card-title">💮 Day 21 完賽印章 · 返教會掃 QR 蓋印</div>
+          <div class="fit-card-sub">無須每日 100% 滿分——掃描教會現場完成印章 QR（或輸入海報 4 位印章碼）即刻領取完賽證明！</div>
+        </div>
+      </div>
+      <button type="button" class="btn" style="width:100%;background:linear-gradient(135deg,#f5b335,#ffd675);color:#1a1200;border:0;font-weight:800" onclick="u21OpenStampModal()">📷 掃描教會完成印章 QR / 輸入印章碼</button>
+    </div>`;
+}
+
+let u21QrStream = null, u21QrScanTimer = 0;
+function u21StopQrCamera() {
+  if (u21QrScanTimer) { cancelAnimationFrame(u21QrScanTimer); clearTimeout(u21QrScanTimer); u21QrScanTimer = 0; }
+  if (u21QrStream) {
+    try { u21QrStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    u21QrStream = null;
+  }
+  const v = document.getElementById('u21StampVideo');
+  if (v) v.srcObject = null;
+  const r = document.getElementById('u21StampReticle');
+  if (r) r.hidden = true;
+}
+function u21OpenStampModal() {
+  const m = document.getElementById('u21StampModal');
+  if (!m) return;
+  const warn = document.getElementById('u21StampAfterWarn');
+  if (warn) warn.style.display = u21GetMissingAssessments().missingAfter ? '' : 'none';
+  const inp = document.getElementById('u21StampCodeInp');
+  if (inp) inp.value = '';
+  const st = document.getElementById('u21StampCamStatus');
+  if (st) { st.style.display = 'flex'; st.innerHTML = '點擊下方「啟動相機掃描」對準教會現場 QR Code<br>或直接輸入海報下方印章碼'; }
+  m.classList.add('open');
+}
+function u21CloseStampModal() {
+  u21StopQrCamera();
+  document.getElementById('u21StampModal')?.classList.remove('open');
+}
+async function u21StartQrCamera() {
+  const st = document.getElementById('u21StampCamStatus');
+  const v = document.getElementById('u21StampVideo');
+  const r = document.getElementById('u21StampReticle');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    if (st) st.innerHTML = '此瀏覽器不支援網頁相機，請直接於下方輸入教會海報 4 位印章碼 ✓';
+    return;
+  }
+  u21StopQrCamera();
+  if (st) st.innerHTML = '正在開啟後置鏡頭…';
+  try {
+    u21QrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    v.srcObject = u21QrStream;
+    await v.play();
+    if (st) st.style.display = 'none';
+    if (r) r.hidden = false;
+    if ('BarcodeDetector' in window) {
+      const det = new BarcodeDetector({ formats: ['qr_code'] });
+      const loop = async () => {
+        if (!u21QrStream) return;
+        try {
+          const codes = await det.detect(v);
+          if (codes && codes.length) {
+            const val = codes[0].rawValue || '';
+            if (u21VerifyStampCode(val)) {
+              u21SubmitStampCode(val, 'qr');
+              return;
+            }
+          }
+        } catch (e) {}
+        u21QrScanTimer = setTimeout(loop, 280);
+      };
+      loop();
+    } else {
+      if (st) {
+        st.style.display = 'flex';
+        st.style.background = 'rgba(9,19,31,.62)';
+        st.innerHTML = '你的手機瀏覽器不支援網頁自動讀碼<br>請直接喺下方輸入海報印章碼（3 秒完成蓋印）';
+      }
+    }
+  } catch (e) {
+    if (st) { st.style.display = 'flex'; st.innerHTML = '未能開啟相機權限，請直接於下方輸入教會海報印章碼 ✓'; }
+  }
+}
+function u21SubmitStampFromInput() {
+  const inp = document.getElementById('u21StampCodeInp');
+  u21SubmitStampCode(inp ? inp.value : '', 'code');
+}
+function u21SubmitStampCode(raw, method) {
+  if (!u21VerifyStampCode(raw)) {
+    showSnack('❌ 印章碼不正確，請再核對教會現場海報');
+    return false;
+  }
+  u21CloseStampModal();
+  const curName = (state.v6.gradStamp && state.v6.gradStamp.displayName)
+    || (state.v6.team && state.v6.team.myName && state.v6.team.myName !== '我' ? state.v6.team.myName : '更新勇士');
+  state.v6.gradStamp = {
+    stampedAt: (state.v6.gradStamp && state.v6.gradStamp.stampedAt) || new Date().toISOString(),
+    method: method || 'code',
+    displayName: curName
+  };
+  saveState();
+  renderAll();
+  u21OpenGradCert(true);
+  return true;
+}
+function u21PlayStampSound() {
+  try {
+    if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+      try { navigator.audioSession.type = 'playback'; } catch (e) {}
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (u21GiftPopCtx && u21GiftPopCtx.state === 'closed') u21GiftPopCtx = null;
+    const ctx = u21GiftPopCtx || (u21GiftPopCtx = new AC());
+    const go = () => {
+      const t0 = ctx.currentTime + 0.02;
+      // 厚實落印「啪！」悶響
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(165, t0); o.frequency.exponentialRampToValueAtTime(48, t0 + 0.14);
+      g.gain.setValueAtTime(0.35, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.16);
+      o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + 0.18);
+      // 榮耀大調和弦
+      [523.25, 659.25, 783.99, 1046.50].forEach((f, idx) => {
+        const osc = ctx.createOscillator(), gn = ctx.createGain();
+        osc.type = idx === 3 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(f, t0 + 0.16 + idx * 0.07);
+        gn.gain.setValueAtTime(0.0001, t0 + 0.16 + idx * 0.07);
+        gn.gain.exponentialRampToValueAtTime(0.09, t0 + 0.19 + idx * 0.07);
+        gn.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.35 + idx * 0.07);
+        osc.connect(gn); gn.connect(ctx.destination);
+        osc.start(t0 + 0.16 + idx * 0.07); osc.stop(t0 + 1.45 + idx * 0.07);
+      });
+    };
+    if (ctx.state !== 'running' && ctx.resume) ctx.resume().then(go).catch(() => {});
+    else go();
+  } catch (e) {}
+}
+function u21BuildGradSummary() {
+  const st = calcStats();
+  const as = u21GetAssessment();
+  const domainAvg = (rec, dom) => {
+    const vals = u21AssessDomainVals(rec, dom);
+    return vals ? (vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+  };
+  const avgAll = (rec) => {
+    if (!rec || !rec.scores) return null;
+    const xs = U21_ASSESS_DOMAINS.map(d => domainAvg(rec, d)).filter(v => v !== null);
+    return xs.length ? (xs.reduce((a, b) => a + b, 0) / xs.length) : null;
+  };
+  const bAvg = avgAll(as.before), aAvg = avgAll(as.after);
+  return { st, bAvg, aAvg, missingAfter: !(as.after && as.after.scores) };
+}
+function u21OpenGradCert(playCeremony) {
+  const modal = document.getElementById('u21GradCertModal');
+  const body = document.getElementById('u21GradCertBody');
+  if (!modal || !body) return;
+  const cfg = u21GetGradCfg();
+  const gs = state.v6.gradStamp || { stampedAt: new Date().toISOString(), displayName: '更新勇士', method: 'code' };
+  const sum = u21BuildGradSummary();
+  const dt = new Date(gs.stampedAt);
+  const dtLabel = `${dt.getFullYear()} 年 ${dt.getMonth() + 1} 月 ${dt.getDate()} 日`;
+  const deltaHtml = (sum.bAvg !== null && sum.aAvg !== null)
+    ? `靈魂體綜合自評：<b>${sum.bAvg.toFixed(1)} ➔ ${sum.aAvg.toFixed(1)}</b>（${sum.aAvg - sum.bAvg >= 0 ? '+' : ''}${(sum.aAvg - sum.bAvg).toFixed(1)}）`
+    : (sum.missingAfter
+      ? `尚未填寫「計劃後問卷」 <button type="button" class="btn" style="min-height:26px;padding:2px 9px;font-size:.72rem;background:rgba(255,214,117,.2);color:#ffd675;border-color:rgba(255,214,117,.4);margin-left:4px" onclick="u21CloseGradCert();u21OpenAssessment('after')">🌟 補填問卷 ›</button>`
+      : `計劃後綜合自評：<b>${sum.aAvg.toFixed(1)} / 10</b>`);
+  const isIosBrowserZero = gs.method === 'url' && sum.st.activeDays === 0
+    && /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window.u21IsStandalone && window.u21IsStandalone());
+  body.innerHTML = `
+    <div style="font-size:.72rem;font-weight:800;color:#7dd3fc;letter-spacing:.08em">基督教復興教會 · 2027 皮袋更新</div>
+    <h2 style="margin:4px 0 6px;font-size:1.22rem;color:#ffd675">${escapeHtml(cfg.badgeTitle)}</h2>
+    <div class="u21-wax-seal ${playCeremony ? 'animate' : ''}">
+      <span style="font-size:.58rem;font-weight:800;letter-spacing:.05em">RCC 2027</span>
+      <span style="font-size:.82rem;font-weight:900">皮袋更新</span>
+      <span style="font-size:.56rem;opacity:.9">完賽印 ✓</span>
+    </div>
+    <div style="font-size:1.12rem;font-weight:800;color:#fff;margin-bottom:2px">
+      ${escapeHtml(gs.displayName || '更新勇士')}
+      <button type="button" onclick="u21EditGradName()" style="border:0;background:transparent;color:#ffd675;font-size:.78rem;cursor:pointer;padding:2px 6px" title="修改證明顯示名稱">✏️</button>
+    </div>
+    <div style="font-size:.78rem;color:#cbd5e1;margin-bottom:8px">Lv.${sum.st.level} ${escapeHtml(sum.st.lvTitle)} · 已操練 ${sum.st.activeDays} / 21 天 · ${dtLabel}</div>
+    <div class="u21-cert-grid">
+      <div class="u21-cert-stat"><b>${sum.st.sprPts}</b><span>靈積分 SPR</span></div>
+      <div class="u21-cert-stat"><b>${sum.st.mndPts}</b><span>魂積分 MND</span></div>
+      <div class="u21-cert-stat"><b>${sum.st.strPts}</b><span>體積分 STR</span></div>
+    </div>
+    <div style="font-size:.78rem;color:#e2e8f0;background:rgba(255,255,255,.07);border-radius:10px;padding:8px 10px;margin:8px 0">${deltaHtml}</div>
+    <p style="font-size:.82rem;color:#fde68a;line-height:1.65;margin:10px 0 8px">${escapeHtml(cfg.blessing)}</p>
+    <p style="font-size:.72rem;color:#94a3b8;line-height:1.5;margin:0 0 12px">${escapeHtml(cfg.footerNote)}</p>
+    ${isIosBrowserZero ? `<div style="font-size:.72rem;color:#fde68a;background:rgba(245,158,11,.16);border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:8px 10px;margin-bottom:10px;text-align:left;line-height:1.5">💡 提示：如你平時從主畫面 App 圖示使用《更新21》，請返回主畫面 App 按「蓋完成印章」輸入海報印章碼，即可連同你 21 天完整紀錄一齊蓋印！</div>` : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn" style="flex:2;background:linear-gradient(135deg,#f5b335,#ffd675);color:#1a1200;border:0;font-weight:800" onclick="u21DownloadGradCertPng()">📤 儲存／分享完賽證明圖</button>
+      <button type="button" class="btn" style="flex:1;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.22)" onclick="u21CloseGradCert()">收起</button>
+    </div>`;
+  modal.classList.add('open');
+  if (playCeremony) {
+    u21PlayStampSound();
+    fireConfetti();
+  }
+}
+function u21CloseGradCert() {
+  document.getElementById('u21GradCertModal')?.classList.remove('open');
+}
+function u21EditGradName() {
+  if (!state.v6.gradStamp) return;
+  const cur = state.v6.gradStamp.displayName || '更新勇士';
+  const next = prompt('輸入完賽證明上顯示的稱呼（例如：陳弟兄）：', cur);
+  if (next && next.trim()) {
+    state.v6.gradStamp.displayName = next.trim().slice(0, 20);
+    saveState();
+    u21OpenGradCert(false);
+  }
+}
+function u21DownloadGradCertPng() {
+  const cfg = u21GetGradCfg();
+  const gs = state.v6.gradStamp || { stampedAt: new Date().toISOString(), displayName: '更新勇士' };
+  const sum = u21BuildGradSummary();
+  const W = 1080, H = 1600;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0b1c30'); bg.addColorStop(0.55, '#143152'); bg.addColorStop(1, '#091524');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(255,214,117,.55)'; ctx.lineWidth = 6;
+  ctx.strokeRect(42, 42, W - 84, H - 84);
+  ctx.strokeStyle = 'rgba(255,214,117,.22)'; ctx.lineWidth = 2;
+  ctx.strokeRect(58, 58, W - 116, H - 116);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#7dd3fc'; ctx.font = '700 28px "Noto Sans TC", sans-serif';
+  ctx.fillText('基督教復興教會 · 2027 皮袋更新．承載新恩', W / 2, 145);
+  ctx.fillStyle = '#ffd675'; ctx.font = '900 58px "Noto Sans TC", sans-serif';
+  ctx.fillText(cfg.badgeTitle, W / 2, 232);
+
+  // 火漆完賽印章
+  ctx.save(); ctx.translate(W / 2, 415); ctx.rotate(-0.14);
+  const sg = ctx.createRadialGradient(-24, -24, 10, 0, 0, 118);
+  sg.addColorStop(0, '#f59e0b'); sg.addColorStop(0.75, '#92400e'); sg.addColorStop(1, '#78350f');
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, 116, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, 102, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#fef3c7'; ctx.font = '800 24px "Noto Sans TC", sans-serif'; ctx.fillText('RCC 2027', 0, -28);
+  ctx.font = '900 42px "Noto Sans TC", sans-serif'; ctx.fillText('皮袋更新', 0, 22);
+  ctx.font = '700 24px "Noto Sans TC", sans-serif'; ctx.fillText('完賽印 ✓', 0, 62);
+  ctx.restore();
+
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 62px "Noto Sans TC", sans-serif';
+  ctx.fillText(gs.displayName || '更新勇士', W / 2, 625);
+  const dt = new Date(gs.stampedAt);
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '600 30px "Noto Sans TC", sans-serif';
+  ctx.fillText(`Lv.${sum.st.level} ${sum.st.lvTitle}  ·  已操練 ${sum.st.activeDays} / 21 天`, W / 2, 688);
+  ctx.fillText(`完賽蓋印日期：${dt.getFullYear()} 年 ${dt.getMonth() + 1} 月 ${dt.getDate()} 日`, W / 2, 738);
+
+  // 靈魂體三格
+  const boxes = [
+    ['靈積分 SPR', String(sum.st.sprPts), '#f59e0b'],
+    ['魂積分 MND', String(sum.st.mndPts), '#10b981'],
+    ['體積分 STR', String(sum.st.strPts), '#3ea0f2']
+  ];
+  boxes.forEach(([lbl, val, col], idx) => {
+    const bx = 96 + idx * 304, by = 805;
+    ctx.fillStyle = 'rgba(255,255,255,.08)';
+    ctx.beginPath(); ctx.roundRect(bx, by, 280, 175, 24); ctx.fill();
+    ctx.fillStyle = col; ctx.font = '900 62px "Noto Sans TC", sans-serif'; ctx.fillText(val, bx + 140, by + 95);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '600 26px "Noto Sans TC", sans-serif'; ctx.fillText(lbl, bx + 140, by + 145);
+  });
+
+  if (sum.bAvg !== null && sum.aAvg !== null) {
+    ctx.fillStyle = 'rgba(255,214,117,.14)';
+    ctx.beginPath(); ctx.roundRect(96, 1020, W - 192, 96, 20); ctx.fill();
+    ctx.fillStyle = '#fde68a'; ctx.font = '700 32px "Noto Sans TC", sans-serif';
+    const dlt = sum.aAvg - sum.bAvg;
+    ctx.fillText(`靈・魂・體前後自評：${sum.bAvg.toFixed(1)} ➔ ${sum.aAvg.toFixed(1)}（${dlt >= 0 ? '+' : ''}${dlt.toFixed(1)}）`, W / 2, 1080);
+  }
+
+  // 自動換行繪製祝福語
+  ctx.fillStyle = '#fef3c7'; ctx.font = '600 34px "Noto Sans TC", sans-serif';
+  const wrapText = (txt, yStart, maxW, lh) => {
+    let line = '', y = yStart;
+    for (const ch of String(txt || '')) {
+      if (ctx.measureText(line + ch).width > maxW) { ctx.fillText(line, W / 2, y); line = ch; y += lh; }
+      else line += ch;
+    }
+    if (line) ctx.fillText(line, W / 2, y);
+  };
+  wrapText(cfg.blessing, 1210, W - 180, 56);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '500 26px "Noto Sans TC", sans-serif';
+  ctx.fillText('「忘記背後，努力面前的，向著標竿直跑！」腓立比書 3:13-14', W / 2, 1490);
+
+  const dataUrl = cv.toDataURL('image/png');
+  const fallback = () => {
+    const a = document.createElement('a'); a.href = dataUrl; a.download = '2027更新21-完賽證明.png'; a.click();
+    showSnack('✓ 已下載完賽證明圖！');
+  };
+  if (navigator.share && navigator.canShare && typeof File === 'function') {
+    try {
+      const bin = atob(dataUrl.split(',')[1]);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const file = new File([bytes], 'update21-certificate.png', { type: 'image/png' });
+      if (navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: cfg.badgeTitle, text: '我已完成 2027 更新21 靈魂體全人重塑旅程！' })
+          .then(() => showSnack('✓ 已開啟分享表，可揀「儲存影像」放入相簿！'))
+          .catch(err => { if (!err || err.name !== 'AbortError') fallback(); });
+        return;
+      }
+    } catch (e) {}
+  }
+  fallback();
+}
+function u21InitGradStampFromUrl() {
+  try {
+    const u = new URL(window.location.href);
+    const stamp = u.searchParams.get('stamp');
+    if (!stamp) return;
+    if (u21VerifyStampCode(stamp)) {
+      u.searchParams.delete('stamp');
+      try { history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+      u21CloseGate();
+      setTimeout(() => u21SubmitStampCode(stamp, 'url'), 320);
+    }
+  } catch (e) {}
+}
+
 function u21InitGate() {
   if (u21GateBypass()) return;
   if (Date.now() >= u21GateTarget().getTime()) { u21CloseGate(); return; }
@@ -8009,6 +8690,7 @@ u21LoadShared();
 /* 直播連結已鎖死為教會固定入口，不再有任何雲端同步請求。 */
 /* 2027 開營倒數：officialStartDate 之前只顯示倒數頁，到 00:00 自動解鎖 */
 u21InitGate();
+u21InitGradStampFromUrl();
 /* 全域畫面縮放：還原已儲存縮放比例並綁定鍵盤快捷鍵 */
 u21InitZoom();
 u21InitSvFont();
