@@ -8214,8 +8214,8 @@ function u21RenderLateJoinBannerHtml() {
   const needSignup = signupOpen && !state.v6.signedUp;
   if (!st.missingBefore && !needSignup) return '';
   const lateNote = st.assignedDay > 1
-    ? `歡迎今日加入！直接由今日 Day ${st.assignedDay} 跟全教會一齊起跑，前面 Day 1–${st.assignedDay - 1} 隨時可回看補課，1/24 主日照樣可返教會蓋印領完賽證明！`
-    : '歡迎正式開營！先完成以下兩步起跑準備，即可建立靈魂體前後雷達起點並解鎖全部 15 份開營前小禮物：';
+    ? `歡迎今日加入！直接由今日 Day ${st.assignedDay} 跟全教會一齊起跑，前面 Day 1–${st.assignedDay - 1} 隨時可回看補課。建議先閱讀使用指南並完成計劃前問卷，1/24 主日照樣可返教會蓋印領完賽證明！`
+    : '歡迎正式開營！建議先閱讀使用指南並完成計劃前問卷，建立靈魂體前後雷達起點，並隨時回味開營前 15 份小禮物：';
   return `
     <div class="u21-late-card" id="u21LateJoinCard">
       <div class="u21-late-head">
@@ -8227,6 +8227,7 @@ function u21RenderLateJoinBannerHtml() {
         ${needSignup ? `<button type="button" class="btn btn-blue" onclick="u21OpenSignupForm()">📝 立即補交報名表</button>
           <button type="button" class="btn" onclick="u21MarkSignedUp()">我已報名 ✓</button>` : ''}
         ${st.missingBefore ? `<button type="button" class="btn btn-blue" onclick="u21OpenAssessment('before')">📊 填寫計劃前問卷（2 分鐘）</button>` : `<span style="font-size:.76rem;font-weight:700;color:var(--fit-green);align-self:center">✓ 已填計劃前問卷</span>`}
+        <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center" href="assets/guide.html?sharecode=W6AZEGXQPG">📖 使用指南（圖解步驟）</a>
         <button type="button" class="btn" onclick="u21OpenAdventArchive()">🎁 回味開營前 15 份小禮物</button>
       </div>
     </div>`;
