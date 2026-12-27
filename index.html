@@ -5248,7 +5248,7 @@ function renderHome() {
   let heroBelowHtml = '';
 
   if (homeMode === 'A') {
-    /* ===== 首頁次序：[新手起跑卡 / Day 21 補填提示] → ① 每日圖卡 → ② 今日五件事 → [播放槽] → ③ 每日兩大主力 → ④ 靈魂體三環 → ⑤ 本週每日三環 → ⑥ 屬靈二人行 → [Day 21 完賽印章] ===== */
+    /* ===== 首頁次序：[新手起跑卡 / Day 21 補填提示] → ① 每日圖卡 → ② 今日五件事 → [播放槽] → ③ 每日兩大主力 → ④ 靈魂體三環 → ⑤ 本週每日三環 → ⑥ 屬靈二人行 ===== */
     const topNoticesHtml = u21RenderLateJoinBannerHtml()
       + u21RenderAfterRemindHtml();
     topHeroHtml = topNoticesHtml + dayCardsTopHtml + fiveThingsEntryHtml;
@@ -5405,8 +5405,7 @@ function renderHome() {
   }
 
   document.getElementById('viewHomeTop').innerHTML = topHeroHtml;
-  const bottomGradHtml = d.day === 21 ? u21RenderGradStampCardHtml(true) : '';
-  document.getElementById('viewHome').innerHTML = u21DayCardsHtml(d) + heroBelowHtml + sharedLowerCards + bottomGradHtml;
+  document.getElementById('viewHome').innerHTML = u21DayCardsHtml(d) + heroBelowHtml + sharedLowerCards;
 }
 
 /* ================= FIVE STEPS INTERACTIVE & WHATSAPP BRIDGE HELPERS ================= */
