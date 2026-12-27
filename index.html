@@ -1918,6 +1918,9 @@
     filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .55)) drop-shadow(0 0 18px rgba(255, 198, 88, .26));
     user-select: none; -webkit-user-drag: none;
   }
+  .yv-coach-sticker-src {
+    position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;
+  }
   .yv-coach-sticker-wrap.popped .yv-coach-sticker-img {
     /* 動態 WebP 公仔本身已有流暢動作，停用額外上下浮動避免雙重晃動 */
     animation: none;
@@ -5731,19 +5734,19 @@ function u21SyncStoryLingting() {
   if (m) m.classList.toggle('active', u21AudioLang === 'M');
 }
 
-/* ================= 教練「同行」動態打氣公仔貼圖（Slide 6 得著激勵 5/5）================= */
+/* ================= 教練「同行」動態打氣公仔貼圖（Slide 6 得著激勵 5/5，靜態精靈圖 + Canvas 驅動，無懼 iOS 停播動態圖）================= */
 const U21_COACH_STICKERS = [
-  { id: 1, img: 'assets/stickers/coach-01.webp?v=anim2', alt: '皮袋更新・承載新恩' },
-  { id: 2, img: 'assets/stickers/coach-02.webp?v=anim2', alt: '撐住！成果係屬於你！' },
-  { id: 3, img: 'assets/stickers/coach-03.webp?v=anim2', alt: '靠着那加給我力量的，凡事都能做' },
-  { id: 4, img: 'assets/stickers/coach-04.webp?v=anim2', alt: '練到才是屬於你的' },
-  { id: 5, img: 'assets/stickers/coach-05.webp?v=anim2', alt: '教練揮舞彩球：為你打氣！' },
-  { id: 6, img: 'assets/stickers/coach-06.webp?v=anim2', alt: '你真棒！' },
-  { id: 7, img: 'assets/stickers/coach-07.webp?v=anim2', alt: '唔好停！遲啲就見到變化！' },
-  { id: 8, img: 'assets/stickers/coach-08.webp?v=anim2', alt: '堅持到底，實有嘢睇！' },
-  { id: 9, img: 'assets/stickers/coach-09.webp?v=anim2', alt: '每一下都唔會白做，繼續堅持' },
-  { id: 10, img: 'assets/stickers/coach-10.webp?v=anim2', alt: '動起來的你已經好叻！' },
-  { id: 11, img: 'assets/stickers/coach-11.webp?v=anim2', alt: '唔好同別人比！贏過昨日嘅自己' }
+  { id: 1, img: 'assets/stickers/coach-01.webp?v=sprite1', alt: '皮袋更新・承載新恩' },
+  { id: 2, img: 'assets/stickers/coach-02.webp?v=sprite1', alt: '撐住！成果係屬於你！' },
+  { id: 3, img: 'assets/stickers/coach-03.webp?v=sprite1', alt: '靠着那加給我力量的，凡事都能做' },
+  { id: 4, img: 'assets/stickers/coach-04.webp?v=sprite1', alt: '練到才是屬於你的' },
+  { id: 5, img: 'assets/stickers/coach-05.webp?v=sprite1', alt: '教練揮舞彩球：為你打氣！' },
+  { id: 6, img: 'assets/stickers/coach-06.webp?v=sprite1', alt: '你真棒！' },
+  { id: 7, img: 'assets/stickers/coach-07.webp?v=sprite1', alt: '唔好停！遲啲就見到變化！' },
+  { id: 8, img: 'assets/stickers/coach-08.webp?v=sprite1', alt: '堅持到底，實有嘢睇！' },
+  { id: 9, img: 'assets/stickers/coach-09.webp?v=sprite1', alt: '每一下都唔會白做，繼續堅持' },
+  { id: 10, img: 'assets/stickers/coach-10.webp?v=sprite1', alt: '動起來的你已經好叻！' },
+  { id: 11, img: 'assets/stickers/coach-11.webp?v=sprite1', alt: '唔好同別人比！贏過昨日嘅自己' }
 ];
 const U21_COACH_STICKER_BY_DAY = {
   1: 1, 2: 4, 3: 5, 4: 10, 5: 6, 6: 2, 7: 3,
@@ -5770,6 +5773,7 @@ function u21PopCoachSticker(forceReplay) {
     void wrap.offsetWidth;
   }
   wrap.classList.add('popped');
+  u21StartCoachSpriteLoop(!!forceReplay);
 }
 function u21ShuffleCoachSticker() {
   const wrap = document.getElementById('yvCoachStickerWrap');
@@ -5784,6 +5788,48 @@ function u21ShuffleCoachSticker() {
   wrap.setAttribute('aria-label', next.alt + '（點一下換一張打氣貼圖）');
   u21PopCoachSticker(true);
   playTone('exp');
+}
+const U21_COACH_SPRITE_COLS = 10;
+const U21_COACH_SPRITE_ROWS = 5;
+const U21_COACH_SPRITE_FRAMES = 50;
+const U21_COACH_SPRITE_MS = 100;
+let u21CoachSpriteRaf = 0;
+let u21CoachSpriteStart = 0;
+function u21DrawCoachSpriteFrame(frameIdx) {
+  const canvas = document.getElementById('yvCoachStickerCanvas');
+  const img = document.getElementById('yvCoachStickerImg');
+  if (!canvas || !img || !img.complete || !img.naturalWidth) return false;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return false;
+  const fw = img.naturalWidth / U21_COACH_SPRITE_COLS;
+  const fh = img.naturalHeight / U21_COACH_SPRITE_ROWS;
+  const f = ((frameIdx % U21_COACH_SPRITE_FRAMES) + U21_COACH_SPRITE_FRAMES) % U21_COACH_SPRITE_FRAMES;
+  const col = f % U21_COACH_SPRITE_COLS;
+  const row = Math.floor(f / U21_COACH_SPRITE_COLS);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, col * fw, row * fh, fw, fh, 0, 0, canvas.width, canvas.height);
+  return true;
+}
+function u21StopCoachSpriteLoop() {
+  if (u21CoachSpriteRaf) {
+    cancelAnimationFrame(u21CoachSpriteRaf);
+    u21CoachSpriteRaf = 0;
+  }
+}
+function u21StartCoachSpriteLoop(reset) {
+  u21StopCoachSpriteLoop();
+  if (reset || !u21CoachSpriteStart) u21CoachSpriteStart = performance.now();
+  let lastFrame = -1;
+  function tick(now) {
+    const wrap = document.getElementById('yvCoachStickerWrap');
+    if (!wrap || !wrap.isConnected) { u21CoachSpriteRaf = 0; return; }
+    const f = Math.floor((now - u21CoachSpriteStart) / U21_COACH_SPRITE_MS) % U21_COACH_SPRITE_FRAMES;
+    if (f !== lastFrame) {
+      if (u21DrawCoachSpriteFrame(f)) lastFrame = f;
+    }
+    u21CoachSpriteRaf = requestAnimationFrame(tick);
+  }
+  u21CoachSpriteRaf = requestAnimationFrame(tick);
 }
 
 function u21RenderStory(initialSlide = 0) {
@@ -5947,7 +5993,8 @@ function u21RenderStory(initialSlide = 0) {
             <span>⊕</span><span id="yvSaveImgLbl">分享／儲存金句圖卡</span>
           </button>
           <button type="button" class="yv-coach-sticker-wrap" id="yvCoachStickerWrap" data-sticker-id="${coachSticker.id}" onclick="u21ShuffleCoachSticker()" aria-label="${escapeAttr(coachSticker.alt)}（點一下換一張打氣貼圖）" title="點一下換一張教練打氣貼圖">
-            <img class="yv-coach-sticker-img" id="yvCoachStickerImg" src="${escapeAttr(u21AssetUrl(coachSticker.img))}" alt="${escapeAttr(coachSticker.alt)}" decoding="async">
+            <canvas class="yv-coach-sticker-img" id="yvCoachStickerCanvas" width="200" height="200" aria-hidden="true"></canvas>
+            <img class="yv-coach-sticker-src" id="yvCoachStickerImg" src="${escapeAttr(u21AssetUrl(coachSticker.img))}" alt="${escapeAttr(coachSticker.alt)}" decoding="async" onload="u21DrawCoachSpriteFrame(0)">
           </button>
         </div>
       </div>
@@ -6052,6 +6099,7 @@ function u21OpenStory(slideIdx = 0) {
         if (w && !w.classList.contains('popped')) u21PopCoachSticker(false);
       } else if (idx !== 6 && ent.intersectionRatio >= 0.55) {
         if (u21CoachPopTimer) { clearTimeout(u21CoachPopTimer); u21CoachPopTimer = null; }
+        u21StopCoachSpriteLoop();
         const w = document.getElementById('yvCoachStickerWrap');
         if (w && u21StorySlide !== 6) w.classList.remove('popped');
       }
@@ -6067,6 +6115,7 @@ function u21CloseStory() {
   u21StoryOpen = false;
   document.body.style.overflow = '';
   if (u21CoachPopTimer) { clearTimeout(u21CoachPopTimer); u21CoachPopTimer = null; }
+  u21StopCoachSpriteLoop();
   if (u21StoryObserver) { u21StoryObserver.disconnect(); u21StoryObserver = null; }
   if (currentTab === 'journal') currentTab = 'home';
   ['home','journal','circle','profile'].forEach(k => {
