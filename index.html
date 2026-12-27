@@ -8208,8 +8208,14 @@ function u21GetMissingAssessments() {
   try { simDay = Number(new URLSearchParams(location.search).get('simDay') || 0); } catch (e) {}
   const isCampStarted = simDay >= 1 || Date.now() >= u21GateTarget().getTime();
   const assignedDay = getAssignedDay();
-  const isGradWindow = simDay >= 21 || assignedDay >= 21 || u21IsStaffPreview();
-  return { missingBefore, missingAfter, isCampStarted, isGradWindow, assignedDay };
+  const viewingDay21 = typeof state !== 'undefined' && state && Number(state.currentDay) === 21;
+  const isGradWindow = simDay > 0
+    ? simDay >= 21
+    : (assignedDay >= 21 || (u21IsStaffPreview() && viewingDay21));
+  const day21Closed = typeof isDayFull === 'function' ? !!isDayFull(21) : false;
+  const isStamped = !!(typeof state !== 'undefined' && state && state.v6 && state.v6.gradStamp && state.v6.gradStamp.stampedAt);
+  const shouldRemindAfter = missingAfter && isGradWindow && (day21Closed || isStamped);
+  return { missingBefore, missingAfter, isCampStarted, isGradWindow, day21Closed, isStamped, shouldRemindAfter, assignedDay };
 }
 function u21RenderLateJoinBannerHtml() {
   const st = u21GetMissingAssessments();
@@ -8237,11 +8243,14 @@ function u21RenderLateJoinBannerHtml() {
 }
 function u21RenderAfterRemindHtml() {
   const st = u21GetMissingAssessments();
-  if (!st.isGradWindow || !st.missingAfter) return '';
+  if (!st.shouldRemindAfter) return '';
+  const heading = st.day21Closed
+    ? '🌟 恭喜完成 Day 21 三環！尚欠「計劃後自我評估」'
+    : '🌟 系統偵測到你尚未填寫「計劃後自我評估」';
   return `
     <div class="u21-after-remind" id="u21AfterRemindBar">
       <div style="flex:1;min-width:180px;font-size:.79rem;line-height:1.5">
-        <b>🌟 系統偵測到你尚未填寫「計劃後自我評估」</b><br>
+        <b>${heading}</b><br>
         花 2 分鐘完成後，你的 21 天完賽證明與雷達圖就會自動顯示前後成長對比！
       </div>
       <button type="button" class="btn btn-blue" style="white-space:nowrap" onclick="u21OpenAssessment('after')">立即填寫 ›</button>
