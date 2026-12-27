@@ -5248,10 +5248,9 @@ function renderHome() {
   let heroBelowHtml = '';
 
   if (homeMode === 'A') {
-    /* ===== 首頁次序：[新手起跑卡 / Day 21 提醒與完賽印章] → ① 每日圖卡 → ② 今日五件事 → [播放槽] → ③ 每日兩大主力 → ④ 靈魂體三環 → ⑤ 本週每日三環 → ⑥ 屬靈二人行 ===== */
+    /* ===== 首頁次序：[新手起跑卡 / Day 21 補填提示] → ① 每日圖卡 → ② 今日五件事 → [播放槽] → ③ 每日兩大主力 → ④ 靈魂體三環 → ⑤ 本週每日三環 → ⑥ 屬靈二人行 → [Day 21 完賽印章] ===== */
     const topNoticesHtml = u21RenderLateJoinBannerHtml()
-      + u21RenderAfterRemindHtml()
-      + (d.day === 21 ? u21RenderGradStampCardHtml(true) : '');
+      + u21RenderAfterRemindHtml();
     topHeroHtml = topNoticesHtml + dayCardsTopHtml + fiveThingsEntryHtml;
 
     /* ↓↓ 播放視窗／mp3 播放器就插喺呢個位（② 今日五件事下面、③ 每日兩大主力上面）↓↓ */
@@ -5406,7 +5405,8 @@ function renderHome() {
   }
 
   document.getElementById('viewHomeTop').innerHTML = topHeroHtml;
-  document.getElementById('viewHome').innerHTML = u21DayCardsHtml(d) + heroBelowHtml + sharedLowerCards;
+  const bottomGradHtml = d.day === 21 ? u21RenderGradStampCardHtml(true) : '';
+  document.getElementById('viewHome').innerHTML = u21DayCardsHtml(d) + heroBelowHtml + sharedLowerCards + bottomGradHtml;
 }
 
 /* ================= FIVE STEPS INTERACTIVE & WHATSAPP BRIDGE HELPERS ================= */
@@ -7466,8 +7466,6 @@ function renderProfile() {
       </div>
     </div>
 
-    ${u21RenderGradStampCardHtml(false)}
-
     ${u21RenderFootprintCardHtml()}
 
     <div class="fit-card" id="u21AdventArchiveProfileCard">
@@ -7492,7 +7490,9 @@ function renderProfile() {
         </div>`).join('')}
     </div>
 
-    ${u21RenderAssessmentCardHtml()}`;
+    ${u21RenderAssessmentCardHtml()}
+
+    ${u21RenderGradStampCardHtml(false)}`;
 }
 
 /* ================= MICRO TOOLS & SCRATCH ================= */
