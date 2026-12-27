@@ -8854,13 +8854,35 @@ window.u21IsStandalone = function () {
     }
   }
   function closeGuide() { if (guide) guide.classList.remove('open'); }
-  btn.addEventListener('click', function () {
+  function triggerNativeOrGuide() {
     if (deferred) {
-      deferred.prompt();
-      deferred.userChoice.then(function () { bar.hidden = true; deferred = null; });
-    } else {
-      openGuide();
+      var ev = deferred;
+      deferred = null;
+      ev.prompt();
+      if (ev.userChoice && typeof ev.userChoice.then === 'function') {
+        ev.userChoice.then(function (choice) {
+          bar.hidden = true;
+          if (choice && choice.outcome === 'accepted' && typeof showSnack === 'function') {
+            showSnack('✓ 正在安裝《更新21》到主畫面…');
+          }
+        }).catch(function () { bar.hidden = true; });
+      } else {
+        bar.hidden = true;
+      }
+      return true;
     }
+    openGuide();
+    return false;
+  }
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    bar.hidden = true;
+    document.querySelectorAll('.u21-install-entry').forEach(function (el) { el.hidden = true; });
+    var aboutEntry = document.getElementById('u21AboutInstallEntry');
+    if (aboutEntry) aboutEntry.hidden = true;
+  });
+  btn.addEventListener('click', function () {
+    triggerNativeOrGuide();
   });
   document.getElementById('u21PwaGuideOk').addEventListener('click', closeGuide);
   document.getElementById('u21PwaGuideNo').addEventListener('click', function () {
@@ -8873,12 +8895,14 @@ window.u21IsStandalone = function () {
     bar.hidden = true; dismissed = true;
     try { localStorage.setItem('u21_pwa_install_dismissed', '1'); } catch (e) {}
   });
-  /* 取消／關閉後仍可隨時找回：由「關於更新21」對話框嘅「加入主畫面」掣呼叫 */
+  /* 取消／關閉後仍可隨時找回：由「關於更新21」對話框或倒數頁頂部嘅「加入主畫面」掣呼叫；
+     Android 支援原生安裝提示時直接彈出系統一鍵安裝，其餘環境顯示圖解指引 */
   window.u21ReopenPwaInstall = function () {
     if (standalone) return; /* 已裝 web app 唔再彈安裝引導 */
     if (typeof closeModal === 'function') closeModal('infoModal');
     dismissed = false;
     try { localStorage.removeItem('u21_pwa_install_dismissed'); } catch (e) {}
+    if (deferred) { triggerNativeOrGuide(); return; }
     bar.hidden = false;
     openGuide();
   };
