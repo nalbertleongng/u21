@@ -8783,11 +8783,17 @@ window.u21ApplyUpdate = function () {
     setTimeout(finish, 1200); /* 新 SW 已自動 skipWaiting 時嘅兜底重載 */
   }).catch(function () { finish(); });
 };
-/* 已安裝為 web app（PWA standalone／iOS 加到主畫面）時，所有安裝入口都唔需要顯示 */
+/* 已安裝為 web app（PWA standalone／minimal-ui／iOS 加到主畫面）時，所有安裝入口都唔需要顯示 */
 window.u21IsStandalone = function () {
   try {
-    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    if (window.matchMedia && (
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: minimal-ui)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches ||
+      window.matchMedia('(display-mode: window-controls-overlay)').matches
+    )) return true;
     if (window.navigator.standalone === true) return true; /* iOS Safari */
+    if (document.referrer && document.referrer.indexOf('android-app://') === 0) return true;
   } catch (e) {}
   return false;
 };
@@ -8804,9 +8810,22 @@ window.u21IsStandalone = function () {
   function canShow() { return !dismissed && !standalone; }
   if (standalone) {
     bar.hidden = true;
+    dismissed = true;
+    try { localStorage.setItem('u21_pwa_install_dismissed', '1'); } catch (e) {}
     document.querySelectorAll('.u21-install-entry').forEach(function (el) { el.hidden = true; });
     var aboutEntry = document.getElementById('u21AboutInstallEntry');
     if (aboutEntry) aboutEntry.hidden = true;
+  }
+  if (navigator.getInstalledRelatedApps) {
+    try {
+      navigator.getInstalledRelatedApps().then(function (apps) {
+        if (apps && apps.length > 0) {
+          dismissed = true;
+          bar.hidden = true;
+          try { localStorage.setItem('u21_pwa_install_dismissed', '1'); } catch (e) {}
+        }
+      }).catch(function () {});
+    } catch (e) {}
   }
   function show() { if (canShow()) bar.hidden = false; }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; show(); });
@@ -8854,6 +8873,15 @@ window.u21IsStandalone = function () {
     }
   }
   function closeGuide() { if (guide) guide.classList.remove('open'); }
+  function markInstalled() {
+    deferred = null;
+    dismissed = true;
+    bar.hidden = true;
+    try { localStorage.setItem('u21_pwa_install_dismissed', '1'); } catch (e) {}
+    document.querySelectorAll('.u21-install-entry').forEach(function (el) { el.hidden = true; });
+    var aboutEntry = document.getElementById('u21AboutInstallEntry');
+    if (aboutEntry) aboutEntry.hidden = true;
+  }
   function triggerNativeOrGuide() {
     if (deferred) {
       var ev = deferred;
@@ -8862,8 +8890,9 @@ window.u21IsStandalone = function () {
       if (ev.userChoice && typeof ev.userChoice.then === 'function') {
         ev.userChoice.then(function (choice) {
           bar.hidden = true;
-          if (choice && choice.outcome === 'accepted' && typeof showSnack === 'function') {
-            showSnack('✓ 正在安裝《更新21》到主畫面…');
+          if (choice && choice.outcome === 'accepted') {
+            markInstalled();
+            if (typeof showSnack === 'function') showSnack('✓ 正在安裝《更新21》到主畫面…');
           }
         }).catch(function () { bar.hidden = true; });
       } else {
@@ -8874,13 +8903,7 @@ window.u21IsStandalone = function () {
     openGuide();
     return false;
   }
-  window.addEventListener('appinstalled', function () {
-    deferred = null;
-    bar.hidden = true;
-    document.querySelectorAll('.u21-install-entry').forEach(function (el) { el.hidden = true; });
-    var aboutEntry = document.getElementById('u21AboutInstallEntry');
-    if (aboutEntry) aboutEntry.hidden = true;
-  });
+  window.addEventListener('appinstalled', markInstalled);
   btn.addEventListener('click', function () {
     triggerNativeOrGuide();
   });
