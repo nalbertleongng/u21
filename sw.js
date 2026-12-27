@@ -10,7 +10,7 @@
    跨域（123health mp3 / Google Fonts / YouTube / FB）一律不攔截。
    注意：sharecode 寫死兩處（本檔 SHARE 常數 + manifest.webmanifest），將來換碼要同步改。 */
 const SHARE = 'W6AZEGXQPG';
-const CACHE = 'u21-v93-20261228';
+const CACHE = 'u21-v94-20261228';
 const BASE = self.location.href;
 const BASE_DIR = new URL('./', BASE).pathname;
 
@@ -35,7 +35,7 @@ const SHELL = [
   './assets/gifts/gift-06-bonus.webp?sharecode=' + SHARE,
   './assets/gifts/gift-13-bonus.webp?sharecode=' + SHARE,
   /* Day 1 動態教練打氣貼圖預快取；其餘 10 張動態貼圖（每張 ~400KB）隨需快取，避免拖慢 SW 安裝 */
-  './assets/stickers/coach-01.webp?v=sprite1&sharecode=' + SHARE
+  './assets/stickers/coach-01.webp?v=sprite2&sharecode=' + SHARE
 ].map(abs);
 
 const NAV_KEY = abs('./index.html?sharecode=' + SHARE);
