@@ -1,0 +1,8 @@
+.git
+.git/**
+.github
+.github/**
+.nojekyll
+wrangler.jsonc
+wrangler.toml
+README.md
