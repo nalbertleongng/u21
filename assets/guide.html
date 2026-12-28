@@ -1328,7 +1328,7 @@
           <ul class="egg-list">
             <li>
               <span class="egg-dot" style="background:var(--amber)"></span>
-              <span><b>第 5 步金色盲盒</b>：刮開後綻放彩色紙碎並彈出 13 款教練打氣公仔，點擊公仔更可隨機切換款式。</span>
+              <span><b>第 5 步金色盲盒</b>：刮開後綻放彩色紙碎並彈出 11 款動態教練打氣公仔，點擊公仔更可隨機切換款式。</span>
             </li>
             <li>
               <span class="egg-dot" style="background:var(--blue)"></span>
@@ -1348,9 +1348,10 @@
         <div class="coach-peek-box">
           <div class="coach-peek-copy">
             <b>教練「同行」打氣公仔</b>
-            點擊右側公仔即可預覽隨機打氣貼圖！每日於第 5 步刮開金色盲盒，皆有專屬打氣公仔陪伴完成 21 天旅程。
+            點擊右側公仔即可預覽隨機動態打氣貼圖！每日於第 5 步刮開金色盲盒，皆有專屬打氣公仔陪伴完成 21 天旅程。
           </div>
-          <img class="coach-peek-img" id="guideCoachImg" src="stickers/coach-03.webp?sharecode=W6AZEGXQPG" alt="更新21 教練打氣公仔：皮袋更新・承載新恩" title="點擊切換教練打氣公仔">
+          <canvas class="coach-peek-img" id="guideCoachCanvas" width="200" height="200" role="button" tabindex="0" aria-label="點擊切換教練打氣公仔" title="點擊切換教練打氣公仔"></canvas>
+          <img id="guideCoachImg" src="stickers/coach-01.webp?v=sprite2&amp;sharecode=W6AZEGXQPG" alt="更新21 教練打氣公仔：皮袋更新・承載新恩" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
         </div>
       </aside>
     </section>
@@ -1358,8 +1359,8 @@
     <!-- BOTTOM TAKEAWAY -->
     <div class="bottom-ribbon">
       每日全人更新秘訣：
-      <span class="u-blue">收聽靈聽</span>、
-      <span class="u-green">參與八點半</span>、
+      <span class="u-blue">收聽「天天靈聽」</span>、
+      <span class="u-green">參與「八點半」</span>、
       <span class="u-amber">完成三環</span>、
       <span class="u-coral">小組同行打氣</span>！
     </div>
@@ -1422,7 +1423,7 @@
       points: [
         '依序閱讀今日經文與《天天靈聽》文字版，在安靜中領受神的話語。',
         '選取貼合當下狀態的心聲反思，並勾選今日靈・魂・體實踐行動。',
-        '滑至第 5 步刮開金色盲盒領取專屬金句圖卡，綻放彩色紙碎並彈出 13 款教練打氣公仔（點擊公仔更可隨機切換款式）。'
+        '滑至第 5 步刮開金色盲盒領取專屬金句圖卡，綻放彩色紙碎並彈出 11 款動態教練打氣公仔（點擊公仔更可隨機切換款式）。'
       ]
     },
     2: {
@@ -1632,16 +1633,41 @@
   requestAnimationFrame(drawArrows);
   setTimeout(drawArrows, 250);
 
-  // Tap coach sticker preview to cycle through all 13 cheering stickers
+  // Animate 10x5 sprite sheet on canvas & tap to cycle through all 11 cheering stickers
+  const coachCanvas = document.getElementById('guideCoachCanvas');
   const coachImg = document.getElementById('guideCoachImg');
-  let curSticker = 3;
-  if (coachImg) {
-    coachImg.addEventListener('click', () => {
+  let curSticker = 1;
+  if (coachCanvas && coachImg) {
+    const ctx = coachCanvas.getContext('2d');
+    const COLS = 10, ROWS = 5, FRAMES = 50, MS = 100;
+    let startTs = performance.now(), lastF = -1;
+    function drawFrame(f) {
+      if (!ctx || !coachImg.complete || !coachImg.naturalWidth) return false;
+      const fw = coachImg.naturalWidth / COLS;
+      const fh = coachImg.naturalHeight / ROWS;
+      const col = f % COLS, row = Math.floor(f / COLS);
+      ctx.clearRect(0, 0, coachCanvas.width, coachCanvas.height);
+      ctx.drawImage(coachImg, col * fw, row * fh, fw, fh, 0, 0, coachCanvas.width, coachCanvas.height);
+      return true;
+    }
+    coachImg.addEventListener('load', () => { startTs = performance.now(); lastF = -1; drawFrame(0); });
+    if (coachImg.complete && coachImg.naturalWidth) drawFrame(0);
+    function tick(now) {
+      const f = Math.floor((now - startTs) / MS) % FRAMES;
+      if (f !== lastF && drawFrame(f)) lastF = f;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    function shuffleGuideSticker() {
       let next = curSticker;
-      while (next === curSticker) next = 1 + Math.floor(Math.random() * 13);
+      while (next === curSticker) next = 1 + Math.floor(Math.random() * 11);
       curSticker = next;
       const pad = String(next).padStart(2, '0');
-      coachImg.src = `stickers/coach-${pad}.webp?sharecode=${encodeURIComponent(sc)}`;
+      coachImg.src = `stickers/coach-${pad}.webp?v=sprite2&sharecode=${encodeURIComponent(sc)}`;
+    }
+    coachCanvas.addEventListener('click', shuffleGuideSticker);
+    coachCanvas.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shuffleGuideSticker(); }
     });
   }
 })();
