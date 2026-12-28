@@ -10,7 +10,7 @@
    跨域（123health mp3 / Google Fonts / YouTube / FB）一律不攔截。
    注意：sharecode 寫死兩處（本檔 SHARE 常數 + manifest.webmanifest），將來換碼要同步改。 */
 const SHARE = 'W6AZEGXQPG';
-const CACHE = 'u21-v97-20261228';
+const CACHE = 'u21-v98-20261228';
 const BASE = self.location.href;
 const BASE_DIR = new URL('./', BASE).pathname;
 
@@ -81,6 +81,16 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+/* Cloudflare Workers Assets 會將 /index.html 307 重導至 /；Safari/Chrome SW 禁止直接回傳 redirected Response 給 navigate，須去殼 */
+function cleanNavResponse(res) {
+  if (!res || !res.redirected) return res;
+  return res.blob().then((body) => new Response(body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers: res.headers
+  }));
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -93,9 +103,8 @@ self.addEventListener('fetch', (e) => {
   const isNav = req.mode === 'navigate' && isIndexPath;
   const isDaily = reqPath.replace(/\/$/, '') === new URL(DAILY_KEY).pathname.replace(/\/$/, '');
 
-  /* 非首頁 HTML（如測試頁或文件頁）直接走網絡，唔覆寫 NAV_KEY */
+  /* 非首頁 HTML（如使用指南、測試頁或文件頁）交還瀏覽器原生處理，避免 307 重導被 SW 攔截 */
   if (req.mode === 'navigate' && !isIndexPath) {
-    e.respondWith(fetch(req, { cache: 'no-store' }));
     return;
   }
 
@@ -107,6 +116,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       caches.match(NAV_KEY).then((cached) => {
         const network = fetch(url, { cache: 'no-store' })
+          .then((res) => cleanNavResponse(res))
           .then((res) => {
             if (res && res.ok) {
               const copy = res.clone();
@@ -114,7 +124,7 @@ self.addEventListener('fetch', (e) => {
             }
             return res;
           })
-          .catch(() => cached || fetch(url));
+          .catch(() => cached || fetch(url).then((res) => cleanNavResponse(res)));
         if (!cached) return network;
         let timer;
         const fallback = new Promise((resolve) => {
