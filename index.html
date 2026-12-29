@@ -882,51 +882,147 @@
   body.dark-theme .u21-after-remind { background: rgba(16,185,129,.15); border-color: rgba(110,231,183,.35); }
   .u21-stamp-card {
     background: linear-gradient(145deg, #0f243b, #163354);
-    border: 1px solid rgba(255,214,117,.4); border-radius: 16px;
+    border: 1px solid rgba(255,214,117,.45); border-radius: 16px;
     padding: 16px; margin-bottom: 14px; color: #f1f5f9; position: relative; overflow: hidden;
   }
   .u21-stamp-card .fit-card-title { color: #ffd675; }
   .u21-stamp-card .fit-card-sub { color: #b9cadb; }
-  .u21-stamp-video-wrap {
-    position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 260px;
-    border-radius: 14px; overflow: hidden; background: #09131f;
-    border: 1px solid rgba(255,214,117,.35); margin: 10px 0; display: flex;
-    align-items: center; justify-content: center;
-  }
-  .u21-stamp-video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .u21-stamp-reticle {
-    position: absolute; width: 150px; height: 150px;
-    border: 2.5px solid #ffd675; border-radius: 16px;
-    box-shadow: 0 0 0 9999px rgba(6,14,24,.45); pointer-events: none;
-  }
-  .u21-cert-sheet {
-    background: linear-gradient(160deg, #0d2036 0%, #153150 55%, #0c1b2d 100%);
-    color: #f8fafc; border: 1.5px solid rgba(255,214,117,.5);
-    border-radius: 20px; padding: 20px 18px; position: relative; overflow: hidden;
-    text-align: center; box-shadow: 0 18px 46px rgba(0,0,0,.45);
-  }
   .u21-wax-seal {
-    width: 82px; height: 82px; border-radius: 50%; margin: 4px auto 10px;
-    border: 3px double #fde68a; background: radial-gradient(circle at 35% 30%, #d97706, #92400e 75%);
+    width: 78px; height: 78px; border-radius: 50%; margin: 0 auto 10px;
+    border: 3px double #fde68a; background: radial-gradient(circle at 35% 30%, #f59e0b, #92400e 75%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    transform: rotate(-10deg); box-shadow: 0 0 22px rgba(251,191,36,.45), inset 0 0 10px rgba(0,0,0,.35);
+    transform: rotate(-8deg); box-shadow: 0 0 24px rgba(251,191,36,.48), inset 0 0 10px rgba(0,0,0,.35);
     color: #fef3c7; line-height: 1.15;
   }
-  .u21-wax-seal.animate { animation: u21SealDrop .52s cubic-bezier(.22,1.28,.36,1) both; }
+  .u21-wax-seal.animate { animation: u21SealDrop .56s cubic-bezier(.22,1.28,.36,1) both; }
   @keyframes u21SealDrop {
-    0% { opacity: 0; transform: scale(2.4) rotate(-28deg); }
-    70% { opacity: 1; transform: scale(.92) rotate(-8deg); }
-    100% { opacity: 1; transform: scale(1) rotate(-10deg); }
+    0% { opacity: 0; transform: scale(2.3) rotate(-26deg); }
+    70% { opacity: 1; transform: scale(.92) rotate(-6deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-8deg); }
   }
-  .u21-cert-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0;
+  /* ===== 21 天全人更新回顧（Spotify Wrapped 全屏 Stories） ===== */
+  .u21-wr-ov {
+    position: fixed; inset: 0; z-index: 9600;
+    display: none; flex-direction: column;
+    color: #fff; overflow: hidden;
+    background: #071729;
+    transition: background .45s ease;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  .u21-cert-stat {
-    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
-    border-radius: 12px; padding: 9px 6px;
+  .u21-wr-ov.open { display: flex; }
+  .u21-wr-ov.bg-0 { background: linear-gradient(155deg, #061526 0%, #0d3a68 55%, #071d36 100%); }
+  .u21-wr-ov.bg-1 { background: linear-gradient(155deg, #06213d 0%, #00599d 52%, #064b5f 100%); }
+  .u21-wr-ov.bg-2 { background: linear-gradient(155deg, #1d1205 0%, #6b3a04 52%, #2b1806 100%); }
+  .u21-wr-ov.bg-3 { background: linear-gradient(155deg, #042129 0%, #006a78 55%, #053342 100%); }
+  .u21-wr-ov.bg-4 { background: linear-gradient(155deg, #0e1433 0%, #1f3c73 52%, #291e4a 100%); }
+  .u21-wr-ov.bg-5 { background: linear-gradient(155deg, #06221c 0%, #0d6250 55%, #08302d 100%); }
+  .u21-wr-ov.bg-6 { background: linear-gradient(155deg, #09182c 0%, #153659 50%, #2e2208 100%); }
+  .u21-wr-orb {
+    position: absolute; border-radius: 50%; pointer-events: none; filter: blur(44px); opacity: .34;
   }
-  .u21-cert-stat b { display: block; font-size: 1.05rem; color: #ffd675; }
-  .u21-cert-stat span { font-size: .7rem; color: #cbd5e1; }
+  .u21-wr-orb.o1 { width: 260px; height: 260px; top: -60px; right: -60px; background: #ffd675; }
+  .u21-wr-orb.o2 { width: 240px; height: 240px; bottom: 60px; left: -70px; background: #38bdf8; }
+  .u21-wr-top {
+    position: relative; z-index: 3; width: 100%; max-width: 520px; margin: 0 auto;
+    padding: 12px 14px 6px; flex-shrink: 0;
+  }
+  .u21-wr-prog { display: flex; gap: 5px; margin-bottom: 10px; }
+  .u21-wr-seg {
+    flex: 1; height: 4px; border-radius: 999px; background: rgba(255,255,255,.24);
+    overflow: hidden; cursor: pointer; border: 0; padding: 0;
+  }
+  .u21-wr-seg.done { background: rgba(255,214,117,.85); }
+  .u21-wr-seg.active { background: #fff; box-shadow: 0 0 8px rgba(255,255,255,.65); }
+  .u21-wr-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .u21-wr-brand {
+    font-size: .74rem; font-weight: 800; letter-spacing: .06em; color: rgba(255,255,255,.82);
+  }
+  .u21-wr-ctl {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .u21-wr-iconbtn {
+    min-width: 36px; height: 36px; padding: 0 10px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.12);
+    color: #fff; font-size: .82rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .u21-wr-stage {
+    position: relative; z-index: 2; flex: 1; width: 100%; max-width: 520px; margin: 0 auto;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 12px 20px 16px;
+  }
+  .u21-wr-card { text-align: center; }
+  .u21-wr-kicker {
+    display: inline-block; font-size: .74rem; font-weight: 800; letter-spacing: .12em;
+    color: #ffd675; background: rgba(255,214,117,.14); border: 1px solid rgba(255,214,117,.35);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .u21-wr-h1 {
+    font-size: clamp(1.55rem, 6.2vw, 2.05rem); font-weight: 900; line-height: 1.28;
+    margin: 0 0 12px; color: #fff;
+  }
+  .u21-wr-lead {
+    font-size: .92rem; line-height: 1.72; color: rgba(241,245,249,.9); margin: 0 auto 14px;
+    max-width: 390px;
+  }
+  .u21-wr-big {
+    font-size: clamp(2.6rem, 11vw, 3.6rem); font-weight: 900; line-height: 1.08;
+    color: #ffd675; text-shadow: 0 6px 24px rgba(251,191,36,.35); margin: 4px 0 8px;
+  }
+  .u21-wr-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0;
+  }
+  .u21-wr-tile {
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16);
+    border-radius: 16px; padding: 14px 10px; backdrop-filter: blur(8px);
+  }
+  .u21-wr-tile b { display: block; font-size: 1.55rem; font-weight: 900; color: #ffd675; line-height: 1.15; }
+  .u21-wr-tile span { display: block; font-size: .76rem; color: rgba(241,245,249,.86); margin-top: 4px; }
+  .u21-wr-panel {
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 18px; padding: 16px; margin: 12px 0; text-align: left;
+  }
+  .u21-wr-bar-row { margin-bottom: 10px; }
+  .u21-wr-bar-row:last-child { margin-bottom: 0; }
+  .u21-wr-bar-hd { display: flex; justify-content: space-between; font-size: .8rem; font-weight: 800; margin-bottom: 5px; }
+  .u21-wr-bar-trk { height: 10px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; }
+  .u21-wr-bar-fill { height: 100%; border-radius: 999px; transition: width .7s cubic-bezier(.22,1,.36,1); }
+  .u21-wr-quote {
+    font-family: var(--font-serif); font-size: 1rem; line-height: 1.75; color: #fef3c7;
+    background: rgba(255,214,117,.12); border: 1px solid rgba(255,214,117,.3);
+    border-radius: 16px; padding: 14px 16px; margin: 12px 0;
+  }
+  .u21-wr-summary {
+    background: linear-gradient(160deg, rgba(13,32,54,.92), rgba(21,50,82,.92));
+    border: 1.5px solid rgba(255,214,117,.55); border-radius: 22px;
+    padding: 18px 16px; box-shadow: 0 18px 46px rgba(0,0,0,.45);
+  }
+  .u21-wr-foot {
+    position: relative; z-index: 3; width: 100%; max-width: 520px; margin: 0 auto;
+    padding: 8px 16px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-shrink: 0;
+  }
+  .u21-wr-navbtn {
+    min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: .86rem; font-weight: 800;
+    cursor: pointer; font-family: inherit; border: 1px solid rgba(255,255,255,.26);
+    background: rgba(255,255,255,.14); color: #fff;
+  }
+  .u21-wr-navbtn.primary {
+    background: linear-gradient(135deg, #f5b335, #ffd675); color: #1a1200; border: 0;
+  }
+  .u21-wr-navbtn:disabled { opacity: .35; cursor: default; }
+  .u21-wr-anim { animation: u21WrUp .48s cubic-bezier(.22,1,.36,1) both; }
+  .u21-wr-anim.d1 { animation-delay: .08s; }
+  .u21-wr-anim.d2 { animation-delay: .18s; }
+  .u21-wr-anim.d3 { animation-delay: .28s; }
+  @keyframes u21WrUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   .u21-archive-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
     max-height: 55vh; overflow-y: auto; padding: 4px 2px;
@@ -2903,44 +2999,25 @@ try {
   </div>
 </div>
 
-<!-- 1/24 教會現場「掃 QR 蓋完成印章」雙軌彈窗 -->
-<div class="modal-bg center" id="u21StampModal" onclick="if(event.target===this)u21CloseStampModal()" role="dialog" aria-modal="true" aria-label="掃描教會完成印章 QR">
-  <div class="modal-card" style="max-width:440px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
-      <div>
-        <div style="font-size:.7rem;font-weight:800;color:var(--rcc-blue);letter-spacing:.6px">RCC 2027 · DAY 21 完成印章</div>
-        <h3 style="margin:2px 0 0;font-size:1.02rem">💮 掃描教會 QR 蓋完成印章</h3>
-      </div>
-      <button type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:.76rem" onclick="u21CloseStampModal()">✕ 關閉</button>
-    </div>
-    <div id="u21StampAfterWarn" style="display:none;background:rgba(5,150,105,.12);border:1px solid rgba(5,150,105,.32);border-radius:10px;padding:8px 10px;margin:6px 0 8px;font-size:.75rem;line-height:1.5">
-      💡 系統偵測到你未填「計劃後自我評估」，建議先花 2 分鐘填寫，完賽證明就會有前後成長對比！（亦可先蓋印，稍後補填會自動更新）
-      <div style="margin-top:6px"><button type="button" class="btn btn-blue" style="min-height:30px;padding:4px 10px;font-size:.74rem" onclick="u21CloseStampModal();u21OpenAssessment('after')">🌟 先填計劃後問卷 ›</button></div>
-    </div>
-    <div class="u21-stamp-video-wrap" id="u21StampCamWrap">
-      <video id="u21StampVideo" playsinline muted></video>
-      <div class="u21-stamp-reticle" id="u21StampReticle" hidden></div>
-      <div id="u21StampCamStatus" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;color:#cbd5e1;font-size:.78rem;line-height:1.6">
-        點擊下方「啟動相機掃描」對準教會現場 QR Code<br>或直接輸入海報下方印章碼
-      </div>
-    </div>
-    <div style="display:flex;gap:8px;margin-bottom:10px">
-      <button type="button" class="btn btn-blue" style="flex:1" id="u21StampCamBtn" onclick="u21StartQrCamera()">📷 啟動相機掃描 QR</button>
-    </div>
-    <div style="border-top:1px solid var(--border);padding-top:10px">
-      <div style="font-size:.74rem;font-weight:700;color:var(--ink-2);margin-bottom:6px">相機開唔到？輸入教會海報印章碼：</div>
-      <div style="display:flex;gap:8px">
-        <input class="m3-input" id="u21StampCodeInp" style="margin:0;flex:1;text-transform:uppercase;letter-spacing:2px;font-weight:800" placeholder="輸入印章碼（如 2027）" autocomplete="off" onkeydown="if(event.key==='Enter')u21SubmitStampFromInput()">
-        <button type="button" class="btn btn-blue" onclick="u21SubmitStampFromInput()">蓋印 ✓</button>
+<!-- 1/24 2027 更新21 · 21 天全人更新回顧（Spotify Wrapped 全屏 Stories） -->
+<div class="u21-wr-ov bg-0" id="u21WrappedOverlay" role="dialog" aria-modal="true" aria-label="2027 更新21 · 21 天全人更新回顧">
+  <div class="u21-wr-orb o1" aria-hidden="true"></div>
+  <div class="u21-wr-orb o2" aria-hidden="true"></div>
+  <div class="u21-wr-top">
+    <div class="u21-wr-prog" id="u21WrProg" role="tablist" aria-label="回顧進度"></div>
+    <div class="u21-wr-bar">
+      <div class="u21-wr-brand">RCC 2027 · 更新21 回顧</div>
+      <div class="u21-wr-ctl">
+        <button type="button" class="u21-wr-iconbtn" id="u21WrMuteBtn" onclick="u21ToggleWrappedMute()" aria-label="切換回顧音效" title="開啟／靜音音效">🔊</button>
+        <button type="button" class="u21-wr-iconbtn" onclick="u21CloseWrapped()" aria-label="關閉回顧">✕ 關閉</button>
       </div>
     </div>
   </div>
-</div>
-
-<!-- 2027 更新21 完賽證明彈窗（Template 版） -->
-<div class="modal-bg center" id="u21GradCertModal" onclick="if(event.target===this)u21CloseGradCert()" role="dialog" aria-modal="true" aria-label="更新21 完賽證明">
-  <div class="modal-card" style="max-width:460px;padding:10px;background:transparent;box-shadow:none;border:0">
-    <div class="u21-cert-sheet" id="u21GradCertBody"></div>
+  <div class="u21-wr-stage" id="u21WrStage"></div>
+  <div class="u21-wr-foot">
+    <button type="button" class="u21-wr-navbtn" id="u21WrPrevBtn" onclick="u21WrappedStep(-1)">‹ 上一頁</button>
+    <span id="u21WrPageLbl" style="font-size:.78rem;font-weight:700;color:rgba(255,255,255,.78)">1 / 6</span>
+    <button type="button" class="u21-wr-navbtn primary" id="u21WrNextBtn" onclick="u21WrappedStep(1)">下一頁 ›</button>
   </div>
 </div>
 
@@ -8559,171 +8636,120 @@ function u21RenderGradStampCardHtml(compact) {
   const cfg = u21GetGradCfg();
   if (!cfg || cfg.enabled === false) return '';
   const ms = u21GetMissingAssessments();
-  const stamped = !!(state.v6.gradStamp && state.v6.gradStamp.stampedAt);
-  const dtStr = stamped ? new Date(state.v6.gradStamp.stampedAt).toLocaleDateString('zh-HK', { year:'numeric', month:'numeric', day:'numeric' }) : '';
-  if (stamped) {
-    return `
-      <div class="u21-stamp-card" id="u21GradStampCard">
-        <div class="fit-card-head" style="margin-bottom:6px">
-          <div>
-            <div class="fit-card-title">🏆 已蓋上 2027 完賽印章！</div>
-            <div class="fit-card-sub">蓋印日期：${escapeHtml(dtStr)} · 隨時可查看或儲存你的完賽證明</div>
-          </div>
-          <button type="button" class="btn" style="background:linear-gradient(135deg,#f5b335,#ffd675);color:#1a1200;border:0;font-weight:800;white-space:nowrap" onclick="u21OpenGradCert(false)">查看完賽證明 ›</button>
-        </div>
-      </div>`;
-  }
   if (!ms.isGradWindow) {
+    const daysLeft = Math.max(1, 21 - (ms.assignedDay || 1));
+    const sub = ms.isCampStarted
+      ? `距離 1 月 24 日主日正式開啟尚餘 ${daysLeft} 天——屆時自動解鎖你的 21 天專屬回顧與 9:16 完賽分享圖卡！`
+      : '1 月 24 日主日自動解鎖你的 21 天全人更新回顧與專屬完賽圖卡，零門檻人人可領取！';
     return compact ? '' : `
-      <div class="u21-stamp-card" id="u21GradStampCard" style="opacity:.92">
+      <div class="u21-stamp-card" id="u21GradStampCard" style="opacity:.94">
         <div class="fit-card-head" style="margin-bottom:0">
           <div>
-            <div class="fit-card-title">💮 Day 21 教會現場完賽印章（1/24 解鎖）</div>
-            <div class="fit-card-sub">堅持到 1 月 24 日主日返到教會掃描完成印章 QR，即可蓋印解鎖你的專屬完賽證明！</div>
+            <div class="fit-card-title">✨ 21 天全人更新回顧（1/24 自動解鎖）</div>
+            <div class="fit-card-sub">${sub}</div>
           </div>
         </div>
       </div>`;
   }
   return `
     <div class="u21-stamp-card" id="u21GradStampCard">
-      <div class="fit-card-head" style="margin-bottom:8px">
+      <div class="fit-card-head" style="margin-bottom:10px">
         <div>
-          <div class="fit-card-title">💮 Day 21 完賽印章 · 返教會掃 QR 蓋印</div>
-          <div class="fit-card-sub">無須每日 100% 滿分——掃描教會現場完成印章 QR（或輸入海報 4 位印章碼）即刻領取完賽證明！</div>
+          <div class="fit-card-title">✨ 你的 2027《更新21》回顧已解鎖！</div>
+          <div class="fit-card-sub">重溫 21 天靈魂體足跡、專屬更新稱號與蛻變亮點，一鍵下載 9:16 完賽圖卡分享給小組！</div>
         </div>
       </div>
-      <button type="button" class="btn" style="width:100%;background:linear-gradient(135deg,#f5b335,#ffd675);color:#1a1200;border:0;font-weight:800" onclick="u21OpenStampModal()">📷 掃描教會完成印章 QR / 輸入印章碼</button>
+      <button type="button" class="btn" style="width:100%;background:linear-gradient(135deg,#f5b335,#ffd675);color:#1a1200;border:0;font-weight:800" onclick="u21OpenWrapped(0)">▶ 開啟我的 21 天全人更新回顧</button>
     </div>`;
 }
 
-let u21QrStream = null, u21QrScanTimer = 0;
-function u21StopQrCamera() {
-  if (u21QrScanTimer) { cancelAnimationFrame(u21QrScanTimer); clearTimeout(u21QrScanTimer); u21QrScanTimer = 0; }
-  if (u21QrStream) {
-    try { u21QrStream.getTracks().forEach(t => t.stop()); } catch (e) {}
-    u21QrStream = null;
-  }
-  const v = document.getElementById('u21StampVideo');
-  if (v) v.srcObject = null;
-  const r = document.getElementById('u21StampReticle');
-  if (r) r.hidden = true;
-}
-function u21OpenStampModal() {
-  const m = document.getElementById('u21StampModal');
-  if (!m) return;
-  const warn = document.getElementById('u21StampAfterWarn');
-  if (warn) warn.style.display = u21GetMissingAssessments().missingAfter ? '' : 'none';
-  const inp = document.getElementById('u21StampCodeInp');
-  if (inp) inp.value = '';
-  const st = document.getElementById('u21StampCamStatus');
-  if (st) { st.style.display = 'flex'; st.innerHTML = '點擊下方「啟動相機掃描」對準教會現場 QR Code<br>或直接輸入海報下方印章碼'; }
-  m.classList.add('open');
-}
-function u21CloseStampModal() {
-  u21StopQrCamera();
-  document.getElementById('u21StampModal')?.classList.remove('open');
-}
-async function u21StartQrCamera() {
-  const st = document.getElementById('u21StampCamStatus');
-  const v = document.getElementById('u21StampVideo');
-  const r = document.getElementById('u21StampReticle');
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    if (st) st.innerHTML = '此瀏覽器不支援網頁相機，請直接於下方輸入教會海報 4 位印章碼 ✓';
-    return;
-  }
-  u21StopQrCamera();
-  if (st) st.innerHTML = '正在開啟後置鏡頭…';
-  try {
-    u21QrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
-    v.srcObject = u21QrStream;
-    await v.play();
-    if (st) st.style.display = 'none';
-    if (r) r.hidden = false;
-    if ('BarcodeDetector' in window) {
-      const det = new BarcodeDetector({ formats: ['qr_code'] });
-      const loop = async () => {
-        if (!u21QrStream) return;
-        try {
-          const codes = await det.detect(v);
-          if (codes && codes.length) {
-            const val = codes[0].rawValue || '';
-            if (u21VerifyStampCode(val)) {
-              u21SubmitStampCode(val, 'qr');
-              return;
-            }
-          }
-        } catch (e) {}
-        u21QrScanTimer = setTimeout(loop, 280);
-      };
-      loop();
-    } else {
-      if (st) {
-        st.style.display = 'flex';
-        st.style.background = 'rgba(9,19,31,.62)';
-        st.innerHTML = '你的手機瀏覽器不支援網頁自動讀碼<br>請直接喺下方輸入海報印章碼（3 秒完成蓋印）';
-      }
-    }
-  } catch (e) {
-    if (st) { st.style.display = 'flex'; st.innerHTML = '未能開啟相機權限，請直接於下方輸入教會海報印章碼 ✓'; }
-  }
-}
-function u21SubmitStampFromInput() {
-  const inp = document.getElementById('u21StampCodeInp');
-  u21SubmitStampCode(inp ? inp.value : '', 'code');
-}
-function u21SubmitStampCode(raw, method) {
-  if (!u21VerifyStampCode(raw)) {
-    showSnack('❌ 印章碼不正確，請再核對教會現場海報');
-    return false;
-  }
-  u21CloseStampModal();
-  const curName = (state.v6.gradStamp && state.v6.gradStamp.displayName)
-    || (state.v6.team && state.v6.team.myName && state.v6.team.myName !== '我' ? state.v6.team.myName : '更新勇士');
-  state.v6.gradStamp = {
-    stampedAt: (state.v6.gradStamp && state.v6.gradStamp.stampedAt) || new Date().toISOString(),
-    method: method || 'code',
-    displayName: curName
-  };
-  saveState();
-  renderAll();
-  u21OpenGradCert(true);
-  return true;
-}
-function u21PlayStampSound() {
-  try {
-    if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
-      try { navigator.audioSession.type = 'playback'; } catch (e) {}
-    }
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (u21GiftPopCtx && u21GiftPopCtx.state === 'closed') u21GiftPopCtx = null;
-    const ctx = u21GiftPopCtx || (u21GiftPopCtx = new AC());
-    const go = () => {
-      const t0 = ctx.currentTime + 0.02;
-      // 厚實落印「啪！」悶響
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(165, t0); o.frequency.exponentialRampToValueAtTime(48, t0 + 0.14);
-      g.gain.setValueAtTime(0.35, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.16);
-      o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + 0.18);
-      // 榮耀大調和弦
-      [523.25, 659.25, 783.99, 1046.50].forEach((f, idx) => {
-        const osc = ctx.createOscillator(), gn = ctx.createGain();
-        osc.type = idx === 3 ? 'sine' : 'triangle';
-        osc.frequency.setValueAtTime(f, t0 + 0.16 + idx * 0.07);
-        gn.gain.setValueAtTime(0.0001, t0 + 0.16 + idx * 0.07);
-        gn.gain.exponentialRampToValueAtTime(0.09, t0 + 0.19 + idx * 0.07);
-        gn.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.35 + idx * 0.07);
-        osc.connect(gn); gn.connect(ctx.destination);
-        osc.start(t0 + 0.16 + idx * 0.07); osc.stop(t0 + 1.45 + idx * 0.07);
-      });
-    };
-    if (ctx.state !== 'running' && ctx.resume) ctx.resume().then(go).catch(() => {});
-    else go();
-  } catch (e) {}
-}
-function u21BuildGradSummary() {
+/* ================= 21 天全人更新回顧（Spotify Wrapped 體驗引擎） ================= */
+let u21WrappedSlide = 0;
+let u21WrappedSlides = [];
+let u21WrappedData = null;
+let u21WrappedMuted = false;
+let u21WrappedKeyHandler = null;
+let u21WrappedTouchX = 0, u21WrappedTouchY = 0;
+
+function u21BuildWrappedData() {
   const st = calcStats();
   const as = u21GetAssessment();
+  const cfg = u21GetGradCfg();
+  const rawName = (state.v6.gradStamp && state.v6.gradStamp.displayName)
+    || (state.v6.team && state.v6.team.myName && state.v6.team.myName !== '我' ? state.v6.team.myName : '更新同行者');
+  const displayName = String(rawName || '更新同行者').trim();
+  const graceMode = st.activeDays < 3;
+
+  let morningCount = 0, eveningCount = 0, totalWaterMl = 0, sleepGoodDays = 0, notesCount = 0, scratchedCount = 0;
+  let sampleQuote = null;
+  const weekDefs = [
+    { num: 1, name: 'Week 1 · 排毒週', theme: '清空舊我與雜質', days: [1,2,3,4,5,6,7], pts: 0, active: 0 },
+    { num: 2, name: 'Week 2 · 塑形週', theme: '建立健康與屬靈新習慣', days: [8,9,10,11,12,13,14], pts: 0, active: 0 },
+    { num: 3, name: 'Week 3 · 得勝週', theme: '向著標竿直跑的榮耀起飛', days: [15,16,17,18,19,20,21], pts: 0, active: 0 }
+  ];
+  for (let d = 1; d <= 21; d++) {
+    const ds = getDayState(d);
+    const r = calcDayRings(d);
+    if (ds.morning) morningCount++;
+    if (ds.evening) eveningCount++;
+    totalWaterMl += Number(ds.waterMl || 0);
+    if (r.sleepBonus) sleepGoodDays++;
+    if (ds.scratched) scratchedCount++;
+    const nt = String(ds.scriptNote || '').trim();
+    if (nt) {
+      notesCount++;
+      if (!sampleQuote) sampleQuote = { day: d, text: nt };
+    }
+    const wi = Math.floor((d - 1) / 7);
+    weekDefs[wi].pts += r.points;
+    if (r.doneCount >= 1 || r.points > 0) weekDefs[wi].active++;
+  }
+  const bestWeek = weekDefs.slice().sort((a, b) => (b.pts - a.pts) || (b.active - a.active))[0];
+  const waterLitres = Number((totalWaterMl / 1000).toFixed(1));
+  const giftsCount = U21_ADVENT_GIFTS.filter(g => !!u21GetAdventOpened()[g.date]).length;
+
+  // 靈魂體專屬人格稱號（標準化三環比例：靈滿分 1260，魂 420，體 420）
+  const sprRatio = Math.min(1, st.sprPts / 1260);
+  const mndRatio = Math.min(1, st.mndPts / 420);
+  const strRatio = Math.min(1, st.strPts / 420);
+  let personality;
+  if (graceMode) {
+    personality = {
+      icon: '🌱', title: '新皮袋同行者',
+      tagline: '每一小步都被神記念',
+      desc: '神看重每一個願意回應的心。這 21 天你已踏進更新的恩典裡，願新的皮袋持續承載從主而來的新酒！'
+    };
+  } else {
+    const maxR = Math.max(sprRatio, mndRatio, strRatio);
+    const minR = Math.min(sprRatio, mndRatio, strRatio);
+    if (maxR - minR <= 0.15 && minR >= 0.35) {
+      personality = {
+        icon: '👑', title: '全人平衡勇士',
+        tagline: '靈・魂・體並駕齊驅',
+        desc: '你在靈修、心靈整理與身體操練之間活出了美好平衡，正是「凡事興盛、身體健壯、正如靈魂興盛」的見證！'
+      };
+    } else if (sprRatio >= mndRatio && sprRatio >= strRatio) {
+      personality = {
+        icon: '🔥', title: '屬靈火炬手',
+        tagline: '清晨靈聽 × 晚上聚集的靈命錨點',
+        desc: '這 21 天你最看重與神親近——聖靈活水與每日神的話語，已成為你生命更新最強大的動力源！'
+      };
+    } else if (mndRatio >= sprRatio && mndRatio >= strRatio) {
+      personality = {
+        icon: '🌊', title: '心靈靜水者',
+        tagline: '安靜覺察 × 饒恕放手的內在更新',
+        desc: '你用心整理情緒與心思意念，為自己清空焦慮與重擔，預備了一顆平靜安穩承載新恩的心！'
+      };
+    } else {
+      personality = {
+        icon: '💪', title: '健體實踐家',
+        tagline: '身體是聖靈的殿 × 行動活出自由',
+        desc: '你把自律化作具體行動，用飲水、睡眠與每日操練見證健康身體與更新靈命同行！'
+      };
+    }
+  }
+
+  // 前後自我評估對比 & 單題最大進步
   const domainAvg = (rec, dom) => {
     const vals = u21AssessDomainVals(rec, dom);
     return vals ? (vals.reduce((a, b) => a + b, 0) / vals.length) : null;
@@ -8734,132 +8760,507 @@ function u21BuildGradSummary() {
     return xs.length ? (xs.reduce((a, b) => a + b, 0) / xs.length) : null;
   };
   const bAvg = avgAll(as.before), aAvg = avgAll(as.after);
-  return { st, bAvg, aAvg, missingAfter: !(as.after && as.after.scores) };
+  let topGrowth = null;
+  if (as.before && as.before.scores && as.after && as.after.scores) {
+    U21_ASSESS_DOMAINS.forEach(dom => {
+      dom.beforeQ.forEach((q, qi) => {
+        const bv = Number(as.before.scores[q.id]);
+        const av = Number(as.after.scores[q.id]);
+        if (!isNaN(bv) && !isNaN(av)) {
+          const delta = av - bv;
+          const label = (dom.axes && dom.axes[qi]) ? `${dom.short}・${dom.axes[qi]}` : dom.short;
+          if (!topGrowth || delta > topGrowth.delta) {
+            topGrowth = { label, before: bv, after: av, delta };
+          }
+        }
+      });
+    });
+  }
+
+  // 身體見證（體重 / 腰圍 — 僅當有填寫任何有效數據時顯示第 6 頁）
+  const ms = state.v6.milestones || {};
+  const parseNum = (v) => { const n = parseFloat(String(v || '').trim()); return isNaN(n) ? null : n; };
+  const w1 = parseNum(ms.d1 && ms.d1.w), w14 = parseNum(ms.d14 && ms.d14.w), w21 = parseNum(ms.d21 && ms.d21.w);
+  const s1 = parseNum(ms.d1 && ms.d1.waist), s14 = parseNum(ms.d14 && ms.d14.waist), s21 = parseNum(ms.d21 && ms.d21.waist);
+  const hasBodyData = [w1, w14, w21, s1, s14, s21].some(v => v !== null);
+  const bodyWitness = { hasBodyData, w1, w14, w21, s1, s14, s21 };
+
+  const slides = ['cover', 'stats', 'week', 'personality', 'growth'];
+  if (hasBodyData) slides.push('body');
+  slides.push('summary');
+
+  return {
+    cfg, st, displayName, graceMode,
+    morningCount, eveningCount, waterLitres, sleepGoodDays, notesCount, scratchedCount, giftsCount,
+    sampleQuote, weekDefs, bestWeek,
+    sprRatio, mndRatio, strRatio, personality,
+    bAvg, aAvg, topGrowth, missingAfter: !(as.after && as.after.scores),
+    bodyWitness, slides
+  };
 }
-function u21OpenGradCert(playCeremony) {
-  const modal = document.getElementById('u21GradCertModal');
-  const body = document.getElementById('u21GradCertBody');
-  if (!modal || !body) return;
-  const cfg = u21GetGradCfg();
-  const gs = state.v6.gradStamp || { stampedAt: new Date().toISOString(), displayName: '更新勇士', method: 'code' };
-  const sum = u21BuildGradSummary();
-  const dt = new Date(gs.stampedAt);
-  const dtLabel = `${dt.getFullYear()} 年 ${dt.getMonth() + 1} 月 ${dt.getDate()} 日`;
-  const deltaHtml = (sum.bAvg !== null && sum.aAvg !== null)
-    ? `靈魂體綜合自評：<b>${sum.bAvg.toFixed(1)} ➔ ${sum.aAvg.toFixed(1)}</b>（${sum.aAvg - sum.bAvg >= 0 ? '+' : ''}${(sum.aAvg - sum.bAvg).toFixed(1)}）`
-    : (sum.missingAfter
-      ? `尚未填寫「計劃後問卷」 <button type="button" class="btn" style="min-height:26px;padding:2px 9px;font-size:.72rem;background:rgba(255,214,117,.2);color:#ffd675;border-color:rgba(255,214,117,.4);margin-left:4px" onclick="u21CloseGradCert();u21OpenAssessment('after')">🌟 補填問卷 ›</button>`
-      : `計劃後綜合自評：<b>${sum.aAvg.toFixed(1)} / 10</b>`);
-  const isIosBrowserZero = gs.method === 'url' && sum.st.activeDays === 0
-    && /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window.u21IsStandalone && window.u21IsStandalone());
-  body.innerHTML = `
-    <div style="font-size:.72rem;font-weight:800;color:#7dd3fc;letter-spacing:.08em">基督教復興教會 · 2027 皮袋更新</div>
-    <h2 style="margin:4px 0 6px;font-size:1.22rem;color:#ffd675">${escapeHtml(cfg.badgeTitle)}</h2>
-    <div class="u21-wax-seal ${playCeremony ? 'animate' : ''}">
-      <span style="font-size:.58rem;font-weight:800;letter-spacing:.05em">RCC 2027</span>
-      <span style="font-size:.82rem;font-weight:900">皮袋更新</span>
-      <span style="font-size:.56rem;opacity:.9">完賽印 ✓</span>
-    </div>
-    <div style="font-size:1.12rem;font-weight:800;color:#fff;margin-bottom:2px">
-      ${escapeHtml(gs.displayName || '更新勇士')}
-      <button type="button" onclick="u21EditGradName()" style="border:0;background:transparent;color:#ffd675;font-size:.78rem;cursor:pointer;padding:2px 6px" title="修改證明顯示名稱">✏️</button>
-    </div>
-    <div style="font-size:.78rem;color:#cbd5e1;margin-bottom:8px">Lv.${sum.st.level} ${escapeHtml(sum.st.lvTitle)} · 已操練 ${sum.st.activeDays} / 21 天 · ${dtLabel}</div>
-    <div class="u21-cert-grid">
-      <div class="u21-cert-stat"><b>${sum.st.sprPts}</b><span>靈積分 SPR</span></div>
-      <div class="u21-cert-stat"><b>${sum.st.mndPts}</b><span>魂積分 MND</span></div>
-      <div class="u21-cert-stat"><b>${sum.st.strPts}</b><span>體積分 STR</span></div>
-    </div>
-    <div style="font-size:.78rem;color:#e2e8f0;background:rgba(255,255,255,.07);border-radius:10px;padding:8px 10px;margin:8px 0">${deltaHtml}</div>
-    <p style="font-size:.82rem;color:#fde68a;line-height:1.65;margin:10px 0 8px">${escapeHtml(cfg.blessing)}</p>
-    <p style="font-size:.72rem;color:#94a3b8;line-height:1.5;margin:0 0 12px">${escapeHtml(cfg.footerNote)}</p>
-    ${isIosBrowserZero ? `<div style="font-size:.72rem;color:#fde68a;background:rgba(245,158,11,.16);border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:8px 10px;margin-bottom:10px;text-align:left;line-height:1.5">💡 提示：如你平時從主畫面 App 圖示使用《更新21》，請返回主畫面 App 按「蓋完成印章」輸入海報印章碼，即可連同你 21 天完整紀錄一齊蓋印！</div>` : ''}
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn" style="flex:2;background:linear-gradient(135deg,#f5b335,#ffd675);color:#1a1200;border:0;font-weight:800" onclick="u21DownloadGradCertPng()">📤 儲存／分享完賽證明圖</button>
-      <button type="button" class="btn" style="flex:1;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.22)" onclick="u21CloseGradCert()">收起</button>
+
+function u21PlayWrappedSfx(kind, slideIdx) {
+  if (u21WrappedMuted) return;
+  try {
+    if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+      try { navigator.audioSession.type = 'playback'; } catch (e) {}
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (u21GiftPopCtx && u21GiftPopCtx.state === 'closed') u21GiftPopCtx = null;
+    const ctx = u21GiftPopCtx || (u21GiftPopCtx = new AC());
+    const go = () => {
+      const t0 = ctx.currentTime + 0.02;
+      if (kind === 'finale') {
+        [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, idx) => {
+          const osc = ctx.createOscillator(), gn = ctx.createGain();
+          osc.type = idx >= 3 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, t0 + idx * 0.075);
+          gn.gain.setValueAtTime(0.0001, t0 + idx * 0.075);
+          gn.gain.exponentialRampToValueAtTime(0.085, t0 + idx * 0.075 + 0.03);
+          gn.gain.exponentialRampToValueAtTime(0.0001, t0 + idx * 0.075 + 1.15);
+          osc.connect(gn); gn.connect(ctx.destination);
+          osc.start(t0 + idx * 0.075); osc.stop(t0 + idx * 0.075 + 1.25);
+        });
+      } else {
+        const scale = [523.25, 587.33, 659.25, 783.99, 880.00, 987.77];
+        const f = scale[(slideIdx || 0) % scale.length];
+        const osc = ctx.createOscillator(), gn = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, t0);
+        gn.gain.setValueAtTime(0.0001, t0);
+        gn.gain.exponentialRampToValueAtTime(0.06, t0 + 0.02);
+        gn.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+        osc.connect(gn); gn.connect(ctx.destination);
+        osc.start(t0); osc.stop(t0 + 0.45);
+      }
+    };
+    if (ctx.state !== 'running' && ctx.resume) ctx.resume().then(go).catch(() => {});
+    else go();
+  } catch (e) {}
+}
+
+function u21AnimateWrappedNums(root) {
+  if (!root) return;
+  root.querySelectorAll('[data-wr-num]').forEach(el => {
+    const target = parseFloat(el.getAttribute('data-wr-num') || '0');
+    const dec = Number(el.getAttribute('data-wr-dec') || '0');
+    const suffix = el.getAttribute('data-wr-suf') || '';
+    if (isNaN(target) || target <= 0) { el.textContent = (dec ? target.toFixed(dec) : '0') + suffix; return; }
+    const startTs = performance.now(), dur = 760;
+    function step(now) {
+      const p = Math.min(1, (now - startTs) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const v = target * eased;
+      el.textContent = (dec ? v.toFixed(dec) : String(Math.round(v))) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+function u21RenderWrappedSlideHtml(kind, d) {
+  if (kind === 'cover') {
+    return `
+      <div class="u21-wr-card">
+        <div class="u21-wr-kicker u21-wr-anim">2027.01.04 — 2027.01.24</div>
+        <div class="u21-wax-seal animate" style="margin-bottom:14px">
+          <span style="font-size:.56rem;font-weight:800;letter-spacing:.06em">RCC 2027</span>
+          <span style="font-size:.82rem;font-weight:900">皮袋更新</span>
+          <span style="font-size:.54rem;opacity:.92">21 DAYS</span>
+        </div>
+        <h1 class="u21-wr-h1 u21-wr-anim d1">${escapeHtml(d.displayName)}，<br>你的 21 天更新回顧</h1>
+        <p class="u21-wr-lead u21-wr-anim d2">這 21 天，基督教復興教會與你同心走過靈・魂・體全人重塑旅程。準備好揭開你的專屬見證故事嗎？</p>
+        <div class="u21-wr-quote u21-wr-anim d3">「新酒必須裝在新皮袋裏。」<br><span style="font-size:.78rem;opacity:.8">—— 路加福音 5:38</span></div>
+      </div>`;
+  }
+  if (kind === 'stats') {
+    if (d.graceMode) {
+      return `
+        <div class="u21-wr-card">
+          <div class="u21-wr-kicker u21-wr-anim">恩典同行見證</div>
+          <h1 class="u21-wr-h1 u21-wr-anim d1">每一個回應的片刻，<br>都被神深深記念</h1>
+          <p class="u21-wr-lead u21-wr-anim d2">無論你是每早靜靜收聽《天天靈聽》、晚上參與《八點半》直播，還是剛剛中途加入大隊——更新的旅程不在乎打卡多寡，而在乎你願意向神敞開的心！</p>
+          <div class="u21-wr-grid u21-wr-anim d3">
+            <div class="u21-wr-tile"><b>21 天</b><span>全教會同心同行</span></div>
+            <div class="u21-wr-tile"><b data-wr-num="${Math.max(1, d.giftsCount + d.scratchedCount + d.st.activeDays)}">0</b><span>拆開恩典驚喜與足跡</span></div>
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="u21-wr-card">
+        <div class="u21-wr-kicker u21-wr-anim">你的 21 天同行足跡</div>
+        <div class="u21-wr-big u21-wr-anim d1" data-wr-num="${d.st.activeDays}" data-wr-suf=" 天">0 天</div>
+        <p class="u21-wr-lead u21-wr-anim d1">這 21 天你一共累積了 <b style="color:#ffd675">${d.st.totalPts} 分</b>（Lv.${d.st.level} ${escapeHtml(d.st.lvTitle)}），一步一步活出更新生命！</p>
+        <div class="u21-wr-grid u21-wr-anim d2">
+          <div class="u21-wr-tile"><b data-wr-num="${d.morningCount}" data-wr-suf=" 次">0 次</b><span>☀️ 收聽《天天靈聽》</span></div>
+          <div class="u21-wr-tile"><b data-wr-num="${d.eveningCount}" data-wr-suf=" 次">0 次</b><span>🌙 參與《八點半》／主日</span></div>
+          <div class="u21-wr-tile"><b data-wr-num="${d.waterLitres}" data-wr-dec="1" data-wr-suf=" L">0.0 L</b><span>💧 累積飲水滋潤生命</span></div>
+          <div class="u21-wr-tile"><b data-wr-num="${d.st.fullDays}" data-wr-suf=" 天">0 天</b><span>🏆 三環全滿完賽日</span></div>
+        </div>
+      </div>`;
+  }
+  if (kind === 'week') {
+    const bw = d.bestWeek;
+    const maxW = Math.max(1, ...d.weekDefs.map(w => w.pts));
+    const weekBars = d.weekDefs.map(w => {
+      const pct = d.graceMode ? (w.num === 3 ? 100 : (w.num === 2 ? 78 : 65)) : Math.max(10, Math.round(w.pts / maxW * 100));
+      const col = w.num === 1 ? '#f59e0b' : (w.num === 2 ? '#26c6da' : '#ffd675');
+      return `
+        <div class="u21-wr-bar-row">
+          <div class="u21-wr-bar-hd">
+            <span>${escapeHtml(w.name)}</span>
+            <span style="color:#ffd675">${d.graceMode ? escapeHtml(w.theme) : `${w.pts} 分 · ${w.active} 天`}</span>
+          </div>
+          <div class="u21-wr-bar-trk"><div class="u21-wr-bar-fill" style="width:${pct}%;background:${col}"></div></div>
+        </div>`;
+    }).join('');
+    return `
+      <div class="u21-wr-card">
+        <div class="u21-wr-kicker u21-wr-anim">${d.graceMode ? '三週更新旅程' : '你的黃金突破週'}</div>
+        <h1 class="u21-wr-h1 u21-wr-anim d1">${d.graceMode ? '排毒 ➔ 塑形 ➔ 得勝' : escapeHtml(bw.name)}</h1>
+        <p class="u21-wr-lead u21-wr-anim d2">${d.graceMode
+          ? '從第一週清空舊我、第二週建立新習慣，到第三週向著標竿直跑，神正一步步重塑你的新皮袋！'
+          : `這一週你最火熱投入，專注「${escapeHtml(bw.theme)}」，單週創下 <b style="color:#ffd675">${bw.pts} 分</b>、同行 <b style="color:#ffd675">${bw.active} 天</b> 的佳績！`}</p>
+        <div class="u21-wr-panel u21-wr-anim d3">${weekBars}</div>
+      </div>`;
+  }
+  if (kind === 'personality') {
+    const p = d.personality;
+    const sprP = Math.round(d.sprRatio * 100), mndP = Math.round(d.mndRatio * 100), strP = Math.round(d.strRatio * 100);
+    return `
+      <div class="u21-wr-card">
+        <div class="u21-wr-kicker u21-wr-anim">你的更新人格稱號</div>
+        <div style="font-size:3.6rem;line-height:1.1;margin:4px 0 8px" class="u21-wr-anim d1">${p.icon}</div>
+        <h1 class="u21-wr-h1 u21-wr-anim d1" style="color:#ffd675">${escapeHtml(p.title)}</h1>
+        <div style="font-size:.86rem;font-weight:800;color:#7dd3fc;margin-bottom:10px" class="u21-wr-anim d2">${escapeHtml(p.tagline)}</div>
+        <p class="u21-wr-lead u21-wr-anim d2">${escapeHtml(p.desc)}</p>
+        ${d.graceMode ? '' : `
+          <div class="u21-wr-panel u21-wr-anim d3">
+            <div class="u21-wr-bar-row">
+              <div class="u21-wr-bar-hd"><span>● 靈 SPIRIT</span><span>${d.st.sprPts} 分</span></div>
+              <div class="u21-wr-bar-trk"><div class="u21-wr-bar-fill" style="width:${Math.max(8, sprP)}%;background:#f59e0b"></div></div>
+            </div>
+            <div class="u21-wr-bar-row">
+              <div class="u21-wr-bar-hd"><span>● 魂 SOUL</span><span>${d.st.mndPts} 分</span></div>
+              <div class="u21-wr-bar-trk"><div class="u21-wr-bar-fill" style="width:${Math.max(8, mndP)}%;background:#26c6da"></div></div>
+            </div>
+            <div class="u21-wr-bar-row">
+              <div class="u21-wr-bar-hd"><span>● 體 BODY</span><span>${d.st.strPts} 分</span></div>
+              <div class="u21-wr-bar-trk"><div class="u21-wr-bar-fill" style="width:${Math.max(8, strP)}%;background:#3ea0f2"></div></div>
+            </div>
+          </div>`}
+      </div>`;
+  }
+  if (kind === 'growth') {
+    if (d.topGrowth) {
+      const g = d.topGrowth;
+      const overall = (d.bAvg !== null && d.aAvg !== null)
+        ? `整體自評：<b>${d.bAvg.toFixed(1)} ➔ ${d.aAvg.toFixed(1)}</b>（${d.aAvg - d.bAvg >= 0 ? '+' : ''}${(d.aAvg - d.bAvg).toFixed(1)}）`
+        : '';
+      return `
+        <div class="u21-wr-card">
+          <div class="u21-wr-kicker u21-wr-anim">前後自我評估蛻變</div>
+          <h1 class="u21-wr-h1 u21-wr-anim d1">你最閃耀的成長</h1>
+          <div class="u21-wr-big u21-wr-anim d2">${g.delta >= 0 ? '+' : ''}${g.delta} 分</div>
+          <div style="font-size:1.05rem;font-weight:800;color:#7dd3fc;margin-bottom:8px" class="u21-wr-anim d2">${escapeHtml(g.label)}（${g.before} ➔ ${g.after}）</div>
+          ${overall ? `<p class="u21-wr-lead u21-wr-anim d3">${overall}</p>` : ''}
+          <div class="u21-wr-quote u21-wr-anim d3">願主繼續堅固你手所做的工，叫這 21 天的成長成為一生的祝福！</div>
+        </div>`;
+    }
+    const memHtml = d.sampleQuote
+      ? `<div class="u21-wr-quote u21-wr-anim d2">「${escapeHtml(d.sampleQuote.text.slice(0, 90))}${d.sampleQuote.text.length > 90 ? '…' : ''}」<br><span style="font-size:.76rem;opacity:.82">—— 你在 Day ${d.sampleQuote.day} 留下的靈修回應</span></div>`
+      : `<div class="u21-wr-grid u21-wr-anim d2">
+          <div class="u21-wr-tile"><b>${d.giftsCount} / 15</b><span>🎁 開營前小禮物回憶</span></div>
+          <div class="u21-wr-tile"><b>${d.scratchedCount} 次</b><span>✨ 刮開教練金色盲盒</span></div>
+        </div>`;
+    return `
+      <div class="u21-wr-card">
+        <div class="u21-wr-kicker u21-wr-anim">珍貴靈修回憶</div>
+        <h1 class="u21-wr-h1 u21-wr-anim d1">被恩典記住的片刻</h1>
+        ${memHtml}
+        ${d.missingAfter ? `
+          <div class="u21-wr-panel u21-wr-anim d3" style="text-align:center">
+            <div style="font-size:.82rem;line-height:1.6;margin-bottom:10px">💡 尚差一步：填寫 2 分鐘「計劃後自我評估」，即可解鎖你的靈魂體前後成長對比！</div>
+            <button type="button" class="btn" style="background:linear-gradient(135deg,#f5b335,#ffd675);color:#1a1200;border:0;font-weight:800" onclick="u21CloseWrapped();u21OpenAssessment('after')">🌟 立即填寫計劃後問卷 ›</button>
+          </div>` : ''}
+      </div>`;
+  }
+  if (kind === 'body') {
+    const bw = d.bodyWitness;
+    const fmtRow = (label, v1, v14, v21, unit) => {
+      if (v1 === null && v14 === null && v21 === null) return '';
+      const vals = [v1, v14, v21].filter(v => v !== null);
+      const first = vals[0], last = vals[vals.length - 1];
+      const diff = vals.length >= 2 ? Number((last - first).toFixed(1)) : null;
+      const diffStr = diff !== null ? `（變化 ${diff > 0 ? '+' : ''}${diff} ${unit}）` : '';
+      return `
+        <div class="u21-wr-tile" style="grid-column:span 2;text-align:left;padding:14px 16px">
+          <div style="font-size:.78rem;color:#7dd3fc;font-weight:800;margin-bottom:6px">${label} ${diffStr}</div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:800">
+            <span>Day 1：${v1 !== null ? v1 + ' ' + unit : '—'}</span>
+            <span>Day 14：${v14 !== null ? v14 + ' ' + unit : '—'}</span>
+            <span style="color:#ffd675">Day 21：${v21 !== null ? v21 + ' ' + unit : '—'}</span>
+          </div>
+        </div>`;
+    };
+    return `
+      <div class="u21-wr-card">
+        <div class="u21-wr-kicker u21-wr-anim">身體見證 · 聖靈的殿</div>
+        <h1 class="u21-wr-h1 u21-wr-anim d1">忠心管理身體的果子</h1>
+        <p class="u21-wr-lead u21-wr-anim d2">每一口清水、每一次早睡與運動，都在為你的身體累積看得見的祝福！</p>
+        <div class="u21-wr-grid u21-wr-anim d3">
+          ${fmtRow('⚖️ 體重紀錄', bw.w1, bw.w14, bw.w21, 'kg')}
+          ${fmtRow('📏 腰圍紀錄', bw.s1, bw.s14, bw.s21, 'cm')}
+        </div>
+      </div>`;
+  }
+  // summary (final slide)
+  const statStrip = d.graceMode
+    ? `<div style="font-size:.82rem;color:#fde68a;background:rgba(255,214,117,.12);border-radius:12px;padding:10px 12px;margin:10px 0">✨ 2027.01.04 — 01.24 · 與基督教復興教會同心同行 21 天</div>`
+    : `<div class="u21-wr-grid" style="margin:10px 0;gap:8px">
+        <div class="u21-wr-tile" style="padding:10px 8px"><b style="font-size:1.25rem">${d.st.activeDays} / 21 天</b><span>同行操練</span></div>
+        <div class="u21-wr-tile" style="padding:10px 8px"><b style="font-size:1.25rem">${d.st.totalPts} 分</b><span>Lv.${d.st.level} ${escapeHtml(d.st.lvTitle)}</span></div>
+      </div>`;
+  return `
+    <div class="u21-wr-card u21-wr-summary u21-wr-anim">
+      <div style="font-size:.7rem;font-weight:800;color:#7dd3fc;letter-spacing:.1em;margin-bottom:4px">基督教復興教會 · 2027 更新21 完賽回顧</div>
+      <div class="u21-wax-seal animate">
+        <span style="font-size:.56rem;font-weight:800;letter-spacing:.05em">RCC 2027</span>
+        <span style="font-size:.8rem;font-weight:900">皮袋更新</span>
+        <span style="font-size:.54rem;opacity:.92">完賽印 ✓</span>
+      </div>
+      <div style="font-size:1.22rem;font-weight:900;color:#fff;margin-bottom:4px">
+        ${escapeHtml(d.displayName)}
+        <button type="button" onclick="u21EditWrappedName()" style="border:0;background:transparent;color:#ffd675;font-size:.84rem;cursor:pointer;padding:2px 6px" title="修改圖卡稱呼">✏️</button>
+      </div>
+      <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,214,117,.18);border:1px solid rgba(255,214,117,.42);color:#ffd675;font-size:.82rem;font-weight:800;margin-bottom:6px">
+        ${d.personality.icon} ${escapeHtml(d.personality.title)}
+      </div>
+      ${statStrip}
+      <p style="font-size:.8rem;color:#e2e8f0;line-height:1.65;margin:8px 0 12px">${escapeHtml(d.cfg.blessing)}</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button type="button" class="btn" style="width:100%;background:linear-gradient(135deg,#f5b335,#ffd675);color:#1a1200;border:0;font-weight:800" onclick="u21DownloadWrappedPng()">📤 儲存／分享 9:16 完賽總結圖卡</button>
+        <button type="button" class="btn" style="width:100%;background:#16a34a;color:#fff;border:0;font-weight:800" onclick="u21ShareWrappedWhatsApp()">💬 一撳分享去 WhatsApp 小組</button>
+      </div>
     </div>`;
-  modal.classList.add('open');
-  if (playCeremony) {
-    u21PlayStampSound();
-    fireConfetti();
+}
+
+function u21RenderWrappedCurrent(playSfx) {
+  const ov = document.getElementById('u21WrappedOverlay');
+  const stage = document.getElementById('u21WrStage');
+  const prog = document.getElementById('u21WrProg');
+  if (!ov || !stage || !u21WrappedData) return;
+  const slides = u21WrappedSlides;
+  const idx = Math.max(0, Math.min(slides.length - 1, u21WrappedSlide));
+  u21WrappedSlide = idx;
+  const kind = slides[idx];
+
+  for (let b = 0; b <= 6; b++) ov.classList.remove('bg-' + b);
+  ov.classList.add('bg-' + Math.min(6, idx));
+
+  if (prog) {
+    prog.innerHTML = slides.map((_, i) =>
+      `<button type="button" class="u21-wr-seg ${i < idx ? 'done' : (i === idx ? 'active' : '')}" onclick="u21WrappedJump(${i})" aria-label="前往第 ${i + 1} 頁"></button>`
+    ).join('');
+  }
+  stage.innerHTML = u21RenderWrappedSlideHtml(kind, u21WrappedData);
+  stage.scrollTop = 0;
+  u21AnimateWrappedNums(stage);
+  if (typeof u21UiLang !== 'undefined' && u21UiLang === 'S' && typeof u21ConvertSubtree === 'function') {
+    u21ConvertSubtree(ov, 'S');
+  }
+
+  const prevBtn = document.getElementById('u21WrPrevBtn');
+  const nextBtn = document.getElementById('u21WrNextBtn');
+  const lbl = document.getElementById('u21WrPageLbl');
+  if (prevBtn) prevBtn.disabled = idx === 0;
+  if (lbl) lbl.textContent = `${idx + 1} / ${slides.length}`;
+  if (nextBtn) {
+    if (idx === slides.length - 1) {
+      nextBtn.textContent = '重頭回顧 ↺';
+      nextBtn.onclick = () => u21WrappedJump(0);
+    } else {
+      nextBtn.textContent = idx === slides.length - 2 ? '揭曉完賽總結 ›' : '下一頁 ›';
+      nextBtn.onclick = () => u21WrappedStep(1);
+    }
+  }
+  if (playSfx) {
+    if (kind === 'summary') {
+      u21PlayWrappedSfx('finale', idx);
+      fireConfetti();
+    } else {
+      u21PlayWrappedSfx('step', idx);
+    }
   }
 }
-function u21CloseGradCert() {
-  document.getElementById('u21GradCertModal')?.classList.remove('open');
+
+function u21OpenWrapped(startIdx = 0) {
+  const ov = document.getElementById('u21WrappedOverlay');
+  if (!ov) return;
+  u21WrappedData = u21BuildWrappedData();
+  u21WrappedSlides = u21WrappedData.slides;
+  u21WrappedSlide = Math.max(0, Math.min(u21WrappedSlides.length - 1, Number(startIdx) || 0));
+  const mBtn = document.getElementById('u21WrMuteBtn');
+  if (mBtn) mBtn.textContent = u21WrappedMuted ? '🔇' : '🔊';
+  ov.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const stage = document.getElementById('u21WrStage');
+  if (stage && !stage._u21SwipeBound) {
+    stage._u21SwipeBound = true;
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches[0]) {
+        u21WrappedTouchX = e.touches[0].clientX;
+        u21WrappedTouchY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - u21WrappedTouchX;
+      const dy = e.changedTouches[0].clientY - u21WrappedTouchY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        u21WrappedStep(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  }
+  if (!u21WrappedKeyHandler) {
+    u21WrappedKeyHandler = (e) => {
+      if (!ov.classList.contains('open')) return;
+      if (e.key === 'Escape') u21CloseWrapped();
+      else if (e.key === 'ArrowRight') u21WrappedStep(1);
+      else if (e.key === 'ArrowLeft') u21WrappedStep(-1);
+    };
+    window.addEventListener('keydown', u21WrappedKeyHandler);
+  }
+  u21RenderWrappedCurrent(true);
 }
-function u21EditGradName() {
-  if (!state.v6.gradStamp) return;
-  const cur = state.v6.gradStamp.displayName || '更新勇士';
-  const next = prompt('輸入完賽證明上顯示的稱呼（例如：陳弟兄）：', cur);
+function u21CloseWrapped() {
+  document.getElementById('u21WrappedOverlay')?.classList.remove('open');
+  document.body.style.overflow = '';
+}
+function u21WrappedStep(delta) {
+  const next = u21WrappedSlide + delta;
+  if (next < 0 || next >= u21WrappedSlides.length) return;
+  u21WrappedSlide = next;
+  u21RenderWrappedCurrent(true);
+}
+function u21WrappedJump(idx) {
+  if (idx < 0 || idx >= u21WrappedSlides.length) return;
+  u21WrappedSlide = idx;
+  u21RenderWrappedCurrent(true);
+}
+function u21ToggleWrappedMute() {
+  u21WrappedMuted = !u21WrappedMuted;
+  const btn = document.getElementById('u21WrMuteBtn');
+  if (btn) btn.textContent = u21WrappedMuted ? '🔇' : '🔊';
+  showSnack(u21WrappedMuted ? '🔇 回顧音效已靜音' : '🔊 已開啟回顧音效');
+}
+function u21EditWrappedName() {
+  const cur = (u21WrappedData && u21WrappedData.displayName) || '更新同行者';
+  const next = prompt('輸入完賽圖卡上顯示的稱呼（例如：陳弟兄）：', cur);
   if (next && next.trim()) {
-    state.v6.gradStamp.displayName = next.trim().slice(0, 20);
+    const clean = next.trim().slice(0, 20);
+    if (!state.v6.gradStamp) state.v6.gradStamp = { stampedAt: new Date().toISOString(), method: 'wrapped' };
+    state.v6.gradStamp.displayName = clean;
     saveState();
-    u21OpenGradCert(false);
+    u21WrappedData = u21BuildWrappedData();
+    u21WrappedSlides = u21WrappedData.slides;
+    u21RenderWrappedCurrent(false);
   }
 }
-function u21DownloadGradCertPng() {
-  const cfg = u21GetGradCfg();
-  const gs = state.v6.gradStamp || { stampedAt: new Date().toISOString(), displayName: '更新勇士' };
-  const sum = u21BuildGradSummary();
-  const W = 1080, H = 1600;
+function u21ShareWrappedWhatsApp() {
+  const d = u21WrappedData || u21BuildWrappedData();
+  const link = buildShareLink({ day: 21, from: d.displayName });
+  const statLine = d.graceMode
+    ? '我已與教會一同走過 21 天《更新21》全人重塑旅程！'
+    : `我完成了 ${d.st.activeDays} 天操練、累積 ${d.st.totalPts} 分（Lv.${d.st.level} ${d.st.lvTitle}）！`;
+  const msg = `✨【2027 更新21 · 我的 21 天全人更新回顧】\n${d.personality.icon} 專屬稱號：${d.personality.title}\n${statLine}\n皮袋更新・承載新恩，感謝神這 21 天的帶領與小組同行！🙌\n👇 查看你的 21 天回顧：\n${link}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+}
+function u21DownloadWrappedPng() {
+  const d = u21WrappedData || u21BuildWrappedData();
+  const W = 1080, H = 1920;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
+
+  // 深藍復興漸層 + 暖金光暈背景（9:16 IG Story / WhatsApp 分享規格）
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#0b1c30'); bg.addColorStop(0.55, '#143152'); bg.addColorStop(1, '#091524');
+  bg.addColorStop(0, '#071729'); bg.addColorStop(0.5, '#0f345d'); bg.addColorStop(1, '#261c07');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = 'rgba(255,214,117,.55)'; ctx.lineWidth = 6;
-  ctx.strokeRect(42, 42, W - 84, H - 84);
-  ctx.strokeStyle = 'rgba(255,214,117,.22)'; ctx.lineWidth = 2;
-  ctx.strokeRect(58, 58, W - 116, H - 116);
+  const glow1 = ctx.createRadialGradient(W * 0.85, H * 0.14, 20, W * 0.85, H * 0.14, 420);
+  glow1.addColorStop(0, 'rgba(255,214,117,.28)'); glow1.addColorStop(1, 'rgba(255,214,117,0)');
+  ctx.fillStyle = glow1; ctx.fillRect(0, 0, W, H);
+  const glow2 = ctx.createRadialGradient(W * 0.15, H * 0.82, 20, W * 0.15, H * 0.82, 420);
+  glow2.addColorStop(0, 'rgba(56,189,248,.22)'); glow2.addColorStop(1, 'rgba(56,189,248,0)');
+  ctx.fillStyle = glow2; ctx.fillRect(0, 0, W, H);
+
+  // 金色雙邊框
+  ctx.strokeStyle = 'rgba(255,214,117,.52)'; ctx.lineWidth = 5;
+  ctx.strokeRect(48, 48, W - 96, H - 96);
+  ctx.strokeStyle = 'rgba(255,214,117,.2)'; ctx.lineWidth = 2;
+  ctx.strokeRect(66, 66, W - 132, H - 132);
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#7dd3fc'; ctx.font = '700 28px "Noto Sans TC", sans-serif';
-  ctx.fillText('基督教復興教會 · 2027 皮袋更新．承載新恩', W / 2, 145);
-  ctx.fillStyle = '#ffd675'; ctx.font = '900 58px "Noto Sans TC", sans-serif';
-  ctx.fillText(cfg.badgeTitle, W / 2, 232);
+  ctx.fillStyle = '#7dd3fc'; ctx.font = '700 30px "Noto Sans TC", sans-serif';
+  ctx.fillText('基督教復興教會 · 2027.01.04 — 01.24', W / 2, 165);
+  ctx.fillStyle = '#ffd675'; ctx.font = '900 62px "Noto Sans TC", sans-serif';
+  ctx.fillText('更新21 · 21 天全人更新回顧', W / 2, 258);
 
-  // 火漆完賽印章
-  ctx.save(); ctx.translate(W / 2, 415); ctx.rotate(-0.14);
-  const sg = ctx.createRadialGradient(-24, -24, 10, 0, 0, 118);
+  // 金色火漆印章
+  ctx.save(); ctx.translate(W / 2, 435); ctx.rotate(-0.12);
+  const sg = ctx.createRadialGradient(-24, -24, 10, 0, 0, 122);
   sg.addColorStop(0, '#f59e0b'); sg.addColorStop(0.75, '#92400e'); sg.addColorStop(1, '#78350f');
-  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, 116, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, 102, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, 120, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, 104, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = '#fef3c7'; ctx.font = '800 24px "Noto Sans TC", sans-serif'; ctx.fillText('RCC 2027', 0, -28);
-  ctx.font = '900 42px "Noto Sans TC", sans-serif'; ctx.fillText('皮袋更新', 0, 22);
-  ctx.font = '700 24px "Noto Sans TC", sans-serif'; ctx.fillText('完賽印 ✓', 0, 62);
+  ctx.font = '900 44px "Noto Sans TC", sans-serif'; ctx.fillText('皮袋更新', 0, 24);
+  ctx.font = '700 24px "Noto Sans TC", sans-serif'; ctx.fillText('完賽印 ✓', 0, 66);
   ctx.restore();
 
-  ctx.fillStyle = '#ffffff'; ctx.font = '900 62px "Noto Sans TC", sans-serif';
-  ctx.fillText(gs.displayName || '更新勇士', W / 2, 625);
-  const dt = new Date(gs.stampedAt);
-  ctx.fillStyle = '#cbd5e1'; ctx.font = '600 30px "Noto Sans TC", sans-serif';
-  ctx.fillText(`Lv.${sum.st.level} ${sum.st.lvTitle}  ·  已操練 ${sum.st.activeDays} / 21 天`, W / 2, 688);
-  ctx.fillText(`完賽蓋印日期：${dt.getFullYear()} 年 ${dt.getMonth() + 1} 月 ${dt.getDate()} 日`, W / 2, 738);
+  // 姓名 + 專屬更新人格稱號膠囊
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 68px "Noto Sans TC", sans-serif';
+  ctx.fillText(d.displayName, W / 2, 650);
+  ctx.fillStyle = 'rgba(255,214,117,.18)';
+  ctx.beginPath(); ctx.roundRect(W / 2 - 260, 690, 520, 82, 41); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,214,117,.55)'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#ffd675'; ctx.font = '800 38px "Noto Sans TC", sans-serif';
+  ctx.fillText(`${d.personality.icon} ${d.personality.title}`, W / 2, 744);
 
-  // 靈魂體三格
-  const boxes = [
-    ['靈積分 SPR', String(sum.st.sprPts), '#f59e0b'],
-    ['魂積分 MND', String(sum.st.mndPts), '#10b981'],
-    ['體積分 STR', String(sum.st.strPts), '#3ea0f2']
-  ];
-  boxes.forEach(([lbl, val, col], idx) => {
-    const bx = 96 + idx * 304, by = 805;
-    ctx.fillStyle = 'rgba(255,255,255,.08)';
-    ctx.beginPath(); ctx.roundRect(bx, by, 280, 175, 24); ctx.fill();
-    ctx.fillStyle = col; ctx.font = '900 62px "Noto Sans TC", sans-serif'; ctx.fillText(val, bx + 140, by + 95);
-    ctx.fillStyle = '#cbd5e1'; ctx.font = '600 26px "Noto Sans TC", sans-serif'; ctx.fillText(lbl, bx + 140, by + 145);
-  });
-
-  if (sum.bAvg !== null && sum.aAvg !== null) {
-    ctx.fillStyle = 'rgba(255,214,117,.14)';
-    ctx.beginPath(); ctx.roundRect(96, 1020, W - 192, 96, 20); ctx.fill();
-    ctx.fillStyle = '#fde68a'; ctx.font = '700 32px "Noto Sans TC", sans-serif';
-    const dlt = sum.aAvg - sum.bAvg;
-    ctx.fillText(`靈・魂・體前後自評：${sum.bAvg.toFixed(1)} ➔ ${sum.aAvg.toFixed(1)}（${dlt >= 0 ? '+' : ''}${dlt.toFixed(1)}）`, W / 2, 1080);
+  // 核心數據 2x2 方塊（或恩典模式見證卡）
+  if (d.graceMode) {
+    ctx.fillStyle = 'rgba(255,255,255,.09)';
+    ctx.beginPath(); ctx.roundRect(104, 835, W - 208, 280, 28); ctx.fill();
+    ctx.fillStyle = '#fde68a'; ctx.font = '800 42px "Noto Sans TC", sans-serif';
+    ctx.fillText('21 天與教會同心同行', W / 2, 935);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '600 32px "Noto Sans TC", sans-serif';
+    ctx.fillText('每一小步都被神記念 · 皮袋更新，承載新恩', W / 2, 1020);
+  } else {
+    const tiles = [
+      ['同行操練', `${d.st.activeDays} / 21 天`, '#ffd675'],
+      ['累積更新總分', `${d.st.totalPts} 分`, '#38bdf8'],
+      ['靈聽 × 聚集', `${d.morningCount} 早 · ${d.eveningCount} 晚`, '#f59e0b'],
+      ['黃金突破週', d.bestWeek.name.replace(' · ', ' '), '#34d399']
+    ];
+    tiles.forEach(([lbl, val, col], idx) => {
+      const c = idx % 2, r = Math.floor(idx / 2);
+      const bx = 96 + c * 456, by = 825 + r * 195;
+      ctx.fillStyle = 'rgba(255,255,255,.09)';
+      ctx.beginPath(); ctx.roundRect(bx, by, 432, 170, 26); ctx.fill();
+      ctx.fillStyle = col; ctx.font = '900 46px "Noto Sans TC", sans-serif'; ctx.fillText(val, bx + 216, by + 84);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '600 26px "Noto Sans TC", sans-serif'; ctx.fillText(lbl, bx + 216, by + 136);
+    });
   }
 
-  // 自動換行繪製祝福語
-  ctx.fillStyle = '#fef3c7'; ctx.font = '600 34px "Noto Sans TC", sans-serif';
+  // 成長亮點條
+  if (d.topGrowth) {
+    ctx.fillStyle = 'rgba(255,214,117,.14)';
+    ctx.beginPath(); ctx.roundRect(96, 1245, W - 192, 104, 24); ctx.fill();
+    ctx.fillStyle = '#fde68a'; ctx.font = '700 32px "Noto Sans TC", sans-serif';
+    ctx.fillText(`最閃耀成長：${d.topGrowth.label}（${d.topGrowth.before} ➔ ${d.topGrowth.after}）`, W / 2, 1310);
+  }
+
+  // 祝福語自動換行
+  ctx.fillStyle = '#fef3c7'; ctx.font = '600 35px "Noto Sans TC", sans-serif';
   const wrapText = (txt, yStart, maxW, lh) => {
     let line = '', y = yStart;
     for (const ch of String(txt || '')) {
@@ -8868,24 +9269,27 @@ function u21DownloadGradCertPng() {
     }
     if (line) ctx.fillText(line, W / 2, y);
   };
-  wrapText(cfg.blessing, 1210, W - 180, 56);
-  ctx.fillStyle = '#94a3b8'; ctx.font = '500 26px "Noto Sans TC", sans-serif';
-  ctx.fillText('「忘記背後，努力面前的，向著標竿直跑！」腓立比書 3:13-14', W / 2, 1490);
+  wrapText(d.cfg.blessing, 1440, W - 180, 58);
+
+  ctx.fillStyle = '#94a3b8'; ctx.font = '600 28px "Noto Sans TC", sans-serif';
+  ctx.fillText('「忘記背後，努力面前的，向著標竿直跑！」腓立比書 3:13-14', W / 2, 1740);
+  ctx.fillStyle = '#7dd3fc'; ctx.font = '700 26px "Noto Sans TC", sans-serif';
+  ctx.fillText('2027 皮袋更新・承載新恩 ｜ 更新21', W / 2, 1815);
 
   const dataUrl = cv.toDataURL('image/png');
   const fallback = () => {
-    const a = document.createElement('a'); a.href = dataUrl; a.download = '2027更新21-完賽證明.png'; a.click();
-    showSnack('✓ 已下載完賽證明圖！');
+    const a = document.createElement('a'); a.href = dataUrl; a.download = '2027更新21-21天回顧.png'; a.click();
+    showSnack('✓ 已下載 9:16 完賽回顧圖卡！');
   };
   if (navigator.share && navigator.canShare && typeof File === 'function') {
     try {
       const bin = atob(dataUrl.split(',')[1]);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      const file = new File([bytes], 'update21-certificate.png', { type: 'image/png' });
+      const file = new File([bytes], 'update21-21day-wrapped.png', { type: 'image/png' });
       if (navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: cfg.badgeTitle, text: '我已完成 2027 更新21 靈魂體全人重塑旅程！' })
-          .then(() => showSnack('✓ 已開啟分享表，可揀「儲存影像」放入相簿！'))
+        navigator.share({ files: [file], title: '2027 更新21 · 21 天全人更新回顧', text: '這是我的 2027 更新21 全人更新回顧！' })
+          .then(() => showSnack('✓ 已開啟分享表，可揀「儲存影像」或傳送到小組！'))
           .catch(err => { if (!err || err.name !== 'AbortError') fallback(); });
         return;
       }
@@ -8896,13 +9300,14 @@ function u21DownloadGradCertPng() {
 function u21InitGradStampFromUrl() {
   try {
     const u = new URL(window.location.href);
+    const wrapped = u.searchParams.get('wrapped');
     const stamp = u.searchParams.get('stamp');
-    if (!stamp) return;
-    if (u21VerifyStampCode(stamp)) {
+    if (wrapped === '1' || (stamp && u21VerifyStampCode(stamp))) {
+      u.searchParams.delete('wrapped');
       u.searchParams.delete('stamp');
       try { history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
       u21CloseGate();
-      setTimeout(() => u21SubmitStampCode(stamp, 'url'), 320);
+      setTimeout(() => u21OpenWrapped(0), 320);
     }
   } catch (e) {}
 }
