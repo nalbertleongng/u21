@@ -2,12 +2,12 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>更新21 · 基督教復興教會</title>
 <link rel="icon" type="image/png" href="assets/rcc-icon.png">
 <!-- PWA：平台對裸資源回 403，manifest / icon / SW 一律帶 sharecode -->
 <link rel="manifest" href="manifest.webmanifest?sharecode=W6AZEGXQPG">
-<meta name="theme-color" content="#00599d">
+<meta name="theme-color" content="#f2f2f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="更新21">
@@ -16,35 +16,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  /* ================= REVIVAL CHRISTIAN CHURCH × GOOGLE FIT DESIGN TOKENS ================= */
+  /* ================= REVIVAL CHRISTIAN CHURCH × iOS HEALTH DESIGN TOKENS (THEME B) ================= */
   :root {
-    --bg: #f6f9fc;
-    --bg-subtle: #eef4fa;
+    --bg: #f2f2f7;
+    --bg-subtle: #e9e9ef;
+    --inset-bg: #f2f2f7;
     --card: #ffffff;
-    --border: #dde7f1;
-    --border-strong: #c6d7e8;
-    --ink: #162333;
-    --ink-2: #526478;
-    --ink-3: #7c8ea3;
+    --border: rgba(60, 60, 67, 0.12);
+    --border-strong: rgba(60, 60, 67, 0.22);
+    --ink: #1c1c1e;
+    --ink-2: #48484a;
+    --ink-3: #5c5c60;
 
     /* Church Brand Primary: Revival Blue (#00599D) */
     --rcc-blue: #00599d;
     --rcc-blue-dark: #004378;
-    --rcc-blue-soft: #e8f2fa;
-    --rcc-blue-track: #cfe3f4;
+    --rcc-blue-soft: #e6f0fa;
+    --rcc-blue-track: #d0e3f4;
+    --on-accent: #ffffff;
 
     /* 3-Ring Palette: 外圈 體 BODY(藍) / 中圈 魂 SOUL(青) / 內圈 靈 SPIRIT(橙金) */
-    --ring-spirit: #e68a00;        /* Inner Ring: 靈 SPIRIT (Vital Amber) */
+    --ring-spirit: #e68a00;        /* Inner Ring Stroke: 靈 SPIRIT (Vital Amber) */
+    --ring-spirit-text: #a85a00;   /* WCAG AA >= 4.6:1 text token on white & amber soft */
     --ring-spirit-track: #fce8c7;
     --ring-spirit-soft: #fef5e5;
 
-    --ring-soul: #0097a7;          /* Middle Ring: 魂 SOUL (Calm Teal) */
+    --ring-soul: #0097a7;          /* Middle Ring Stroke: 魂 SOUL (Calm Teal) */
+    --ring-soul-text: #007380;     /* WCAG AA >= 5.4:1 text token on white */
     --ring-soul-track: #cceef2;
     --ring-soul-soft: #e3f7f9;
 
     --ring-body: #00599d;          /* Outer Ring: 體 BODY (Revival Blue) */
     --ring-body-track: #d0e3f4;
-    --ring-body-soft: #e8f2fa;
+    --ring-body-soft: #e6f0fa;
 
     /* Compatibility aliases for shared journal/circle/profile components */
     --fit-blue: var(--rcc-blue);
@@ -60,12 +64,13 @@
 
     --fit-purple: #6d4aff;
     --fit-red: #d93025;
-    --fit-green: #188038;
+    --fit-green: #147032;
     --wa: #1faa59;
     --coach-label: #8a4b00;
 
-    --shadow-card: 0 2px 8px rgba(0, 56, 102, 0.06), 0 1px 2px rgba(0, 56, 102, 0.04);
-    --shadow-fab: 0 6px 18px rgba(0, 56, 102, 0.22), 0 2px 6px rgba(0, 56, 102, 0.12);
+    --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.03);
+    --shadow-card-hero: 0 2px 10px rgba(0, 89, 157, 0.08), 0 8px 24px rgba(0, 0, 0, 0.05);
+    --shadow-fab: 0 6px 20px rgba(0, 89, 157, 0.28), 0 2px 6px rgba(0, 0, 0, 0.12);
     --font-sans: "Noto Sans TC", "PingFang HK", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
     --font-serif: "Noto Serif TC", Georgia, serif;
     --u21-zoom: 1;
@@ -73,30 +78,36 @@
   }
 
   body.dark-theme {
-    --bg: #0e1620;
-    --bg-subtle: #162130;
-    --card: #1b2838;
-    --border: #283a4f;
-    --border-strong: #374f6b;
-    --ink: #f0f5fa;
-    --ink-2: #9db2c8;
-    --ink-3: #768ea6;
-    --rcc-blue: #3ea0f2;
-    --rcc-blue-dark: #1d75c2;
-    --rcc-blue-soft: rgba(62, 160, 242, 0.16);
-    --rcc-blue-track: rgba(62, 160, 242, 0.22);
+    --bg: #000000;
+    --bg-subtle: #2c2c2e;
+    --inset-bg: #2c2c2e;
+    --card: #1c1c1e;
+    --border: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --ink: #ffffff;
+    --ink-2: #aeaeb2;
+    --ink-3: #98989f;
+    --rcc-blue: #49a8f5;
+    --rcc-blue-dark: #2185d6;
+    --rcc-blue-soft: rgba(73, 168, 245, 0.16);
+    --rcc-blue-track: rgba(73, 168, 245, 0.24);
+    --on-accent: #061322;
     --coach-label: #ffcf66;
     --ring-spirit: #ffb300;
-    --ring-spirit-track: rgba(255, 179, 0, 0.2);
-    --ring-spirit-soft: rgba(255, 179, 0, 0.15);
+    --ring-spirit-text: #ffbe3b;
+    --ring-spirit-track: rgba(255, 179, 0, 0.22);
+    --ring-spirit-soft: rgba(255, 179, 0, 0.16);
     --ring-soul: #26c6da;
-    --ring-soul-track: rgba(38, 198, 218, 0.2);
-    --ring-soul-soft: rgba(38, 198, 218, 0.15);
-    --ring-body: #3ea0f2;
-    --ring-body-track: rgba(62, 160, 242, 0.22);
-    --ring-body-soft: rgba(62, 160, 242, 0.16);
-    --shadow-card: 0 3px 10px rgba(0, 0, 0, 0.35);
-    --shadow-fab: 0 6px 20px rgba(0, 0, 0, 0.5);
+    --ring-soul-text: #4dd4e6;
+    --ring-soul-track: rgba(38, 198, 218, 0.22);
+    --ring-soul-soft: rgba(38, 198, 218, 0.16);
+    --ring-body: #49a8f5;
+    --ring-body-track: rgba(73, 168, 245, 0.24);
+    --ring-body-soft: rgba(73, 168, 245, 0.16);
+    --fit-green: #34d399;
+    --shadow-card: none;
+    --shadow-card-hero: 0 0 0 1px rgba(73, 168, 245, 0.22);
+    --shadow-fab: 0 8px 24px rgba(0, 0, 0, 0.6);
   }
 
   /* Global UI zoom: apply CSS `zoom` on `html` via `--u21-zoom` instead of `transform: scale()`.
@@ -109,7 +120,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     min-height: 100vh;
-    padding-bottom: 94px;
+    padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px));
     overscroll-behavior-y: contain;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
@@ -121,8 +132,9 @@
     outline-offset: 2px;
   }
 
-  .ic { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0; }
+  .ic { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0; }
   .ic-sm { width: 16px; height: 16px; }
+  .u21-ui-ic { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0; display: inline-block; vertical-align: -2px; }
 
   #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 2147483640; transform: translate3d(0, 0, 500px); will-change: transform; }
   .snack {
@@ -136,20 +148,21 @@
   /* ================= TOP BAR WITH REVIVAL CHURCH LOGO ================= */
   .fit-topbar {
     position: sticky; top: 0; z-index: 100;
-    background: color-mix(in srgb, var(--card) 92%, transparent);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    padding-top: env(safe-area-inset-top, 0px);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 0.5px solid var(--border);
   }
   .fit-topbar-inner {
-    max-width: 560px; margin: 0 auto; padding: 8px 10px;
+    max-width: 560px; margin: 0 auto; padding: 8px 12px;
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
   }
   .brand-left {
     display: flex; align-items: center; gap: 6px; flex: 1 1 0; min-width: 0;
   }
   .church-icon-btn {
-    width: 32px; height: 32px; border-radius: 9px; overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--rcc-blue) 25%, transparent);
+    width: 34px; height: 34px; border-radius: 10px; overflow: hidden;
+    border: 0;
     background: #00599d; padding: 0; cursor: pointer; flex-shrink: 0;
     box-shadow: 0 2px 6px rgba(0, 89, 157, 0.22);
   }
@@ -157,14 +170,15 @@
 
   .fit-day-pill {
     display: inline-flex; align-items: center; gap: 1px;
-    background: var(--bg-subtle); border: 1px solid var(--border);
-    border-radius: 999px; padding: 2px 3px; flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden;
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 999px; padding: 2px 4px; flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   }
   .fit-day-arrow {
-    width: 24px; height: 26px; border-radius: 50%; border: 0; background: transparent;
+    width: 28px; height: 30px; border-radius: 50%; border: 0; background: transparent;
     color: var(--ink-2); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
   }
-  .fit-day-arrow:hover { background: var(--border); color: var(--ink); }
+  .fit-day-arrow:hover { background: var(--bg-subtle); color: var(--ink); }
   .fit-day-select {
     border: 0; background: transparent; color: var(--ink);
     font-size: .8rem; font-weight: 700; outline: none; cursor: pointer; font-family: inherit;
@@ -173,17 +187,17 @@
   }
   .fit-day-select option { background: var(--card); color: var(--ink); }
 
-  .top-right-icons { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+  .top-right-icons { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
   .top-circle-btn {
-    width: 30px; height: 30px; border-radius: 50%; border: 0; background: transparent;
+    width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent;
     color: var(--ink-2); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     transition: background .16s;
   }
   .top-circle-btn:hover { background: var(--bg-subtle); color: var(--rcc-blue); }
   .avatar-circle {
-    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
     background: linear-gradient(135deg, var(--rcc-blue), var(--ring-soul));
-    color: #fff; font-weight: 800; font-size: .72rem; border: 0; cursor: pointer;
+    color: #fff; font-weight: 800; font-size: .74rem; border: 0; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
   }
 
@@ -241,11 +255,11 @@
   /* ================= SHARED CARDS & TYPOGRAPHY ================= */
   .fit-card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
+    border: 0;
+    border-radius: 20px;
     padding: 16px;
     box-shadow: var(--shadow-card);
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
   .fit-card-head {
     display: flex;
@@ -254,22 +268,22 @@
     gap: 10px;
     margin-bottom: 10px;
   }
-  .fit-card-title { font-size: .98rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
-  .fit-card-sub { font-size: .76rem; color: var(--ink-2); margin-top: 2px; }
+  .fit-card-title { font-size: .98rem; font-weight: 800; color: var(--ink); line-height: 1.3; letter-spacing: -0.01em; }
+  .fit-card-sub { font-size: .76rem; color: var(--ink-3); margin-top: 2px; }
   .fit-section-label {
     font-size: .72rem; font-weight: 700; letter-spacing: 1px;
-    text-transform: uppercase; color: var(--ink-2); margin: 16px 2px 8px;
+    text-transform: uppercase; color: var(--ink-3); margin: 16px 2px 8px;
   }
 
-  /* ================= MODE A: GOOGLE FIT 3-RING HERO ================= */
+  /* ================= MODE A: APPLE HEALTH 3-RING HERO ================= */
   .fit-hero {
     display: flex; flex-direction: column; align-items: center;
-    padding: 14px 12px 16px;
+    padding: 18px 14px 16px;
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    box-shadow: var(--shadow-card);
-    margin-bottom: 12px;
+    border: 0;
+    border-radius: 22px;
+    box-shadow: var(--shadow-card-hero);
+    margin-bottom: 14px;
   }
   .fit-ring-stage {
     position: relative; width: 206px; height: 206px; margin-bottom: 12px;
@@ -297,8 +311,8 @@
     font-family: inherit; transition: all .15s;
   }
   .fit-legend-btn:hover { border-color: var(--rcc-blue); }
-  .fit-legend-btn.done-spirit { background: var(--ring-spirit-soft); border-color: var(--ring-spirit); color: var(--ring-spirit); }
-  .fit-legend-btn.done-soul { background: var(--ring-soul-soft); border-color: var(--ring-soul); color: var(--ring-soul); }
+  .fit-legend-btn.done-spirit { background: var(--ring-spirit-soft); border-color: var(--ring-spirit); color: var(--ring-spirit-text); }
+  .fit-legend-btn.done-soul { background: var(--ring-soul-soft); border-color: var(--ring-soul); color: var(--ring-soul-text); }
   .fit-legend-btn.done-body { background: var(--ring-body-soft); border-color: var(--ring-body); color: var(--ring-body); }
 
   .fit-metrics-strip {
@@ -470,7 +484,7 @@
   }
   .btn:hover { background: var(--bg-subtle); }
   .btn:active { transform: scale(0.97); }
-  .btn-blue { background: var(--rcc-blue); color: #fff; border-color: transparent; }
+  .btn-blue { background: var(--rcc-blue); color: var(--on-accent); border-color: transparent; }
   .btn-blue:hover { background: var(--rcc-blue-dark); }
   .btn-mint { background: var(--ring-soul); color: #fff; border-color: transparent; }
   .btn-text { border: 0; background: transparent; color: var(--rcc-blue); padding: 6px 8px; font-weight: 700; cursor: pointer; font-family: inherit; }
@@ -539,63 +553,74 @@
   .fit-fab {
     position: fixed;
     right: max(18px, calc(50% - 262px));
-    bottom: 76px;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
     z-index: 140;
     width: 56px; height: 56px; border-radius: 50%;
-    border: 2px solid var(--rcc-blue-soft);
+    border: 0;
     background: var(--rcc-blue);
-    color: #fff;
+    color: var(--on-accent);
     box-shadow: var(--shadow-fab);
     cursor: pointer; display: flex; align-items: center; justify-content: center;
-    transition: transform .16s;
+    transition: transform .16s, background .16s;
   }
   .fit-fab:hover { transform: scale(1.06); background: var(--rcc-blue-dark); }
   .fit-fab:active { transform: scale(0.95); }
+  body.u21-tab-more .fit-fab, .fit-fab[hidden] { display: none !important; }
 
   /* ================= BOTTOM NAV (5 TABS) ================= */
   .fit-bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 130;
-    background: var(--card); border-top: 1px solid var(--border);
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-top: 0.5px solid var(--border);
     padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
   }
   .fit-bottom-inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
   .fit-nav-btn {
-    border: 0; background: transparent; color: var(--ink-2);
+    border: 0; background: transparent; color: var(--ink-3);
     min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 3px; cursor: pointer; font-family: inherit; padding: 0 2px;
   }
   .fit-nav-btn.active { color: var(--rcc-blue); font-weight: 800; }
   .fit-nav-lbl { font-size: .66rem; white-space: nowrap; }
 
-  /* ===== 「更多」分頁：完整工具箱卡片列 ===== */
-  .u21-more-list { display: flex; flex-direction: column; gap: 8px; }
+  /* ===== 「更多」分頁：iOS 原生清爽分組清單 ===== */
+  .u21-more-list { display: flex; flex-direction: column; gap: 9px; }
   .u21-more-row {
     width: 100%; display: flex; align-items: center; gap: 12px;
     padding: 12px 14px; border-radius: 14px;
-    border: 1px solid var(--border); background: var(--bg-subtle);
+    border: 0; background: var(--inset-bg);
     color: var(--ink); text-decoration: none; text-align: left;
     cursor: pointer; font-family: inherit;
-    transition: background .15s, border-color .15s, transform .12s;
+    transition: background .15s, transform .12s;
   }
-  .u21-more-row:hover { border-color: var(--rcc-blue); }
+  .u21-more-row:hover { background: var(--bg-subtle); }
   .u21-more-row:active { transform: scale(.99); }
   .u21-more-row[hidden] { display: none !important; }
   .u21-more-ico {
     width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.15rem; background: var(--card); border: 1px solid var(--border);
+    background: var(--rcc-blue-soft); color: var(--rcc-blue);
   }
+  .u21-more-ico svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .u21-more-ico.ico-blue { background: var(--rcc-blue-soft); color: var(--rcc-blue); }
+  .u21-more-ico.ico-amber { background: var(--ring-spirit-soft); color: var(--ring-spirit-text); }
+  .u21-more-ico.ico-teal { background: var(--ring-soul-soft); color: var(--ring-soul-text); }
+  .u21-more-ico.ico-green { background: rgba(20, 112, 50, 0.12); color: var(--fit-green); }
+  body.dark-theme .u21-more-ico.ico-green { background: rgba(52, 211, 153, 0.16); color: #34d399; }
+  .u21-more-ico.ico-purple { background: rgba(109, 74, 255, 0.12); color: var(--fit-purple); }
+  body.dark-theme .u21-more-ico.ico-purple { background: rgba(167, 139, 250, 0.18); color: #a78bfa; }
   .u21-more-meta { flex: 1; min-width: 0; }
   .u21-more-title { font-size: .9rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
-  .u21-more-sub { font-size: .74rem; color: var(--ink-2); margin-top: 2px; line-height: 1.4; }
+  .u21-more-sub { font-size: .74rem; color: var(--ink-3); margin-top: 2px; line-height: 1.4; }
   .u21-more-pill {
     font-size: .7rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
     white-space: nowrap; flex-shrink: 0;
     background: var(--rcc-blue-soft); color: var(--rcc-blue);
   }
-  .u21-more-pill.done { background: rgba(16,185,129,.14); color: var(--fit-green, #059669); }
-  .u21-more-pill.warn { background: rgba(245,158,11,.16); color: #b45309; }
-  body.dark-theme .u21-more-pill.warn { color: #fbbf24; }
+  .u21-more-pill.done { background: rgba(20, 112, 50, 0.14); color: var(--fit-green); }
+  body.dark-theme .u21-more-pill.done { background: rgba(52, 211, 153, 0.16); color: #34d399; }
+  .u21-more-pill.warn { background: var(--ring-spirit-soft); color: var(--ring-spirit-text); }
   .u21-more-chev { color: var(--ink-3); font-size: 1rem; font-weight: 700; flex-shrink: 0; }
 
   /* PWA 安裝提示：低干擾，位於底部導覽列上方；可關閉並記住選擇 */
@@ -621,12 +646,12 @@
   #u21UpdateBar span { flex: 1; font-weight: 700; }
   #u21UpdateBar button {
     border: 0; border-radius: 10px; padding: 6px 12px; font-weight: 800;
-    font-family: inherit; cursor: pointer; background: var(--rcc-blue); color: #fff;
+    font-family: inherit; cursor: pointer; background: var(--rcc-blue); color: var(--on-accent);
   }
   body.u21-gate-open #u21UpdateBar { bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 99996; }
-  .u21-install-bar span { flex: 1; font-weight: 700; }
+  .u21-install-bar span { flex: 1; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
   .u21-install-bar button { border: 0; border-radius: 10px; padding: 6px 12px; font-weight: 800; font-family: inherit; cursor: pointer; }
-  #u21InstallBtn { background: var(--rcc-blue); color: #fff; }
+  #u21InstallBtn { background: var(--rcc-blue); color: var(--on-accent); }
   #u21InstallClose { background: transparent; color: var(--ink-3); font-size: 1.1rem; padding: 4px 8px; }
   /* 倒數頁：置底（無底部導覽列），並用深藍底配色配合倒數頁背景 */
   body.u21-gate-open .u21-install-bar {
@@ -740,8 +765,8 @@
   /* Map & Team */
   .mate-card { border: 1px solid var(--border); border-radius: 14px; padding: 13px; background: var(--bg-subtle); margin-bottom: 10px; }
   .mini-pill { font-size: .7rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--border); opacity: .45; }
-  .mini-pill.on-spirit { opacity: 1; background: var(--ring-spirit-soft); border-color: var(--ring-spirit); color: var(--ring-spirit); }
-  .mini-pill.on-soul { opacity: 1; background: var(--ring-soul-soft); border-color: var(--ring-soul); color: var(--ring-soul); }
+  .mini-pill.on-spirit { opacity: 1; background: var(--ring-spirit-soft); border-color: var(--ring-spirit); color: var(--ring-spirit-text); }
+  .mini-pill.on-soul { opacity: 1; background: var(--ring-soul-soft); border-color: var(--ring-soul); color: var(--ring-soul-text); }
   .mini-pill.on-body { opacity: 1; background: var(--ring-body-soft); border-color: var(--ring-body); color: var(--ring-body); }
 
   @media (prefers-reduced-motion: reduce) {
@@ -2127,14 +2152,14 @@
   }
   .yv-note-ta:focus { border-color: #fff; }
 
-  /* ================= HOME SINGLE-WINDOW FIVE-THINGS ENTRY CARD (UNIFIED REVIVAL BLUE) ================= */
+  /* ================= HOME SINGLE-WINDOW FIVE-THINGS ENTRY CARD (THEME B iOS HERO) ================= */
   .yv-home-entry {
     position: relative;
     width: 100%;
-    border: 1px solid color-mix(in srgb, var(--rcc-blue) 26%, var(--border));
-    border-radius: 18px;
+    border: 0;
+    border-radius: 22px;
     overflow: hidden;
-    padding: 16px 18px;
+    padding: 18px;
     text-align: left;
     color: var(--ink);
     cursor: pointer;
@@ -2142,34 +2167,34 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-bottom: 12px;
-    background: linear-gradient(180deg, var(--rcc-blue-soft) 0%, var(--card) 58%);
-    box-shadow: var(--shadow-card);
-    transition: border-color .16s ease, transform .14s ease, box-shadow .16s ease;
+    margin-bottom: 14px;
+    background: var(--card);
+    box-shadow: var(--shadow-card-hero);
+    transition: transform .14s ease, box-shadow .16s ease;
   }
-  .yv-home-entry:hover { border-color: var(--rcc-blue); transform: translateY(-1px); }
+  .yv-home-entry:hover { transform: translateY(-1px); }
   .yv-home-entry:active { transform: scale(.99); }
   .yv-home-kicker {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: .74rem; font-weight: 800; color: var(--rcc-blue); letter-spacing: .3px;
+    font-size: .74rem; font-weight: 800; color: var(--rcc-blue); letter-spacing: .4px;
   }
   .yv-home-pill {
-    background: var(--card); color: var(--rcc-blue);
-    border: 1px solid color-mix(in srgb, var(--rcc-blue) 22%, var(--border));
-    padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700;
+    background: var(--rcc-blue-soft); color: var(--rcc-blue);
+    border: 0;
+    padding: 4px 10px; border-radius: 999px; font-size: .72rem; font-weight: 800;
   }
   .yv-home-ref {
-    font-size: .98rem; font-weight: 800; color: var(--ink); margin-top: -4px;
+    font-size: 1.02rem; font-weight: 800; color: var(--ink); margin-top: -2px; letter-spacing: -0.01em;
   }
   .yv-home-quote {
     font-family: var(--font-serif);
     font-size: .92rem;
     font-weight: 600;
-    line-height: 1.65;
+    line-height: 1.7;
     color: var(--ink);
-    background: var(--card);
-    border-radius: 12px;
-    padding: 11px 13px;
+    background: var(--inset-bg);
+    border-radius: 14px;
+    padding: 12px 14px;
   }
   .yv-home-footer {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -2177,9 +2202,9 @@
   }
   .yv-home-cta {
     display: inline-flex; align-items: center; gap: 5px;
-    background: var(--rcc-blue); color: #fff;
-    font-size: .82rem; font-weight: 700;
-    padding: 8px 16px; border-radius: 999px;
+    background: var(--rcc-blue); color: var(--on-accent);
+    font-size: .82rem; font-weight: 800;
+    padding: 9px 16px; border-radius: 999px;
   }
 
   /* ================= FULLSCREEN IMMERSIVE MORNING TRANSCRIPT READER ================= */
@@ -2333,9 +2358,9 @@
   }
   .u21-gate-aa-btn:hover { background: rgba(255,255,255,.16); }
   .u21-top-aa-btn {
-    border: 1px solid var(--border); background: var(--bg-subtle);
-    color: var(--ink); border-radius: 999px; height: 30px; min-width: 30px; padding: 0 8px;
-    font-size: .72rem; font-weight: 800; cursor: pointer; font-family: inherit;
+    border: 0.5px solid var(--border); background: var(--card);
+    color: var(--ink); border-radius: 999px; height: 34px; min-width: 34px; padding: 0 9px;
+    font-size: .74rem; font-weight: 800; cursor: pointer; font-family: inherit;
     display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; flex-shrink: 0;
   }
   .u21-zoom-pop {
@@ -2496,7 +2521,7 @@
     border-radius: 999px; padding: 5px 10px; font-size: .72rem; font-weight: 700;
     cursor: pointer; font-family: inherit;
   }
-  .u21-fp-pill.active { background: var(--rcc-blue); color: #fff; border-color: var(--rcc-blue); }
+  .u21-fp-pill.active { background: var(--rcc-blue); color: var(--on-accent); border-color: var(--rcc-blue); }
   .u21-fp-list {
     display: flex; flex-direction: column; gap: 8px;
     max-height: 430px; overflow-y: auto; margin-top: 10px; padding-right: 2px;
@@ -2528,8 +2553,8 @@
   }
   .u21-fp-row input { margin-top: 3px; accent-color: var(--rcc-blue); flex-shrink: 0; }
   .u21-fp-tag { font-weight: 800; flex-shrink: 0; }
-  .u21-fp-tag.sp { color: var(--ring-spirit); }
-  .u21-fp-tag.so { color: var(--ring-soul); }
+  .u21-fp-tag.sp { color: var(--ring-spirit-text); }
+  .u21-fp-tag.so { color: var(--ring-soul-text); }
   .u21-fp-tag.bo { color: var(--ring-body); }
   .u21-fp-note {
     margin-top: 5px; padding: 6px 8px; border-radius: 8px;
@@ -2566,7 +2591,7 @@ try {
   if (localStorage.getItem('u21_theme') === 'dark') {
     document.body.classList.add('dark-theme');
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', '#0f172a');
+    if (m) m.setAttribute('content', '#000000');
   }
   const zRaw = parseFloat(localStorage.getItem('u21_ui_zoom') || '');
   if (Number.isFinite(zRaw)) {
@@ -2582,7 +2607,7 @@ try {
   #u21Boot {
     position: fixed; inset: 0; z-index: 2147483000;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
-    background: var(--bg, #f6f9fc);
+    background: var(--bg, #f2f2f7);
     opacity: 0; animation: u21BootIn .45s ease .25s forwards;
     transition: opacity .35s ease;
   }
@@ -2709,7 +2734,7 @@ try {
     </div>
     <p class="u21-gate-verse">「親愛的兄弟啊，我願你凡事興盛，身體健壯，正如你的靈魂興盛一樣。」<b>約翰三書 1:2</b></p>
     <div class="u21-gate-actions">
-      <a class="u21-gate-btn signup" id="u21GateSignup" href="https://form.jotform.com/263460958916470" target="_blank" rel="noopener noreferrer" data-no-t2s="1" title="將開啟新分頁前往報名表">📝 立即報名 · 2027 更新21</a>
+      <a class="u21-gate-btn signup" id="u21GateSignup" href="https://form.jotform.com/263460958916470" target="_blank" rel="noopener noreferrer" data-no-t2s="1" title="將開啟新分頁前往報名表"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg> 立即報名 · 2027 更新21</a>
       <a class="u21-gate-btn" href="assets/update21-opening.ics?sharecode=W6AZEGXQPG" type="text/calendar">加入日曆</a>
     </div>
     <p class="u21-gate-foot u21-gate-secret" onclick="u21GateSecretTap()">開營日 00:00 自動解鎖全部 21 天內容<br>倒數以你手機時間為準</p>
@@ -2852,7 +2877,7 @@ try {
 </div>
 
 <!-- ================= FLOATING '+' FAB ================= -->
-<button class="fit-fab" onclick="openQuickAdd()" aria-label="快速記錄或操作" title="快速打卡與操作">
+<button class="fit-fab" id="u21QuickFab" onclick="openQuickAdd()" aria-label="快速記錄或操作" title="快速打卡與操作">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
     <path d="M12 5v14M5 12h14"/>
   </svg>
@@ -5498,11 +5523,11 @@ function renderHome() {
           </div>
           <div class="hybrid-stats">
             <button class="hybrid-line ${r.spiritPct>=100?'done-spirit':''}" onclick="playPillar(isEveningNow()?'evening':'morning')">
-              <span><b style="color:var(--ring-spirit)">● 靈</b> · ${r.spiritPct}%</span>
+              <span><b style="color:var(--ring-spirit-text)">● 靈</b> · ${r.spiritPct}%</span>
               <span style="font-size:.72rem;font-weight:700;color:var(--rcc-blue)">${r.spiritPct>=100 ? '已自動閉合 ✓' : '播完自動推進'}</span>
             </button>
             <button class="hybrid-line ${ds.soul?'done-soul':''}" onclick="toggleQuest('soul')">
-              <span><b style="color:var(--ring-soul)">● 魂</b> · ${r.soulPct}%</span>
+              <span><b style="color:var(--ring-soul-text)">● 魂</b> · ${r.soulPct}%</span>
               <span style="font-size:.72rem;font-weight:700;color:var(--ink-2)">${ds.soul ? '已顧及 ✓' : '未顧及・1撳'}</span>
             </button>
             <button class="hybrid-line ${ds.body?'done-body':''}" onclick="toggleQuest('body')">
@@ -6526,8 +6551,8 @@ function renderJournal() {
     body = `<div class="fit-card-sub" style="color:var(--rcc-blue);font-weight:700">STEP 4 / 5 · 今日訓練菜單（靈・魂・體）</div>
       ${renderMicroTool(d, ds)}
       <div class="trio-stack">
-        <div class="trio-row ${ds.spirit?'done':''}"><b style="font-size:.82rem;color:var(--ring-spirit)">1. 靈 · SPIRIT (+20 SPR)</b><div style="font-size:.88rem;line-height:1.6">${d.spirit2}</div><button class="btn ${ds.spirit?'btn-mint':'btn-blue'}" onclick="toggleQuest('spirit')">${ds.spirit?'✓ 靈環已閉合':'完成「靈」行動'}</button></div>
-        <div class="trio-row ${ds.soul?'done':''}"><b style="font-size:.82rem;color:var(--ring-soul)">2. 魂 · SOUL (+20 MND)</b><div style="font-size:.88rem;line-height:1.6">${d.soul2}</div><button class="btn ${ds.soul?'btn-mint':'btn-blue'}" onclick="toggleQuest('soul')">${ds.soul?'✓ 魂環已閉合':'完成「魂」行動'}</button></div>
+        <div class="trio-row ${ds.spirit?'done':''}"><b style="font-size:.82rem;color:var(--ring-spirit-text)">1. 靈 · SPIRIT (+20 SPR)</b><div style="font-size:.88rem;line-height:1.6">${d.spirit2}</div><button class="btn ${ds.spirit?'btn-mint':'btn-blue'}" onclick="toggleQuest('spirit')">${ds.spirit?'✓ 靈環已閉合':'完成「靈」行動'}</button></div>
+        <div class="trio-row ${ds.soul?'done':''}"><b style="font-size:.82rem;color:var(--ring-soul-text)">2. 魂 · SOUL (+20 MND)</b><div style="font-size:.88rem;line-height:1.6">${d.soul2}</div><button class="btn ${ds.soul?'btn-mint':'btn-blue'}" onclick="toggleQuest('soul')">${ds.soul?'✓ 魂環已閉合':'完成「魂」行動'}</button></div>
         <div class="trio-row ${ds.body?'done':''}"><b style="font-size:.82rem;color:var(--ring-body)">3. 體 · BODY (+20 STR)</b><div style="font-size:.88rem;line-height:1.6">${d.body}</div><button class="btn ${ds.body?'btn-mint':'btn-blue'}" onclick="toggleQuest('body')">${ds.body?'✓ 體環已閉合':'完成「體」行動'}</button></div>
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:16px">
@@ -6811,11 +6836,11 @@ function u21RenderAssessmentCardHtml() {
       </div>
       <div class="u21-radar-grid">${radars}</div>
       <div class="u21-as-btns">
-        <button type="button" class="btn u21-as-btn-b" onclick="u21OpenAssessment('before')">${b ? '✏️ 修改計劃前問卷' : '📝 填寫計劃前問卷'}</button>
-        <button type="button" class="btn u21-as-btn-a" onclick="u21OpenAssessment('after')">${a ? '✏️ 修改計劃後問卷' : '🌟 填寫計劃後問卷'}</button>
+        <button type="button" class="btn u21-as-btn-b" onclick="u21OpenAssessment('before')"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>${b ? '修改計劃前問卷' : '填寫計劃前問卷'}</button>
+        <button type="button" class="btn u21-as-btn-a" onclick="u21OpenAssessment('after')"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>${a ? '修改計劃後問卷' : '填寫計劃後問卷'}</button>
       </div>
       <div class="u21-as-btns" style="margin-top:8px">
-        <button type="button" class="btn btn-blue" onclick="u21DownloadAssessmentPng()">📤 分享／儲存我的雷達圖</button>
+        <button type="button" class="btn btn-blue" onclick="u21DownloadAssessmentPng()"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>分享／儲存我的雷達圖</button>
       </div>
       ${refHtml ? `<div class="u21-ref-grid">${refHtml}</div>` : ''}
     </div>`;
@@ -7580,8 +7605,8 @@ function u21RenderFootprintCardHtml() {
         <div class="u21-fp-stat"><div class="u21-fp-stat-num">${mCnt}/21</div><div class="u21-fp-stat-lbl">☀️ 天天靈聽</div></div>
         <div class="u21-fp-stat"><div class="u21-fp-stat-num">${eCnt}/21</div><div class="u21-fp-stat-lbl">📺 八點半／崇拜</div></div>
         <div class="u21-fp-stat"><div class="u21-fp-stat-num" style="color:var(--fit-green)">${activeCnt}/21</div><div class="u21-fp-stat-lbl">✨ 已操練日數</div></div>
-        <div class="u21-fp-stat"><div class="u21-fp-stat-num" style="color:var(--ring-spirit)">${spCnt}/21</div><div class="u21-fp-stat-lbl">💙 靈行動</div></div>
-        <div class="u21-fp-stat"><div class="u21-fp-stat-num" style="color:var(--ring-soul)">${soCnt}/21</div><div class="u21-fp-stat-lbl">💚 魂行動</div></div>
+        <div class="u21-fp-stat"><div class="u21-fp-stat-num" style="color:var(--ring-spirit-text)">${spCnt}/21</div><div class="u21-fp-stat-lbl">💙 靈行動</div></div>
+        <div class="u21-fp-stat"><div class="u21-fp-stat-num" style="color:var(--ring-soul-text)">${soCnt}/21</div><div class="u21-fp-stat-lbl">💚 魂行動</div></div>
         <div class="u21-fp-stat"><div class="u21-fp-stat-num" style="color:var(--ring-body)">${boCnt}/21</div><div class="u21-fp-stat-lbl">🧡 體行動</div></div>
       </div>
       ${listHtml}
@@ -7611,8 +7636,8 @@ function renderProfile() {
         <div class="fit-prog-track"><div class="fit-prog-fill" style="width:${st.lvPct}%"></div></div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:8px">
-        <div style="background:var(--ring-spirit-soft);padding:10px;border-radius:12px"><div style="font-size:1.1rem;font-weight:800;color:var(--ring-spirit)">${st.sprPts}</div><div style="font-size:.72rem;color:var(--ink-2)">靈積分</div></div>
-        <div style="background:var(--ring-soul-soft);padding:10px;border-radius:12px"><div style="font-size:1.1rem;font-weight:800;color:var(--ring-soul)">${st.mndPts}</div><div style="font-size:.72rem;color:var(--ink-2)">魂積分</div></div>
+        <div style="background:var(--ring-spirit-soft);padding:10px;border-radius:12px"><div style="font-size:1.1rem;font-weight:800;color:var(--ring-spirit-text)">${st.sprPts}</div><div style="font-size:.72rem;color:var(--ink-2)">靈積分</div></div>
+        <div style="background:var(--ring-soul-soft);padding:10px;border-radius:12px"><div style="font-size:1.1rem;font-weight:800;color:var(--ring-soul-text)">${st.mndPts}</div><div style="font-size:.72rem;color:var(--ink-2)">魂積分</div></div>
         <div style="background:var(--ring-body-soft);padding:10px;border-radius:12px"><div style="font-size:1.1rem;font-weight:800;color:var(--ring-body)">${st.strPts}</div><div style="font-size:.72rem;color:var(--ink-2)">體積分</div></div>
       </div>
       <div style="margin-top:8px;padding:6px 10px;border-radius:10px;background:var(--bg-subtle);display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--ink-2)">
@@ -7669,7 +7694,7 @@ function renderMore() {
       </div>
       <div class="u21-more-list">
         <button type="button" class="u21-more-row" id="u21InfoSignupBtn" ${signupOpen ? '' : 'hidden'} onclick="u21OpenSignupForm()">
-          <span class="u21-more-ico" aria-hidden="true">📝</span>
+          <span class="u21-more-ico ico-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
           <span class="u21-more-meta">
             <div class="u21-more-title">報名表格 · 2027 更新21</div>
             <div class="u21-more-sub">補交或查看教會活動報名登記</div>
@@ -7679,7 +7704,7 @@ function renderMore() {
         </button>
 
         <button type="button" class="u21-more-row" onclick="u21OpenAdventArchive()">
-          <span class="u21-more-ico" aria-hidden="true">🎁</span>
+          <span class="u21-more-ico ico-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
           <span class="u21-more-meta">
             <div class="u21-more-title">回味開營前 15 份小禮物</div>
             <div class="u21-more-sub">隨時重溫冬至、平安夜、聖誕、元旦與前夕驚喜</div>
@@ -7689,7 +7714,7 @@ function renderMore() {
         </button>
 
         <a class="u21-more-row" href="assets/guide.html?sharecode=W6AZEGXQPG">
-          <span class="u21-more-ico" aria-hidden="true">📖</span>
+          <span class="u21-more-ico ico-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg></span>
           <span class="u21-more-meta">
             <div class="u21-more-title">使用指南（圖解步驟）</div>
             <div class="u21-more-sub">一分鐘看懂每日五步、三環積分與小組互動</div>
@@ -7698,7 +7723,7 @@ function renderMore() {
         </a>
 
         <button type="button" class="u21-more-row" id="u21AboutInstallEntry" ${isStandalone ? 'hidden' : ''} onclick="window.u21ReopenPwaInstall && window.u21ReopenPwaInstall()">
-          <span class="u21-more-ico" aria-hidden="true">📲</span>
+          <span class="u21-more-ico ico-purple" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01M9 9l3 3 3-3M12 6v6"/></svg></span>
           <span class="u21-more-meta">
             <div class="u21-more-title">加入主畫面（安裝 App）</div>
             <div class="u21-more-sub">像原生 App 一樣全屏開啟，每日操練更順手</div>
@@ -7717,7 +7742,7 @@ function renderMore() {
       </div>
       <div class="u21-more-list">
         <button type="button" class="u21-more-row" onclick="u21OpenAssessment('before')">
-          <span class="u21-more-ico" aria-hidden="true">📊</span>
+          <span class="u21-more-ico ico-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
           <span class="u21-more-meta">
             <div class="u21-more-title">計劃前自我評估</div>
             <div class="u21-more-sub">2 分鐘建立起點分數，同時解鎖全部 15 份小禮物</div>
@@ -7727,7 +7752,7 @@ function renderMore() {
         </button>
 
         <button type="button" class="u21-more-row" onclick="u21OpenAssessment('after')">
-          <span class="u21-more-ico" aria-hidden="true">🌟</span>
+          <span class="u21-more-ico ico-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
           <span class="u21-more-meta">
             <div class="u21-more-title">計劃後自我評估</div>
             <div class="u21-more-sub">完成 21 天後填寫，查看前後蛻變對比與完賽證明</div>
@@ -7747,7 +7772,7 @@ function renderMore() {
       </div>
       <div class="u21-more-list">
         <button type="button" class="u21-more-row" onclick="exportBackup()">
-          <span class="u21-more-ico" aria-hidden="true">💾</span>
+          <span class="u21-more-ico ico-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
           <span class="u21-more-meta">
             <div class="u21-more-title">匯出備份檔（JSON）</div>
             <div class="u21-more-sub">下載 21 天打卡、問卷、小禮物與完賽印章紀錄</div>
@@ -7756,7 +7781,7 @@ function renderMore() {
         </button>
 
         <button type="button" class="u21-more-row" onclick="triggerImportBackup()">
-          <span class="u21-more-ico" aria-hidden="true">📂</span>
+          <span class="u21-more-ico ico-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
           <span class="u21-more-meta">
             <div class="u21-more-title">匯入還原備份</div>
             <div class="u21-more-sub">從早前匯出的 JSON 備份檔恢復你的個人紀錄</div>
@@ -7804,8 +7829,8 @@ function openQuickAdd() {
   const d = state.currentDay;
   document.getElementById('quickAddBody').innerHTML = `
     <div style="font-size:.76rem;font-weight:700;color:var(--rcc-blue);margin-bottom:10px">快速記錄 · DAY ${d}</div>
-    <button class="quick-action-btn" onclick="closeModal('quickAddModal');playPillar('morning')"><span>☀️ 播放「天天靈聽」</span><span style="color:var(--ring-spirit)">+20 分</span></button>
-    <button class="quick-action-btn" onclick="closeModal('quickAddModal');playPillar('evening')"><span>📺 進入 20:30「八點半」</span><span style="color:var(--fit-red)">+20 分</span></button>
+    <button class="quick-action-btn" onclick="closeModal('quickAddModal');playPillar('morning')"><span style="display:inline-flex;align-items:center;gap:8px"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>播放「天天靈聽」</span><span style="color:var(--ring-spirit-text);font-weight:800">+20 分</span></button>
+    <button class="quick-action-btn" onclick="closeModal('quickAddModal');playPillar('evening')"><span style="display:inline-flex;align-items:center;gap:8px"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>進入 20:30「八點半」</span><span style="color:var(--fit-red);font-weight:800">+20 分</span></button>
   `;
   document.getElementById('quickAddModal').classList.add('open');
 }
@@ -7854,6 +7879,9 @@ function setTab(t) {
   });
   const vt = document.getElementById('viewHomeTop');
   if (vt) vt.style.display = t === 'home' ? 'block' : 'none';
+  if (document.body && document.body.classList) document.body.classList.toggle('u21-tab-more', t === 'more');
+  const fab = document.getElementById('u21QuickFab');
+  if (fab) fab.hidden = (t === 'more');
   renderAll(); window.scrollTo({ top:0, behavior:'smooth' });
 }
 function openStep(n) {
@@ -7956,7 +7984,7 @@ function toggleTheme() {
   const dark = document.body.classList.toggle('dark-theme');
   try { localStorage.setItem('u21_theme', dark ? 'dark' : 'light'); } catch (e) {}
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#0f172a' : '#00599d');
+  if (meta) meta.setAttribute('content', dark ? '#000000' : '#f2f2f7');
   u21SyncThemeButtons();
 }
 
@@ -8536,11 +8564,11 @@ function u21RenderLateJoinBannerHtml() {
       </div>
       <p class="u21-late-sub">${lateNote}</p>
       <div class="u21-late-actions">
-        ${needSignup ? `<button type="button" class="btn btn-blue" onclick="u21OpenSignupForm()">📝 立即補交報名表</button>
+        ${needSignup ? `<button type="button" class="btn btn-blue" onclick="u21OpenSignupForm()"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>立即補交報名表</button>
           <button type="button" class="btn" onclick="u21MarkSignedUp()">我已報名 ✓</button>` : ''}
-        ${st.missingBefore ? `<button type="button" class="btn btn-blue" onclick="u21OpenAssessment('before')">📊 填寫計劃前問卷（2 分鐘）</button>` : `<span style="font-size:.76rem;font-weight:700;color:var(--fit-green);align-self:center">✓ 已填計劃前問卷</span>`}
-        <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center" href="assets/guide.html?sharecode=W6AZEGXQPG">📖 使用指南（圖解步驟）</a>
-        <button type="button" class="btn" onclick="u21OpenAdventArchive()">🎁 回味開營前 15 份小禮物</button>
+        ${st.missingBefore ? `<button type="button" class="btn btn-blue" onclick="u21OpenAssessment('before')"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>填寫計劃前問卷（2 分鐘）</button>` : `<span style="font-size:.76rem;font-weight:700;color:var(--fit-green);align-self:center">✓ 已填計劃前問卷</span>`}
+        <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center" href="assets/guide.html?sharecode=W6AZEGXQPG"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>使用指南（圖解步驟）</a>
+        <button type="button" class="btn" onclick="u21OpenAdventArchive()"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>回味開營前 15 份小禮物</button>
       </div>
     </div>`;
 }
@@ -9341,7 +9369,7 @@ u21SyncThemeButtons();
 
 <!-- PWA 安裝提示：低干擾，倒數頁／App 均顯示，關閉後記住選擇 -->
 <div id="u21InstallBar" class="u21-install-bar" hidden>
-  <span>📲 加入主畫面，隨時開啟</span>
+  <span><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01M9 9l3 3 3-3M12 6v6"/></svg>加入主畫面，隨時開啟</span>
   <button id="u21InstallBtn" type="button">安裝</button>
   <button id="u21InstallClose" type="button" aria-label="關閉">×</button>
 </div>
