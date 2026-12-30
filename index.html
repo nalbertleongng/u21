@@ -661,6 +661,16 @@
     border: 0; background: transparent; color: inherit; font-size: 1rem; line-height: 1;
     padding: 2px 6px; cursor: pointer; opacity: .75; flex-shrink: 0;
   }
+  /* 首次進入 Day 1–21 自動彈出使用指南全屏覆蓋層（只自動顯示一次，之後於「更多」隨時重溫） */
+  .u21-guide-ov {
+    position: fixed; inset: 0; z-index: 99985;
+    background: var(--bg);
+    display: flex; flex-direction: column;
+  }
+  .u21-guide-ov[hidden] { display: none !important; }
+  .u21-guide-ov iframe {
+    width: 100%; height: 100%; border: 0; display: block; flex: 1; background: var(--bg);
+  }
 
   /* PWA 安裝提示：低干擾，位於底部導覽列上方；可關閉並記住選擇 */
   .u21-install-bar {
@@ -2919,6 +2929,11 @@ try {
   <button id="u21LightboxClose" onclick="u21CloseLightbox()" aria-label="關閉">✕</button>
   <img id="u21LightboxImg" src="" alt="">
   <div id="u21LightboxCap"></div>
+</div>
+
+<!-- ================= FULLSCREEN FIRST-VISIT & IN-APP GUIDE OVERLAY ================= -->
+<div id="u21GuideOverlay" class="u21-guide-ov" role="dialog" aria-modal="true" aria-label="更新21 使用指南" hidden>
+  <iframe id="u21GuideFrame" title="更新21 使用指南" src="about:blank"></iframe>
 </div>
 
 <!-- ================= FLOATING '+' FAB ================= -->
@@ -7711,11 +7726,11 @@ function renderProfile() {
 }
 
 /* ================= 「更多」分頁：完整工具箱 ================= */
-const U21_APP_VERSION = 'v102';
+const U21_APP_VERSION = 'v103';
 function renderMore() {
   const el = document.getElementById('viewMore');
   if (!el) return;
-  const appVer = (typeof U21_APP_VERSION === 'string' && U21_APP_VERSION) ? U21_APP_VERSION : 'v102';
+  const appVer = (typeof U21_APP_VERSION === 'string' && U21_APP_VERSION) ? U21_APP_VERSION : 'v103';
   const signupOpen = u21IsSignupOpen();
   const isStandalone = !!(window.u21IsStandalone && window.u21IsStandalone());
   const ms = u21GetMissingAssessments();
@@ -7760,7 +7775,7 @@ function renderMore() {
           <span class="u21-more-chev" aria-hidden="true">›</span>
         </button>
 
-        <a class="u21-more-row" href="assets/guide.html?sharecode=W6AZEGXQPG">
+        <a class="u21-more-row" href="assets/guide.html?sharecode=W6AZEGXQPG" onclick="return u21OpenGuideOverlay(false, event)">
           <span class="u21-more-ico ico-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg></span>
           <span class="u21-more-meta">
             <div class="u21-more-title">使用指南（圖解步驟）</div>
@@ -8517,7 +8532,7 @@ function u21CloseGate() {
   if (!gate || gate.hidden) return;
   gate.style.transition = 'opacity .45s ease';
   gate.style.opacity = '0';
-  setTimeout(() => { gate.hidden = true; gate.style.opacity = ''; gate.style.transition = ''; u21SyncAssignedDay(); renderAll(); }, 470);
+  setTimeout(() => { gate.hidden = true; gate.style.opacity = ''; gate.style.transition = ''; u21SyncAssignedDay(); renderAll(); u21MaybeShowFirstGuide(); }, 470);
 }
 /* ===== 同工預覽入口（2026-12-09 簡化）=====
    1) 倒數頁底部小字連點 5 下 → 直接開啟同工預覽（21 天全解鎖）
@@ -8619,7 +8634,7 @@ function u21RenderLateJoinBannerHtml() {
         ${needSignup ? `<button type="button" class="btn btn-blue" onclick="u21OpenSignupForm()"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>立即補交報名表</button>
           <button type="button" class="btn" onclick="u21MarkSignedUp()">我已報名 ✓</button>` : ''}
         ${st.missingBefore ? `<button type="button" class="btn btn-blue" onclick="u21OpenAssessment('before')"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>填寫計劃前問卷（2 分鐘）</button>` : `<span style="font-size:.76rem;font-weight:700;color:var(--fit-green);align-self:center">✓ 已填計劃前問卷</span>`}
-        <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center" href="assets/guide.html?sharecode=W6AZEGXQPG"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>使用指南（圖解步驟）</a>
+        <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center" href="assets/guide.html?sharecode=W6AZEGXQPG" onclick="return u21OpenGuideOverlay(false, event)"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>使用指南（圖解步驟）</a>
         <button type="button" class="btn" onclick="u21OpenAdventArchive()"><svg class="u21-ui-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>回味開營前 15 份小禮物</button>
       </div>
     </div>`;
@@ -9392,6 +9407,51 @@ function u21InitGradStampFromUrl() {
   } catch (e) {}
 }
 
+const U21_GUIDE_SEEN_KEY = 'u21_guide_seen_v1';
+function u21ShouldAutoShowGuide() {
+  try {
+    if (localStorage.getItem(U21_GUIDE_SEEN_KEY) === '1') return false;
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('noguide') === '1') return false;
+    const gate = document.getElementById('u21Gate');
+    if (gate && !gate.hidden) return false;
+    if (Date.now() < u21GateTarget().getTime() && !u21GateBypass()) return false;
+    return true;
+  } catch (e) { return false; }
+}
+function u21OpenGuideOverlay(isFirst, ev) {
+  if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+  const ov = document.getElementById('u21GuideOverlay');
+  const fr = document.getElementById('u21GuideFrame');
+  if (!ov || !fr) return true;
+  try { localStorage.setItem(U21_GUIDE_SEEN_KEY, '1'); } catch (e) {}
+  window._u21GuideFromFirst = !!isFirst;
+  const params = new URLSearchParams({ embedded: '1', sharecode: 'W6AZEGXQPG' });
+  if (isFirst) params.set('first', '1');
+  if (typeof u21IsStaffPreview === 'function' && u21IsStaffPreview()) params.set('coach', '1');
+  fr.src = 'assets/guide.html?' + params.toString();
+  ov.hidden = false;
+  return false;
+}
+function u21CloseGuideOverlay(fromFirst) {
+  const ov = document.getElementById('u21GuideOverlay');
+  const fr = document.getElementById('u21GuideFrame');
+  if (ov) ov.hidden = true;
+  if (fr) fr.src = 'about:blank';
+  const wasFirst = !!(fromFirst || window._u21GuideFromFirst);
+  window._u21GuideFromFirst = false;
+  if (wasFirst && typeof showSnack === 'function') {
+    showSnack('隨時可於底部「更多」分頁重溫《使用指南》與各項工具 ✓');
+  }
+}
+function u21MaybeShowFirstGuide() {
+  if (u21ShouldAutoShowGuide()) u21OpenGuideOverlay(true);
+}
+window.addEventListener('message', function (e) {
+  if (e && e.data && e.data.type === 'u21-guide-close') {
+    u21CloseGuideOverlay(!!e.data.first);
+  }
+});
 function u21InitGate() {
   if (u21GateBypass()) return;
   if (Date.now() >= u21GateTarget().getTime()) { u21CloseGate(); return; }
@@ -9417,6 +9477,8 @@ u21InitSvFont();
 u21InitUiLang();
 /* 深淺主題：同步倒數頁同 App 右上角兩個切換掣嘅圖示／標題 */
 u21SyncThemeButtons();
+/* 首次進入 Day 1–21（非倒數頁）自動彈出使用指南，只彈一次 */
+setTimeout(u21MaybeShowFirstGuide, 260);
 </script>
 
 <!-- PWA 安裝提示：低干擾，倒數頁／App 均顯示，關閉後記住選擇 -->
@@ -9506,7 +9568,7 @@ window.u21ApplyUpdate = function () {
 };
 /* 「更多」頁底部手動檢查更新：方便同工同弟兄姊妹一撳確認是否已到最新版本 */
 window.u21ManualCheckUpdate = function () {
-  var ver = (typeof U21_APP_VERSION === 'string' && U21_APP_VERSION) ? U21_APP_VERSION : 'v102';
+  var ver = (typeof U21_APP_VERSION === 'string' && U21_APP_VERSION) ? U21_APP_VERSION : 'v103';
   var toast = function (msg) { if (typeof showSnack === 'function') showSnack(msg); };
   if (!('serviceWorker' in navigator)) { toast('已是最新版本（' + ver + '）✓'); return; }
   toast('正在檢查最新版本…');

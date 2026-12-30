@@ -22,10 +22,43 @@
     --amber-light: #FFF0CC;
     --coral: #DF5544;
     --coral-light: #FDE4E0;
+    --purple: #6D4AFF;
+    --purple-light: #EFEAFF;
     --tape: rgba(52, 122, 208, 0.56);
     --font-hand: "LXGW WenKai TC", "PingFang HK", "Noto Sans TC", cursive, sans-serif;
     --font-ui: "Noto Sans TC", "PingFang HK", -apple-system, BlinkMacSystemFont, sans-serif;
   }
+
+  body.dark-theme {
+    --paper: #111113;
+    --paper-card: #1C1C1E;
+    --ink: #F5F5F7;
+    --ink-soft: #AEAEB2;
+    --blue: #49A8F5;
+    --blue-light: rgba(73, 168, 245, 0.18);
+    --green: #34D399;
+    --green-light: rgba(52, 211, 153, 0.16);
+    --amber: #FFB829;
+    --amber-light: rgba(255, 184, 41, 0.18);
+    --coral: #FF6B5B;
+    --coral-light: rgba(255, 107, 91, 0.18);
+    --purple: #A78BFA;
+    --purple-light: rgba(167, 139, 250, 0.18);
+  }
+  body.dark-theme .poster { border-color: rgba(255, 255, 255, 0.14); box-shadow: none; }
+  body.dark-theme .guide-more-tip { color: #E9E2FF; border-color: rgba(167, 139, 250, 0.42); }
+  body.dark-theme .phone-screen { background: #000000; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.24); }
+  body.dark-theme .ph-topbar, body.dark-theme .ph-zone, body.dark-theme .ph-nav { background: #1C1C1E; border-color: rgba(255, 255, 255, 0.12); color: #F5F5F7; }
+  body.dark-theme .ph-five-box { background: #1C1C1E; }
+  body.dark-theme .ph-pil.m { background: rgba(73, 168, 245, 0.14); }
+  body.dark-theme .ph-pil.e { background: rgba(255, 107, 91, 0.14); }
+  body.dark-theme .ph-pil small, body.dark-theme .ph-more-zone small { color: #AEAEB2; }
+  body.dark-theme .ph-ring-tags span, body.dark-theme .ph-tools span { background: #2C2C2E; color: #E5E5EA; }
+  body.dark-theme .ph-mini-card { background: rgba(73, 168, 245, 0.16); color: #7CC4FA; }
+  body.dark-theme .ph-mini-card.b { background: rgba(255, 184, 41, 0.16); color: #FFD275; }
+  body.dark-theme .step-trigger:hover, body.dark-theme .step-item.active .step-trigger { background: rgba(255, 255, 255, 0.06); }
+  body.dark-theme .dashed-card, body.dark-theme .coach-peek-box, body.dark-theme .bottom-ribbon { background: #1C1C1E; }
+  body.dark-theme .title-wrap svg { stroke: var(--ink); }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -63,9 +96,73 @@
     color: var(--ink);
     opacity: 0.72;
   }
-  .doodle-star.tr { top: 20px; right: 26px; width: 38px; height: 38px; }
+  .doodle-star.tr { display: none; }
   .doodle-star.bl { bottom: 26px; left: 22px; width: 32px; height: 32px; }
   .doodle-star.br { bottom: 26px; right: 26px; width: 34px; height: 34px; }
+
+  /* Top-right close button (works in both embedded first-visit overlay & standalone page) */
+  .guide-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 30;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--paper-card);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 2px 3px 0 rgba(31, 36, 43, 0.14);
+    transition: transform 150ms ease, background-color 150ms ease;
+  }
+  .guide-close-btn:hover { background: var(--coral-light); color: var(--coral); transform: scale(1.06); }
+  .guide-close-btn:active { transform: scale(0.95); }
+  .guide-close-btn:focus-visible { outline: 3px solid rgba(20, 99, 168, 0.45); outline-offset: 2px; }
+
+  /* First-visit & "Find in More tab" reminder banner */
+  .guide-more-tip {
+    max-width: 780px;
+    margin: 0 auto 16px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: var(--purple-light);
+    border: 1.8px solid rgba(109, 74, 255, 0.34);
+    color: #2B1E66;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .guide-more-tip svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--purple);
+    stroke-width: 2.1;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .guide-more-tip b { color: var(--purple); font-weight: 800; }
+  .guide-first-badge {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--purple);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    vertical-align: 1px;
+  }
+  .guide-first-badge[hidden] { display: none; }
 
   /* ================= HEADER ================= */
   .poster-head {
@@ -208,6 +305,8 @@
   .guide-arrow-group.lit-3 .guide-arrow-head { stroke: var(--amber); stroke-width: 3; opacity: 1; }
   .guide-arrow-group.lit-4 .guide-arrow-path,
   .guide-arrow-group.lit-4 .guide-arrow-head { stroke: var(--coral); stroke-width: 3; opacity: 1; }
+  .guide-arrow-group.lit-5 .guide-arrow-path,
+  .guide-arrow-group.lit-5 .guide-arrow-head { stroke: var(--purple); stroke-width: 3; opacity: 1; }
   .diagram-pair.has-dyn-arrows .step-arrow { display: none; }
   .diagram-pair.has-dyn-arrows .step-trigger { grid-template-columns: 38px auto auto; }
 
@@ -307,6 +406,7 @@
   .step-num.n2 { background: var(--green); }
   .step-num.n3 { background: var(--amber); }
   .step-num.n4 { background: var(--coral); }
+  .step-num.n5 { background: var(--purple); }
 
   .step-head {
     min-width: 0;
@@ -506,6 +606,7 @@
   .sm-card.s2 { border-top: 6px solid var(--green); }
   .sm-card.s3 { border-top: 6px solid var(--amber); }
   .sm-card.s4 { border-top: 6px solid var(--coral); }
+  .sm-card.s5 { border-top: 6px solid var(--purple); }
 
   .sm-card-head {
     display: flex;
@@ -532,6 +633,7 @@
   .sm-badge.n2 { background: var(--green); }
   .sm-badge.n3 { background: var(--amber); }
   .sm-badge.n4 { background: var(--coral); }
+  .sm-badge.n5 { background: var(--purple); }
 
   .sm-title-group h1,
   .sm-title-group h2 {
@@ -633,12 +735,12 @@
     box-shadow: 6px 10px 0 rgba(31, 36, 43, 0.14), 0 16px 34px rgba(31, 36, 43, 0.16);
   }
   .phone-screen {
-    background: #F4F7FB;
+    background: #F2F2F7;
     border: 2px solid var(--ink);
     border-radius: 26px;
     overflow: hidden;
     font-family: var(--font-ui);
-    color: #152232;
+    color: #1C1C1E;
   }
   .phone-notch {
     width: 86px;
@@ -706,6 +808,7 @@
   .ph-zone.lit-2 { border-color: var(--green); box-shadow: 0 0 0 3px rgba(62, 142, 104, 0.28); }
   .ph-zone.lit-3 { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(229, 148, 26, 0.30); }
   .ph-zone.lit-4 { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(223, 85, 68, 0.28); }
+  .ph-zone.lit-5 { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(109, 74, 255, 0.28); }
 
   .ph-badge {
     position: absolute;
@@ -721,11 +824,73 @@
     align-items: center;
     justify-content: center;
     border: 1.5px solid var(--ink);
+    z-index: 3;
   }
   .ph-badge.b1 { background: var(--blue); }
   .ph-badge.b2 { background: var(--green); }
   .ph-badge.b3 { background: var(--amber); }
   .ph-badge.b4 { background: var(--coral); }
+  .ph-badge.b5 { background: var(--purple); }
+
+  .ph-cards-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+  .ph-mini-card {
+    background: #E6F0FA;
+    border: 1px solid rgba(0, 89, 157, 0.18);
+    border-radius: 6px;
+    padding: 3px 5px;
+    font-size: 0.5rem;
+    font-weight: 800;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ph-mini-card.b {
+    background: #FFF4DF;
+    border-color: rgba(229, 148, 26, 0.24);
+    color: #9A5500;
+  }
+  .ph-more-highlight {
+    position: relative;
+    color: var(--purple);
+    font-weight: 800;
+    background: var(--purple-light);
+    border-radius: 6px;
+    padding: 1px 0;
+  }
+  .ph-more-zone {
+    position: relative;
+    background: #fff;
+    border: 1.5px solid rgba(109, 74, 255, 0.28);
+    border-radius: 10px;
+    padding: 5px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 0.54rem;
+    font-weight: 800;
+    color: var(--purple);
+    cursor: pointer;
+  }
+  .ph-more-zone small {
+    font-size: 0.48rem;
+    font-weight: 700;
+    color: #5C5C60;
+  }
+  .mini-pill.purple {
+    background: var(--purple-light);
+    color: var(--purple);
+    border-color: rgba(109, 74, 255, 0.28);
+  }
 
   .ph-five-box {
     background: linear-gradient(135deg, #EBF5FF 0%, #F8FBFF 100%);
@@ -998,9 +1163,11 @@
 
   /* Compact side-by-side on mobile: Left numbers + arrows -> Right larger phone */
   @media (max-width: 760px) {
-    body { padding: 10px 8px 28px; }
+    body { padding: calc(10px + env(safe-area-inset-top, 0px)) 8px 28px; }
     .poster { padding: 18px 10px 20px; border-radius: 18px; }
-    .doodle-star.tr { width: 26px; height: 26px; top: 12px; right: 12px; }
+    .guide-close-btn { width: 34px; height: 34px; top: 10px; right: 10px; border-width: 1.8px; }
+    .guide-more-tip { padding: 8px 11px; font-size: 0.74rem; margin-bottom: 12px; border-radius: 14px; }
+    .doodle-star.tr { display: none; }
     .doodle-star.bl, .doodle-star.br { display: none; }
     .subtitle-pill { padding: 7px 14px; margin-bottom: 14px; border-radius: 18px; }
 
@@ -1067,8 +1234,11 @@
     .ph-ring-meta { font-size: 0.48rem; }
     .ph-ring-meta b { font-size: 0.58rem; }
     .ph-ring-tags span { font-size: 0.44rem; padding: 1px 3px; }
-    .ph-nav { padding: 5px 2px 6px; font-size: 0.46rem; }
-    .ph-fab { width: 22px; height: 22px; font-size: 0.72rem; top: -14px; right: 5px; }
+    .ph-mini-card { font-size: 0.44rem; padding: 2px 4px; }
+    .ph-more-zone { padding: 4px 5px; font-size: 0.48rem; }
+    .ph-more-zone small { font-size: 0.42rem; }
+    .ph-nav { padding: 5px 1px 6px; font-size: 0.42rem; }
+    .ph-fab { width: 20px; height: 20px; font-size: 0.68rem; top: -13px; right: 5px; }
     .phone-hint { font-size: 0.68rem; margin-top: 6px; }
     .bottom-ribbon { border-radius: 18px; padding: 10px 14px; }
   }
@@ -1098,6 +1268,13 @@
       <path d="M20 5 L23 15 L33 16 L25 22 L27.5 32 L20 26.5 L12.5 32 L15 22 L7 16 L17 15 Z"/>
     </svg>
 
+    <!-- Top-right close button -->
+    <button type="button" class="guide-close-btn" id="guideCloseBtn" aria-label="關閉使用指南" title="關閉使用指南">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+
     <!-- HEADER -->
     <header class="poster-head">
       <div class="title-wrap">
@@ -1114,6 +1291,11 @@
     <div class="subtitle-pill">
       基督教復興教會 21 天<span class="u-amber">靈・魂・體全人重塑</span>
       <svg class="heart-ic" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+
+    <div class="guide-more-tip" id="guideMoreTip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <div><span class="guide-first-badge" id="guideFirstBadge" hidden>首次歡迎指引 · 只自動彈出一次</span>關閉後日後隨時可點底部 <b>「更多」分頁</b> 重溫本指南，並使用 <b>報名表、15 份小禮物、前後自評、資料備份還原與安裝 App</b>！</div>
     </div>
 
     <!-- MAIN BOARD -->
@@ -1133,11 +1315,11 @@
               <button type="button" class="step-trigger" aria-haspopup="dialog">
                 <span class="step-num n1">1</span>
                 <div class="step-head">
-                  <h2><span>今日五件事</span></h2>
+                  <h2><span>圖卡與今日五步</span></h2>
                   <div class="step-tap-cue">點擊查看說明 ›</div>
                 </div>
                 <div class="step-doodle" aria-hidden="true">
-                  <span class="mini-pill blue">進入今日五件事</span>
+                  <span class="mini-pill blue">每日 2 張圖卡</span>
                   <span class="mini-pill cream">收集 5 / 5 滴</span>
                 </div>
                 <span class="step-arrow" aria-hidden="true">
@@ -1225,10 +1407,33 @@
                 </span>
               </button>
             </div>
+
+            <!-- STEP 5 -->
+            <div class="step-item" data-step="5">
+              <button type="button" class="step-trigger" aria-haspopup="dialog">
+                <span class="step-num n5">5</span>
+                <div class="step-head">
+                  <h2><span>「更多」工具箱</span></h2>
+                  <div class="step-tap-cue">指南・小禮物・備份 ›</div>
+                </div>
+                <div class="step-doodle" aria-hidden="true">
+                  <span class="mini-pill purple">重溫指南・15份禮物</span>
+                  <span class="mini-pill cream">自評・備份還原</span>
+                </div>
+                <span class="step-arrow" aria-hidden="true">
+                  <svg class="step-arrow-line" viewBox="0 0 100 24" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M2 12 Q50 15 98 12" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <svg class="step-arrow-head" viewBox="0 0 15 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 4 L13 10 L2 16"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- RIGHT OF ARROWS: HAND-DRAWN UPDATE21 PHONE MOCKUP -->
+        <!-- RIGHT OF ARROWS: UPDATED UPDATE21 PHONE MOCKUP -->
         <div class="phone-col">
           <div class="phone-frame" aria-label="更新21 應用程式首頁畫面示意">
             <div class="phone-screen">
@@ -1239,13 +1444,18 @@
                   <span>简</span>
                   <span>Aa</span>
                   <span>日/夜</span>
+                  <span>我</span>
                 </div>
               </div>
 
               <div class="ph-body">
-                <!-- Zone 1: 今日五件事 -->
-                <div class="ph-zone ph-five-box" data-zone="1" tabindex="0" role="button" aria-label="示意區 1：今日五件事">
+                <!-- Zone 1: 每日圖卡 + 今日五件事 -->
+                <div class="ph-zone ph-five-box" data-zone="1" tabindex="0" role="button" aria-label="示意區 1：每日圖卡與今日五件事">
                   <span class="ph-badge b1">1</span>
+                  <div class="ph-cards-strip" aria-hidden="true">
+                    <div class="ph-mini-card">圖卡 A · 健康原則</div>
+                    <div class="ph-mini-card b">圖卡 B · 經文菜單</div>
+                  </div>
                   <div class="ph-row-between">
                     <span class="ph-kicker">今日五件事 · DAY 1</span>
                     <span class="ph-drop-tag">5 / 5 滴</span>
@@ -1260,14 +1470,14 @@
                   <div class="ph-kicker" style="color:#165136;margin-bottom:4px">每日兩大主力</div>
                   <div class="ph-pillars">
                     <div class="ph-pil m">
-                      <small>每早固定（+20 分）</small>
+                      <small>每早 +20 分</small>
                       <b>天天靈聽</b>
-                      <span>▶ 立即收聽</span>
+                      <span>▶ 收聽</span>
                     </div>
                     <div class="ph-pil e">
-                      <small>每晚 20:30（+20 分）</small>
-                      <b>八點半直播</b>
-                      <span>▶ 進入直播</span>
+                      <small>20:30 +20 分</small>
+                      <b>八點半／主日</b>
+                      <span>▶ 直播</span>
                     </div>
                   </div>
                 </div>
@@ -1276,19 +1486,19 @@
                 <div class="ph-zone" data-zone="3" tabindex="0" role="button" aria-label="示意區 3：靈魂體三環與滿分 120">
                   <span class="ph-badge b3">3</span>
                   <div class="ph-rings-wrap">
-                    <svg class="ph-ring-svg" viewBox="0 0 90 90" fill="none" stroke-width="7" stroke-linecap="round" aria-hidden="true">
+                    <svg class="ph-ring-svg" viewBox="0 0 90 90" fill="none" stroke-width="6.5" stroke-linecap="round" aria-hidden="true">
                       <circle cx="45" cy="45" r="38" stroke="#DCEEFF"/>
                       <path d="M45 7 A38 38 0 1 1 11 62" stroke="#1463A8"/>
-                      <circle cx="45" cy="45" r="28" stroke="#DFF4EA"/>
-                      <path d="M45 17 A28 28 0 1 1 20 58" stroke="#0891B2"/>
-                      <circle cx="45" cy="45" r="18" stroke="#FFF0CC"/>
-                      <path d="M45 27 A18 18 0 1 1 29 53" stroke="#E5941A"/>
-                      <text x="45" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#1463A8">+120</text>
-                      <text x="45" y="54" text-anchor="middle" font-size="6.5" font-weight="700" fill="#0891B2">滿分 120</text>
+                      <circle cx="45" cy="45" r="28.5" stroke="#DFF4EA"/>
+                      <path d="M45 16.5 A28.5 28.5 0 1 1 20 58" stroke="#0891B2"/>
+                      <circle cx="45" cy="45" r="19.5" stroke="#FFF0CC"/>
+                      <path d="M45 25.5 A19.5 19.5 0 1 1 29 53" stroke="#E5941A"/>
+                      <text x="45" y="43" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1463A8">+120</text>
+                      <text x="45" y="54.5" text-anchor="middle" font-size="5.8" font-weight="700" fill="#007380">滿分 120</text>
                     </svg>
                     <div class="ph-ring-meta">
                       <b>靈・魂・體三環</b>
-                      <div>一鍵記錄飲水與睡眠</div>
+                      <div>一鍵記飲水與睡眠</div>
                       <div class="ph-ring-tags">
                         <span>靈 100%</span>
                         <span>魂 100%</span>
@@ -1299,6 +1509,13 @@
                     </div>
                   </div>
                 </div>
+
+                <!-- Zone 5 Callout Strip pointing to More Tab -->
+                <div class="ph-zone ph-more-zone" data-zone="5" tabindex="0" role="button" aria-label="示意區 5：更多工具箱與 1/24 回顧">
+                  <span class="ph-badge b5">5</span>
+                  <span>更多工具箱</span>
+                  <small>指南・15禮物・自評・備份 ›</small>
+                </div>
               </div>
 
               <!-- Zone 4: Bottom Nav (5 Tabs) + FAB -->
@@ -1308,7 +1525,7 @@
                 <span>今日五步</span>
                 <span>小組互動</span>
                 <span>21天護照</span>
-                <span>更多</span>
+                <span class="ph-more-highlight">更多</span>
                 <span class="ph-fab" title="右下角快速記錄">+</span>
               </div>
             </div>
@@ -1382,6 +1599,7 @@
         <button type="button" class="sm-tab" data-tab="2">2</button>
         <button type="button" class="sm-tab" data-tab="3">3</button>
         <button type="button" class="sm-tab" data-tab="4">4</button>
+        <button type="button" class="sm-tab" data-tab="5">5</button>
         <button type="button" class="sm-tab" data-tab="all">全部</button>
       </div>
       <button type="button" class="sm-close" id="smCloseBtn" aria-label="關閉說明視窗" autofocus>✕</button>
@@ -1399,33 +1617,60 @@
   const qs = new URLSearchParams(window.location.search);
   const sc = qs.get('sharecode') || 'W6AZEGXQPG';
   const coach = qs.get('coach');
+  const isEmbedded = qs.get('embedded') === '1' || (window.parent && window.parent !== window);
+  const isFirstVisit = qs.get('first') === '1';
+
+  try {
+    localStorage.setItem('u21_guide_seen_v1', '1');
+    if (localStorage.getItem('u21_theme') === 'dark') document.body.classList.add('dark-theme');
+  } catch (e) {}
+  const firstBadge = document.getElementById('guideFirstBadge');
+  if (firstBadge && isFirstVisit) firstBadge.hidden = false;
 
   // Preserve sharecode & coach query params when returning to main app
+  const targetRel = window.location.protocol === 'file:' ? '../index.html' : '../';
+  const backUrl = new URL(targetRel, window.location.href);
+  backUrl.searchParams.set('sharecode', sc);
+  if (coach) backUrl.searchParams.set('coach', coach);
+  const backHref = backUrl.pathname + backUrl.search;
+
+  function closeGuide(e) {
+    if (isEmbedded) {
+      if (e) e.preventDefault();
+      try { window.parent.postMessage({ type: 'u21-guide-close', first: isFirstVisit }, '*'); } catch (err) {}
+      return;
+    }
+    if (e) e.preventDefault();
+    window.location.href = backHref;
+  }
+
   const startBtn = document.getElementById('guideStartBtn');
   if (startBtn) {
-    const targetRel = window.location.protocol === 'file:' ? '../index.html' : '../';
-    const u = new URL(targetRel, window.location.href);
-    u.searchParams.set('sharecode', sc);
-    if (coach) u.searchParams.set('coach', coach);
-    startBtn.href = u.pathname + u.search;
+    startBtn.href = backHref;
+    startBtn.addEventListener('click', closeGuide);
   }
+  const closeBtn = document.getElementById('guideCloseBtn');
+  if (closeBtn) closeBtn.addEventListener('click', closeGuide);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && (!modal || !modal.open) && isEmbedded) closeGuide();
+  });
 
   const STEP_DATA = {
     1: {
       num: 1,
-      title: '今日五件事',
-      subtitle: '每日靈修核心 · 全屏上下滑動完成',
+      title: '每日操練圖卡 & 今日五件事',
+      subtitle: '每日 2 張專屬圖卡 · 全屏上下滑動五步靈修',
       color: 'var(--blue)',
       tags: [
-        { cls: 'blue', text: '進入今日五件事' },
+        { cls: 'blue', text: '每日 2 張操練卡' },
         { cls: 'cream', text: '收集 5 / 5 滴' },
-        { cls: 'cream', text: '金色盲盒打氣公仔' }
+        { cls: 'cream', text: '11 款動態打氣公仔' }
       ],
-      lead: '點擊首頁「進入今日五件事」，即可透過全屏上下滑動，輕鬆完成每日五步靈修與全人更新操練。',
+      lead: '首頁頂部先看每日 2 張專屬操練圖卡（點擊可放大），再點「進入今日五件事」，全屏上下滑動完成每日五步靈修。',
       points: [
-        '依序閱讀今日經文與《天天靈聽》文字版，在安靜中領受神的話語。',
-        '選取貼合當下狀態的心聲反思，並勾選今日靈・魂・體實踐行動。',
-        '滑至第 5 步刮開金色盲盒領取專屬金句圖卡，綻放彩色紙碎並彈出 11 款動態教練打氣公仔（點擊公仔更可隨機切換款式）。'
+        '每日 2 張操練圖卡：涵蓋「健康知識・屬靈原則」及「今日經文・體魂靈菜單・教練金句」，一按全屏清晰閱讀。',
+        '五步靈修：依序閱讀經文與《天天靈聽》文字版、選取心聲反思並勾選今日靈・魂・體實踐行動。',
+        '第 5 步金色盲盒：刮開領取專屬金句圖卡，綻放彩色紙碎並彈出 11 款動態教練打氣公仔（點擊可隨機換款）。'
       ]
     },
     2: {
@@ -1435,17 +1680,17 @@
       color: 'var(--green)',
       tags: [
         { cls: 'blue', text: '天天靈聽 +20 分' },
-        { cls: 'mint', text: '八點半直播 +20 分' }
+        { cls: 'mint', text: '八點半／主日 +20 分' }
       ],
-      lead: '每日早上收聽《天天靈聽》、晚上 20:30 參與《八點半直播》，播放即可自動計分並推進「靈」環進度。',
+      lead: '每日早上收聽《天天靈聽》、晚上 20:30 參與《八點半直播》（主日為《主日崇拜》），播放即自動計分並推進「靈」環。',
       points: [
-        '《天天靈聽》（每早固定）：支援廣東話與普通話版本切換，點擊收聽即可自動獲得 +20 分。',
-        '《八點半直播》（每晚 20:30，主日為《主日崇拜》）：一鍵進入直播與教會同行聚集，自動獲得 +20 分。'
+        '《天天靈聽》（每早固定，週日暫停）：支援廣東話與普通話切換，支援鎖屏背景收聽，自動獲得 +20 分。',
+        '《八點半直播》（每晚 20:30，主日為《主日崇拜》）：一鍵進入教會官方直播同心聚集，自動獲得 +20 分。'
       ]
     },
     3: {
       num: 3,
-      title: '靈魂體三環',
+      title: '靈魂體三環與 21 天護照',
       subtitle: '單日滿分 120 分 · 累積升級至 Lv.21',
       color: 'var(--amber)',
       tags: [
@@ -1453,28 +1698,44 @@
         { cls: 'mint', text: '反思 +10' },
         { cls: 'cream', text: '飲水 +5 · 睡眠 +5' }
       ],
-      lead: '以清晰的三環儀表板記錄「靈・魂・體」每日更新狀態，讓全人健康與屬靈成長一目了然。',
+      lead: '以蘋果健康風格三環儀表板記錄「靈・魂・體」每日更新狀態，並於「21 天護照」回顧成長曲線。',
       points: [
         '核心操練（最高 100 分）：完成每日 5 項靈・魂・體核心操練，每項 +20 分。',
-        '加分操練（最高 20 分）：提交靈修回應 +10 分、記錄飲水滿 2000ml +5 分、記錄睡眠 ≥7 小時 +5 分，單日滿分 120 分。',
-        '累積升級：每日得分累積由 Lv.1 逐步升級至 Lv.21，並可在「21 天護照」檢視 21 天更新趨勢與補記真實操練。'
+        '加分操練（最高 20 分）：提交靈修回應 +10 分、飲水滿 2000ml +5 分、睡眠 ≥7 小時 +5 分，單日滿分 120 分。',
+        '21 天護照：隨時檢視 21 天趨勢圖、補記過往操練、記錄體重腰圍，以及比較前後自評雷達圖。'
       ]
     },
     4: {
       num: 4,
-      title: '小組與快速記錄',
-      subtitle: '底部導覽列 · WhatsApp 分享與右下角「＋」按鈕',
+      title: '小組互動與「＋」快速記錄',
+      subtitle: 'WhatsApp 同行分享 · 右下角懸浮快記掣',
       color: 'var(--coral)',
       tags: [
         { cls: 'wa', text: 'WhatsApp 一鍵分享' },
         { cls: 'cream', text: '點名傳火炬打氣' },
         { cls: 'blue', text: '右下角「＋」快記' }
       ],
-      lead: '透過底部導覽列切換各個頁面，與屬靈夥伴保持同行連結，並善用右下角「＋」按鈕隨時快速開啟操練。',
+      lead: '透過底部導覽列隨時切換到「小組互動」與屬靈夥伴同行，並善用右下角「＋」掣快速開啟早晚主力。',
       points: [
-        '小組互動：一鍵將今日領受與打卡成果分享至 WhatsApp 群組，亦可設定夥伴名單點名傳火炬送上溫馨打氣。',
-        '更多工具箱：底部最右側「更多」分頁集中了活動報名、15 份小禮物回味、使用指南、自我評估及 JSON 資料備份／還原。',
-        '右下角「＋」快速記錄：在首頁、五步、小組與護照頁點擊浮動「＋」按鈕，即可快速開啟《天天靈聽》或進入《八點半直播》，省時便捷。'
+        '小組互動：一鍵把今日領受、打卡進度或晚上 20:30 提醒發送到 WhatsApp 小組，亦可點名傳火炬互相鼓勵。',
+        '右下角「＋」按鈕：在首頁、五步、小組與護照頁隨時點擊，一秒開啟《天天靈聽》或《八點半直播》。'
+      ]
+    },
+    5: {
+      num: 5,
+      title: '「更多」工具箱與 1/24 回顧',
+      subtitle: '隨時重溫本指南 · 報名・15 份小禮物・自評・備份',
+      color: 'var(--purple)',
+      tags: [
+        { cls: 'purple', text: '重溫使用指南' },
+        { cls: 'cream', text: '15 份小禮物回味' },
+        { cls: 'blue', text: '備份還原・1/24 回顧' }
+      ],
+      lead: '關閉本指南後，日後只要點底部最右側的「更多」分頁，所有常用工具與本指南全部一網打盡！',
+      points: [
+        '活動與實用指南：隨時重溫本《使用指南》、補交報名表、重溫開營前 15 份小禮物，以及一鍵「加入主畫面」安裝 App。',
+        '自我評估與資料備份：填寫計劃前／後問卷，並可隨時匯出／還原 JSON 個人備份檔，換機也不怕掉紀錄；頁底更可一鍵檢查最新版本。',
+        '1 月 24 日壓軸解鎖：主日自動於「21 天護照」開啟專屬「21 天全人更新回顧」，一鍵下載 9:16 完賽見證圖卡！'
       ]
     }
   };
@@ -1502,7 +1763,7 @@
     if (!pr.width || !pr.height) return;
     arrowsSvg.setAttribute('viewBox', `0 0 ${pr.width.toFixed(1)} ${pr.height.toFixed(1)}`);
     let html = '';
-    for (let n = 1; n <= 4; n++) {
+    for (let n = 1; n <= 5; n++) {
       const item = items.find(it => it.dataset.step === String(n));
       const trigger = item && item.querySelector('.step-trigger');
       const titleSpan = item && item.querySelector('.step-head h2 span');
@@ -1545,7 +1806,7 @@
     activeStep = stepNum;
     items.forEach(it => it.classList.toggle('active', Number(it.dataset.step) === stepNum));
     zones.forEach(z => {
-      z.classList.remove('lit', 'lit-2', 'lit-3', 'lit-4');
+      z.classList.remove('lit', 'lit-2', 'lit-3', 'lit-4', 'lit-5');
       if (Number(z.dataset.zone) === stepNum) {
         z.classList.add('lit');
         if (stepNum >= 2) z.classList.add('lit-' + stepNum);
@@ -1575,8 +1836,8 @@
     smTabs.forEach(t => t.classList.toggle('active', t.dataset.tab === String(mode)));
     if (mode === 'all') {
       syncHighlight(null);
-      smBody.innerHTML = `<h1 id="stepModalHeading" style="font-size:1.3rem;padding:0 4px">《更新21》四步功能完整說明</h1>`
-        + [1, 2, 3, 4].map(n => renderCardHtml(STEP_DATA[n], false)).join('');
+      smBody.innerHTML = `<h1 id="stepModalHeading" style="font-size:1.3rem;padding:0 4px">《更新21》五步功能完整說明</h1>`
+        + [1, 2, 3, 4, 5].map(n => renderCardHtml(STEP_DATA[n], false)).join('');
       if (smPrevBtn) smPrevBtn.disabled = true;
       if (smNextBtn) smNextBtn.disabled = true;
     } else {
@@ -1584,7 +1845,7 @@
       syncHighlight(n);
       smBody.innerHTML = renderCardHtml(STEP_DATA[n], true);
       if (smPrevBtn) smPrevBtn.disabled = n <= 1;
-      if (smNextBtn) smNextBtn.disabled = n >= 4;
+      if (smNextBtn) smNextBtn.disabled = n >= 5;
     }
     smBody.scrollTop = 0;
   }
@@ -1611,7 +1872,7 @@
   if (smCloseBtn) smCloseBtn.addEventListener('click', () => modal && modal.close());
   if (smDoneBtn) smDoneBtn.addEventListener('click', () => modal && modal.close());
   if (smPrevBtn) smPrevBtn.addEventListener('click', () => { if (activeStep && activeStep > 1) renderModal(activeStep - 1); });
-  if (smNextBtn) smNextBtn.addEventListener('click', () => { if (activeStep && activeStep < 4) renderModal(activeStep + 1); });
+  if (smNextBtn) smNextBtn.addEventListener('click', () => { if (activeStep && activeStep < 5) renderModal(activeStep + 1); });
   smTabs.forEach(t => t.addEventListener('click', () => renderModal(t.dataset.tab === 'all' ? 'all' : Number(t.dataset.tab))));
 
   if (modal) {
