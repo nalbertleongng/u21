@@ -1,7 +1,7 @@
 {
   "schema": "u21-shared-v1",
-  "updatedAt": "2026-12-27",
-  "note": "共享區：只放同工發布嘅公開內容（8:30 直播、天天靈聽連結、每日圖卡、教導音檔、官方日程、補報名開關與完賽印章設定）。個人進度、隊伍名單、偏好一律唔放入嚟。同工喺後台改完按「匯出共享設定檔」，把下載嘅 daily.json 放回專案根目錄並重新發布，全部人下次開站就會見到。",
+  "updatedAt": "2026-12-30",
+  "note": "共享區：只放同工發布嘅公開內容（8:30 直播、天天靈聽連結、每日圖卡、官方日程、補報名開關與 1/24 21 天回顧設定）。個人進度、隊伍名單、偏好一律唔放入嚟。同工喺後台改完按「匯出共享設定檔」，把下載嘅 daily.json 放回專案根目錄並重新發布，全部人下次開站就會見到。",
   "officialStartDate": "2027-01-04",
   "signupOpen": true,
   "gradStamp": {
@@ -13,9 +13,7 @@
   },
   "morningUrls": {},
   "liveUrls": {},
-  "teachingAudio": {
-    "1": "assets/day01-teaching-cantonese.mp3"
-  },
+  "teachingAudio": {},
   "dayCards": {
     "1": [
       { "src": "assets/cards/day-01-a.webp", "caption": "健康知識・屬靈原則" },
