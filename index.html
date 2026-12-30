@@ -7726,11 +7726,11 @@ function renderProfile() {
 }
 
 /* ================= 「更多」分頁：完整工具箱 ================= */
-const U21_APP_VERSION = 'v103';
+const U21_APP_VERSION = 'v104';
 function renderMore() {
   const el = document.getElementById('viewMore');
   if (!el) return;
-  const appVer = (typeof U21_APP_VERSION === 'string' && U21_APP_VERSION) ? U21_APP_VERSION : 'v103';
+  const appVer = (typeof U21_APP_VERSION === 'string' && U21_APP_VERSION) ? U21_APP_VERSION : 'v104';
   const signupOpen = u21IsSignupOpen();
   const isStandalone = !!(window.u21IsStandalone && window.u21IsStandalone());
   const ms = u21GetMissingAssessments();
@@ -9568,7 +9568,7 @@ window.u21ApplyUpdate = function () {
 };
 /* 「更多」頁底部手動檢查更新：方便同工同弟兄姊妹一撳確認是否已到最新版本 */
 window.u21ManualCheckUpdate = function () {
-  var ver = (typeof U21_APP_VERSION === 'string' && U21_APP_VERSION) ? U21_APP_VERSION : 'v103';
+  var ver = (typeof U21_APP_VERSION === 'string' && U21_APP_VERSION) ? U21_APP_VERSION : 'v104';
   var toast = function (msg) { if (typeof showSnack === 'function') showSnack(msg); };
   if (!('serviceWorker' in navigator)) { toast('已是最新版本（' + ver + '）✓'); return; }
   toast('正在檢查最新版本…');

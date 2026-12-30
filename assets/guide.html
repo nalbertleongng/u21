@@ -56,6 +56,15 @@
   body.dark-theme .ph-ring-tags span, body.dark-theme .ph-tools span { background: #2C2C2E; color: #E5E5EA; }
   body.dark-theme .ph-mini-card { background: rgba(73, 168, 245, 0.16); color: #7CC4FA; }
   body.dark-theme .ph-mini-card.b { background: rgba(255, 184, 41, 0.16); color: #FFD275; }
+  body.dark-theme .ph-group-zone { border-color: rgba(255, 107, 91, 0.36); color: #FF8A7A; }
+  body.dark-theme .ph-group-zone small { color: #AEAEB2; }
+  body.dark-theme .ph-ring-cap { fill: #4DD4E6; }
+  body.dark-theme .mini-pill.blue { color: #061322; }
+  body.dark-theme .mini-pill.mint { background: rgba(52, 211, 153, 0.18); color: #6EE7B7; border-color: rgba(52, 211, 153, 0.45); }
+  body.dark-theme .mini-pill.cream { background: #2C2C2E; color: #F5F5F7; border-color: rgba(255, 255, 255, 0.24); }
+  body.dark-theme .mini-pill.purple { background: rgba(167, 139, 250, 0.22); color: #DDD6FE; border-color: rgba(167, 139, 250, 0.5); }
+  body.dark-theme .mini-pill.wa { background: #16A34A; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.24); }
+  body.dark-theme .step-item[data-step="3"] .step-tap-cue { color: var(--amber); }
   body.dark-theme .step-trigger:hover, body.dark-theme .step-item.active .step-trigger { background: rgba(255, 255, 255, 0.06); }
   body.dark-theme .dashed-card, body.dark-theme .coach-peek-box, body.dark-theme .bottom-ribbon { background: #1C1C1E; }
   body.dark-theme .title-wrap svg { stroke: var(--ink); }
@@ -432,6 +441,7 @@
   .step-item[data-step="2"] .step-tap-cue { color: var(--green); }
   .step-item[data-step="3"] .step-tap-cue { color: #B86F0A; }
   .step-item[data-step="4"] .step-tap-cue { color: var(--coral); }
+  .step-item[data-step="5"] .step-tap-cue { color: var(--purple); }
 
   /* Mini hand-drawn feature doodles next to step title */
   .step-doodle {
@@ -454,7 +464,7 @@
   }
   .mini-pill.blue { background: var(--blue); color: #fff; }
   .mini-pill.mint { background: var(--green-light); color: #165136; }
-  .mini-pill.cream { background: #FFFDF8; color: var(--ink); }
+  .mini-pill.cream { background: var(--paper-card); color: var(--ink); }
   .mini-pill.wa { background: #22C55E; color: #fff; }
 
   /* Static fallback hand-drawn arrow (visible even when JS is disabled in previews) */
@@ -493,6 +503,7 @@
   .step-item[data-step="2"].active .step-arrow { color: var(--green); }
   .step-item[data-step="3"].active .step-arrow { color: var(--amber); }
   .step-item[data-step="4"].active .step-arrow { color: var(--coral); }
+  .step-item[data-step="5"].active .step-arrow { color: var(--purple); }
 
   /* ================= FULL-PAGE STEP EXPLANATION DIALOG ================= */
   dialog.step-modal {
@@ -866,10 +877,10 @@
     border-radius: 6px;
     padding: 1px 0;
   }
-  .ph-more-zone {
+  .ph-group-zone {
     position: relative;
     background: #fff;
-    border: 1.5px solid rgba(109, 74, 255, 0.28);
+    border: 1.5px solid rgba(223, 85, 68, 0.28);
     border-radius: 10px;
     padding: 5px 7px;
     display: flex;
@@ -878,14 +889,16 @@
     gap: 4px;
     font-size: 0.54rem;
     font-weight: 800;
-    color: var(--purple);
+    color: var(--coral);
     cursor: pointer;
   }
-  .ph-more-zone small {
+  .ph-group-zone small {
     font-size: 0.48rem;
     font-weight: 700;
     color: #5C5C60;
   }
+  .ph-ring-num { fill: var(--blue); }
+  .ph-ring-cap { fill: #007380; }
   .mini-pill.purple {
     background: var(--purple-light);
     color: var(--purple);
@@ -1235,8 +1248,8 @@
     .ph-ring-meta b { font-size: 0.58rem; }
     .ph-ring-tags span { font-size: 0.44rem; padding: 1px 3px; }
     .ph-mini-card { font-size: 0.44rem; padding: 2px 4px; }
-    .ph-more-zone { padding: 4px 5px; font-size: 0.48rem; }
-    .ph-more-zone small { font-size: 0.42rem; }
+    .ph-group-zone { padding: 4px 5px; font-size: 0.48rem; }
+    .ph-group-zone small { font-size: 0.42rem; }
     .ph-nav { padding: 5px 1px 6px; font-size: 0.42rem; }
     .ph-fab { width: 20px; height: 20px; font-size: 0.68rem; top: -13px; right: 5px; }
     .phone-hint { font-size: 0.68rem; margin-top: 6px; }
@@ -1467,7 +1480,7 @@
                 <!-- Zone 2: 每日兩大主力 -->
                 <div class="ph-zone" data-zone="2" tabindex="0" role="button" aria-label="示意區 2：每日兩大主力">
                   <span class="ph-badge b2">2</span>
-                  <div class="ph-kicker" style="color:#165136;margin-bottom:4px">每日兩大主力</div>
+                  <div class="ph-kicker" style="color:var(--green);margin-bottom:4px">每日兩大主力</div>
                   <div class="ph-pillars">
                     <div class="ph-pil m">
                       <small>每早 +20 分</small>
@@ -1493,8 +1506,8 @@
                       <path d="M45 16.5 A28.5 28.5 0 1 1 20 58" stroke="#0891B2"/>
                       <circle cx="45" cy="45" r="19.5" stroke="#FFF0CC"/>
                       <path d="M45 25.5 A19.5 19.5 0 1 1 29 53" stroke="#E5941A"/>
-                      <text x="45" y="43" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1463A8">+120</text>
-                      <text x="45" y="54.5" text-anchor="middle" font-size="5.8" font-weight="700" fill="#007380">滿分 120</text>
+                      <text class="ph-ring-num" x="45" y="43" text-anchor="middle" font-size="11.5" font-weight="800">+120</text>
+                      <text class="ph-ring-cap" x="45" y="54.5" text-anchor="middle" font-size="5.8" font-weight="700">滿分 120</text>
                     </svg>
                     <div class="ph-ring-meta">
                       <b>靈・魂・體三環</b>
@@ -1510,17 +1523,17 @@
                   </div>
                 </div>
 
-                <!-- Zone 5 Callout Strip pointing to More Tab -->
-                <div class="ph-zone ph-more-zone" data-zone="5" tabindex="0" role="button" aria-label="示意區 5：更多工具箱與 1/24 回顧">
-                  <span class="ph-badge b5">5</span>
-                  <span>更多工具箱</span>
-                  <small>指南・15禮物・自評・備份 ›</small>
+                <!-- Zone 4: 屬靈二人行 / 小組同行 + 右下角「＋」 -->
+                <div class="ph-zone ph-group-zone" data-zone="4" tabindex="0" role="button" aria-label="示意區 4：小組互動與右下角快速記錄">
+                  <span class="ph-badge b4">4</span>
+                  <span>屬靈二人行 · 小組同行</span>
+                  <small>WhatsApp・＋快記 ›</small>
                 </div>
               </div>
 
-              <!-- Zone 4: Bottom Nav (5 Tabs) + FAB -->
-              <div class="ph-zone ph-nav" data-zone="4" tabindex="0" role="button" aria-label="示意區 4：底部導覽列與快速記錄按鈕" style="border-radius:0;border-left:0;border-right:0;border-bottom:0">
-                <span class="ph-badge b4" style="top:-9px;left:5px">4</span>
+              <!-- Zone 5: Bottom Nav (5 Tabs) highlighting「更多」工具箱 -->
+              <div class="ph-zone ph-nav" data-zone="5" tabindex="0" role="button" aria-label="示意區 5：底部 5 分頁與更多工具箱" style="border-radius:0;border-left:0;border-right:0;border-bottom:0">
+                <span class="ph-badge b5" style="top:-9px;left:5px">5</span>
                 <span class="cur">首頁</span>
                 <span>今日五步</span>
                 <span>小組互動</span>
